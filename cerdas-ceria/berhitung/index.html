@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berhitung Ceria</title>
+<meta name="claude:search" content="Tab Berhitung tingkat Tunas, Tumbuh, dan Mekar. Tingkat Tunas untuk anak 3-4 tahun dengan metode CPA ala Singapura (benda, gambar, angka). Anak menghitung benda sambil mengetuk satu per satu, mengambil benda sebanyak angka, mencocokkan jumlah dengan gambar titik dan angka, membandingkan mana lebih banyak atau lebih sedikit, melanjutkan pola warna dan bentuk, lalu membilang sampai 10 dengan bingkai sepuluh. Tingkat Tumbuh untuk anak 4-5 tahun: angka 11 sampai 20 dengan dua bingkai sepuluh, urutan angka, number bond sampai 10, teman sepuluh, serta tambah dan kurang dengan benda lewat cerita datang dan pergi. Tingkat Mekar untuk anak 5-6 tahun: bilangan sampai 100 dengan batang sepuluh dan papan seratus, tanda tambah dan kurang, bar model, tambah dan kurang lewat sepuluh, kelompok sama besar, bagi sama rata, dan uang sederhana. Tanpa suara: pendamping membacakan, Kiki memberi contoh dengan tangan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23264F;--muted:#6B6E94;--paper:#FFF4EE;--sky:#2EA8FF;--coral:#FF6B5B;--corald:#D9473A;--mint:#22C99A;--mintd:#13906A;--grape:#8E5CFF;--orange:#FF9F1C;--sun:#FFC52E;--line:#F2DED4;--display:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--it:64px;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:700;font-size:17px;line-height:1.45;background-image:radial-gradient(circle at 6% 8%,#FFE3A3 0 80px,transparent 81px),radial-gradient(circle at 96% 14%,#FFD3CB 0 110px,transparent 111px),radial-gradient(circle at 90% 96%,#D7F5EA 0 120px,transparent 121px);background-attachment:fixed}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.btn{font-family:var(--display);font-size:20px;font-weight:600;border:0;border-radius:18px;padding:12px 22px;background:var(--coral);color:#fff;box-shadow:0 6px 0 var(--corald);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--corald)}
+.btn.green{background:var(--mint);box-shadow:0 6px 0 var(--mintd)}
+.btn.sky{background:var(--sky);box-shadow:0 6px 0 #1B7FCB}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #EBD6CB;border:3px solid var(--line)}
+.btn.sm{font-size:16px;padding:8px 14px;border-radius:14px}
+.btn.big{font-size:24px;padding:16px 28px;width:100%}
+.btn{position:relative}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hdr{display:flex;align-items:center;gap:12px}
+.kiki{width:76px;height:76px;flex:none}
+.kiki.sm{width:54px;height:54px}
+.hdr h1{font-family:var(--display);font-size:clamp(30px,7vw,42px);margin:0;line-height:1.05}
+.hdr h1 .g{color:var(--coral)}.hdr h1 .s{color:var(--sky)}
+.hdr p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.hdr .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px;font-weight:900;cursor:pointer;font-size:15px}
+.dot{width:24px;height:24px;border-radius:50%;display:inline-block}
+.bubble{background:#fff;border:3px solid var(--coral);border-radius:22px;padding:10px 16px;font-size:18px;font-weight:800}
+.coach{display:flex;gap:10px;align-items:center;margin:12px 0}
+.coach .bubble{flex:1}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.lvl{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 var(--line)}
+.lvl b{font-family:var(--display);font-size:21px;font-weight:600;display:block;line-height:1.1}
+.lvl small{color:var(--muted);font-size:13px;display:block}
+.lvl.on{border-color:var(--coral);background:#FFEDE8;box-shadow:0 5px 0 #FFC2B8}
+.lvl.off{opacity:.55}
+.card{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-top:18px}
+.card h2{font-family:var(--display);margin:0 0 8px;font-size:24px;font-weight:600}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.muted{color:var(--muted);font-size:15px}
+.hidden{display:none!important}
+/* jalan pelajaran */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.stone{aspect-ratio:1;border-radius:20px;border:4px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 5px 0 var(--line);padding:2px;font-family:var(--display);font-weight:600;line-height:1.05}
+.stone .ic svg{width:clamp(30px,9vw,46px);height:clamp(30px,9vw,46px);display:block}
+.stone .lb{font-size:clamp(11px,3vw,14px);text-align:center}
+.stone .num{position:absolute;left:6px;top:2px;font-size:12px;color:var(--muted)}
+.stone.open{border-color:var(--sky);box-shadow:0 5px 0 #1B7FCB}
+.stone.next{border-color:var(--coral);box-shadow:0 5px 0 var(--corald);background:#FFF0EB;animation:bob 1.6s ease-in-out infinite}
+.stone.done{border-color:var(--mint);background:#E6FBF3;box-shadow:0 5px 0 var(--mintd)}
+.stone.lock{color:#E5CFC4;cursor:default;font-size:22px}
+.stone .tag{position:absolute;right:-6px;top:-8px;font-size:20px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stickers{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;align-items:center}
+.stk1{width:46px;height:46px;border-radius:50%;background:#FFF3C9;border:3px solid var(--sun);display:grid;place-items:center}
+.stk1 svg{width:32px;height:32px}
+.stickers .empty{width:46px;height:46px;border-radius:50%;border:3px dashed var(--line)}
+/* sesi */
+.top{display:flex;align-items:center;gap:10px}
+.steps{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.step{font-family:var(--display);font-size:15px;padding:4px 12px;border-radius:99px;background:#fff;border:3px solid var(--line);color:var(--muted)}
+.step.on{background:var(--sun);border-color:#E0A000;color:var(--ink)}
+.step.ok{background:#D9F8EC;border-color:var(--mint);color:var(--mintd)}
+.stage{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:14px 12px 16px;margin-top:14px;text-align:center}
+.ask{font-family:var(--display);font-size:clamp(21px,5vw,26px);font-weight:600;margin:0 0 6px;line-height:1.2}
+.guide{background:#FFF6D6;border:3px solid #F2D27A;border-radius:18px;padding:8px 14px;margin:0 0 10px;font-size:15px;text-align:left}
+.guide b{color:#A86E00}
+.tip{background:#FFEFEA;border:3px solid #FFD0C6;border-radius:18px;padding:10px 14px;margin-top:14px;font-size:15px;text-align:left}
+.tip b{color:var(--corald)}
+.msg{min-height:30px;margin-top:8px;font-size:20px;font-weight:900;color:var(--mintd);font-family:var(--display)}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tally{display:flex;gap:6px;justify-content:center;margin-top:10px;font-size:24px}
+.tally span{opacity:.25;transition:.3s}
+.tally span.on{opacity:1;transform:scale(1.15)}
+.cpa{display:flex;gap:6px;justify-content:center;margin:0 0 8px;flex-wrap:wrap}
+.cpa span{font-size:13px;font-weight:900;padding:2px 10px;border-radius:99px;border:2px solid var(--line);color:var(--muted);background:#fff}
+.cpa span.on{border-color:var(--coral);color:var(--corald);background:#FFEDE8}
+.bignum{font-family:var(--display);font-size:76px;font-weight:600;line-height:1;color:var(--coral)}
+.word{font-family:var(--display);font-size:20px;color:var(--muted);margin-top:2px}
+/* benda */
+.field{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:400px;margin:6px auto 0;position:relative}
+.field.row5{max-width:calc(var(--it) * 5 + 40px)}
+.it{width:var(--it);height:var(--it);border:0;background:transparent;padding:4px;position:relative;cursor:pointer;touch-action:manipulation;border-radius:16px;transition:transform .15s}
+.it svg{width:100%;height:100%;display:block;pointer-events:none}
+.it.on{background:#FFF3C9}
+.it.hop{animation:hop .35s}
+@keyframes hop{40%{transform:translateY(-14px) scale(1.1)}}
+.it .badge{position:absolute;right:-4px;top:-6px;min-width:28px;height:28px;border-radius:14px;background:var(--coral);color:#fff;font-family:var(--display);font-size:18px;line-height:28px;padding:0 6px;pointer-events:none}
+.ro .it{cursor:default}
+.scat{position:relative;width:100%;max-width:300px;height:210px;margin:0 auto}
+.scat .it{position:absolute;width:56px;height:56px;padding:2px}
+.scat.mini .it{width:34px;height:34px;padding:1px}
+.scat.mini{height:110px;width:150px;max-width:150px}
+.hand{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:36px;pointer-events:none;z-index:5;animation:hb 1s ease-in-out infinite}
+@keyframes hb{50%{margin-bottom:8px}}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.opt{min-width:96px;min-height:96px;background:#FFF3C9;border:4px solid var(--sun);border-radius:22px;box-shadow:0 6px 0 #E0A000;cursor:pointer;font-family:var(--display);font-size:56px;font-weight:600;display:grid;place-items:center;padding:6px 10px;touch-action:manipulation;position:relative;line-height:1}
+.opt.wide{min-width:140px}
+.opt.ok{background:#D9F8EC;border-color:var(--mint);box-shadow:0 6px 0 var(--mintd)}
+.opt.no{animation:wob .35s}
+.opt svg.dots{width:86px;height:86px;display:block}
+.opt svg.dots.tf{width:130px;height:56px}
+@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wob{animation:wob .35s}
+/* keranjang */
+.takewrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;align-items:start}
+.tray,.basket{border-radius:22px;padding:8px;min-height:180px}
+.tray{background:#F6F0FF;border:3px solid #E3D6FF}
+.basket{background:#FFF7E0;border:4px dashed #E0A000;position:relative}
+.tray .field,.basket .field{gap:4px}
+.tray .it,.basket .it{width:52px;height:52px;padding:2px}
+.lab{font-family:var(--display);font-size:15px;color:var(--muted);margin-bottom:4px}
+.bcount{font-family:var(--display);font-size:40px;color:#A86E00;line-height:1}
+.target{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:2px 0}
+.target svg.dots{width:70px;height:70px}
+.target svg.dots.tf{width:120px;height:52px}
+/* bingkai sepuluh */
+.tframe{display:inline-grid;grid-template-columns:repeat(5,58px);grid-template-rows:repeat(2,58px);gap:5px;background:var(--ink);padding:5px;border-radius:14px;margin-top:8px}
+.tcell{background:#fff;border:0;border-radius:9px;cursor:pointer;position:relative;padding:0;touch-action:manipulation}
+.tcell.on::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--coral);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+/* bandingkan */
+.cmp{display:flex;flex-direction:column;gap:12px;margin-top:10px;align-items:stretch}
+.cmp.side{flex-direction:row;justify-content:center;flex-wrap:wrap}
+.cbox{background:#F7FBFF;border:4px solid #CFE6FA;border-radius:22px;padding:8px;cursor:pointer;position:relative;touch-action:manipulation;box-shadow:0 5px 0 #CFE6FA}
+.cmp.side .cbox{flex:1;min-width:140px;max-width:320px}
+.cbox .alrow{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;justify-items:center;pointer-events:none}
+.cbox .alrow .it{width:48px;height:48px;padding:2px}
+.cbox.ok{border-color:var(--mint);background:#E6FBF3;box-shadow:0 5px 0 var(--mintd)}
+.cbox.no{animation:wob .35s}
+.cbox .bignum{font-size:96px;padding:10px 0}
+.cbox .hand{bottom:-14px}
+.cbox .scat{pointer-events:none}
+/* pola */
+.pat{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.slot{width:58px;height:58px;border-radius:14px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;padding:4px}
+.slot svg{width:100%;height:100%}
+.slot.blank{border:3px dashed var(--coral);background:#FFF0EB;font-family:var(--display);font-size:30px;color:var(--coral)}
+.slot.fill{animation:hop .35s}
+.tiles{display:flex;gap:12px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.tile{width:80px;height:80px;border-radius:20px;background:#FFF3C9;border:4px solid var(--sun);box-shadow:0 6px 0 #E0A000;padding:8px;cursor:pointer;position:relative;touch-action:manipulation}
+.tile svg{width:100%;height:100%;pointer-events:none}
+.tile.no{animation:wob .35s}
+.tile.ok{background:#D9F8EC;border-color:var(--mint);box-shadow:0 6px 0 var(--mintd)}
+/* sapa */
+.scene{display:flex;gap:12px;align-items:center;justify-content:center;margin:6px 0 10px}
+.scene .kiki{width:96px;height:96px}
+.scene .say{background:#fff;border:3px solid var(--coral);border-radius:22px;padding:12px 16px;font-size:20px;font-weight:800;text-align:left;max-width:420px;font-family:var(--display);font-weight:500}
+.mat{background:#F2FBF7;border:3px solid #C9EEDF;border-radius:22px;min-height:150px;padding:10px;margin-top:10px}
+.mat .it{width:54px;height:54px;padding:2px}
+.done .stkbig{width:130px;height:130px;margin:0 auto;border-radius:50%;background:#FFF3C9;border:5px solid var(--sun);display:grid;place-items:center;animation:pop .6s}
+.done .stkbig svg{width:86px;height:86px}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* orang tua */
+.gate{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.holdbtn{position:relative;overflow:hidden;width:220px;height:64px;border-radius:18px;border:3px solid var(--ink);background:#fff;font-family:var(--display);font-size:19px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sun);z-index:0}
+.holdbtn span{position:relative;z-index:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:2px solid var(--line);text-align:left;vertical-align:middle}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.sw{display:flex;gap:10px;align-items:center;cursor:pointer;margin:6px 0}
+label.sw input{width:24px;height:24px;flex:none}
+input[type=text]{font-family:var(--body);font-size:18px;font-weight:800;padding:10px 12px;border:3px solid var(--line);border-radius:14px;width:100%}
+.colors{display:flex;gap:10px;margin:8px 0}
+.colors button{width:40px;height:40px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.colors button.on{box-shadow:0 0 0 4px var(--ink)}
+.prof{display:flex;flex-direction:column;gap:10px}
+.prof button.p{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-family:var(--display);font-size:22px;cursor:pointer;text-align:left}
+/* ===== tingkat Tumbuh ===== */
+button.lvl{font-family:inherit;color:inherit;cursor:pointer;width:100%;text-align:left}
+.lvl.no{animation:wob .35s}
+.tally{flex-wrap:wrap}
+.tally.many{font-size:19px;gap:3px}
+.opt svg.dots.tf2{width:120px;height:100px}
+.target svg.dots.tf2{width:110px;height:92px}
+.tfs{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}
+.tfs .tframe{margin-top:0}
+.tcell.b::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--sky);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.tcell.fix{cursor:default}
+.tens{display:grid;grid-template-columns:repeat(10,1fr);gap:4px 3px;max-width:380px;margin:6px auto 0}
+.tens .it{width:auto;height:auto;aspect-ratio:1;padding:1px;cursor:default}
+.tens .it:nth-child(10n+5){margin-right:8px}
+.trk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:380px;margin:12px auto 0}
+.tt{aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:#fff;font-family:var(--display);font-size:clamp(22px,6vw,30px);font-weight:600;position:relative;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--line);display:grid;place-items:center;padding:0}
+.tt.on{background:#D9F8EC;border-color:var(--mint);box-shadow:0 4px 0 var(--mintd)}
+.tt.blank{border:3px dashed var(--coral);background:#FFF0EB;color:var(--coral)}
+.tt.ro{cursor:default}
+.tt.hop{animation:hop .35s}
+.tt.no{animation:wob .35s}
+.frog{position:absolute;top:-16px;right:-8px;font-size:28px;pointer-events:none}
+.trk.three{grid-template-columns:repeat(3,96px);justify-content:center}
+.bond{position:relative;width:240px;height:170px;margin:6px auto}
+.bond .bl{position:absolute;inset:0;width:100%;height:100%}
+.bc{position:absolute;width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:44px;font-weight:600;line-height:1}
+.bc.w{left:78px;top:0;background:#FFF3C9;border-color:#E0A000}
+.bc.l{left:14px;bottom:0}.bc.r{right:14px;bottom:0}
+.bc.q{border-style:dashed;border-color:var(--coral);color:var(--coral);background:#FFF0EB}
+.bc svg.dots{width:60px;height:60px}
+.bc svg.dots.tf{width:72px;height:31px}
+.bond.sm{width:180px;height:128px}
+.bond.sm .bc{width:62px;height:62px;font-size:32px;border-width:3px}
+.bond.sm .bc.w{left:59px}.bond.sm .bc.l{left:10px}.bond.sm .bc.r{right:10px}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.plate{background:#F2FBF7;border:4px solid #C9EEDF;border-radius:40px;min-height:130px;padding:10px 6px;position:relative}
+.plate .field{gap:3px}
+.plate .it{width:46px;height:46px;padding:2px}
+.ways{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;min-height:10px}
+.way{font-family:var(--display);font-size:16px;background:#E6FBF3;border:2px solid var(--mint);color:var(--mintd);border-radius:99px;padding:2px 12px}
+.it.gone{opacity:.28;filter:grayscale(1);transform:translateY(-8px) scale(.85);outline:3px dashed #A9AED1;outline-offset:-3px}
+.duo{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.duo .grp{background:#F7FBFF;border:3px solid #CFE6FA;border-radius:20px;padding:6px;max-width:220px}
+.duo .grp .it{width:44px;height:44px;padding:2px}
+.duo .arw,.tale .ta{font-family:var(--display);font-size:19px;color:var(--muted);text-align:center;line-height:1.1}
+.tale{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tale .tc{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:8px 14px;display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:54px;font-weight:600;line-height:1}
+.tale .tc svg{width:48px;height:48px}
+.tale .tc.q{border-style:dashed;border-color:var(--coral);color:var(--coral);background:#FFF0EB;min-width:84px;justify-content:center}
+.tale .ta b{display:block;font-size:44px;color:var(--ink)}
+.tale .ta.pl b{color:var(--mintd)}.tale .ta.mn b{color:var(--corald)}
+.verb{font-family:var(--display);font-size:22px;color:var(--muted)}
+/* ===== tingkat Mekar ===== */
+.pv{display:flex;gap:5px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:6px auto;min-height:20px}
+.pv .rod{display:block;width:16px;height:160px}
+.pv .units{display:grid;grid-template-columns:repeat(2,16px);gap:3px;align-content:end;margin-left:8px}
+.pv .unit{display:block;width:16px;height:16px}
+.pv.mini{gap:2px;margin:2px auto}.pv.mini .rod{width:8px;height:80px}.pv.mini .units{grid-template-columns:repeat(2,8px);gap:2px;margin-left:4px}.pv.mini .unit{width:8px;height:8px}
+.it.rodb{width:auto;height:auto;padding:6px 8px}
+.it.rodb svg{width:16px;height:160px}
+.pvc{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:380px;margin:10px auto 0}
+.pvcol{display:flex;flex-direction:column;align-items:center;gap:6px;background:#F7FBFF;border:3px solid #CFE6FA;border-radius:20px;padding:8px}
+.sup{background:#FFF3C9;border:4px solid var(--sun);border-radius:18px;box-shadow:0 5px 0 #E0A000;padding:6px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:22px;font-weight:600;cursor:pointer;touch-action:manipulation;position:relative;min-width:96px;min-height:56px}
+.sup:active{transform:translateY(3px);box-shadow:0 2px 0 #E0A000}
+.sup.gh{background:#fff;border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.sup svg.r{width:9px;height:72px}.sup svg.u{width:22px;height:22px}
+.sup svg.mon.c{width:46px;height:46px}.sup svg.mon.n{width:86px;height:46px}
+.sup.no,.pvm.no{animation:wob .35s}
+.pvm{text-align:center}
+.pvn{font-size:16px;color:var(--muted);margin-top:4px}.pvn b{font-family:var(--display);font-size:22px;color:var(--ink)}
+.pvt{display:inline-grid;grid-template-columns:repeat(2,116px);border:4px solid var(--ink);border-radius:18px;overflow:hidden;margin:6px auto;background:#fff}
+.pvt>div{padding:6px;text-align:center}.pvt>div+div{border-left:4px solid var(--ink)}
+.pvt small{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--muted);min-height:42px}
+.pvt small svg.r{width:5px;height:40px}.pvt small svg.u{width:12px;height:12px}
+.pvt b{font-family:var(--display);font-size:62px;line-height:1.1;color:var(--coral);display:block}
+.hch{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:440px;margin:8px auto 0}
+.hc{aspect-ratio:1;border:2px solid var(--line);border-radius:7px;background:#fff;font-family:var(--display);font-size:clamp(11px,3.3vw,17px);font-weight:600;padding:0;cursor:pointer;touch-action:manipulation;color:var(--ink);position:relative}
+.hc:nth-child(10n){background:#F2F6FF}
+.hc.on{background:#D9F8EC;border-color:var(--mint)}
+.hc.cur{background:var(--sun);border-color:#E0A000;transform:scale(1.15);z-index:2}
+.hc.no{animation:wob .35s}
+.hc .hand{font-size:28px;bottom:-20px}
+.crs{display:grid;grid-template-columns:repeat(3,86px);grid-template-rows:repeat(3,86px);gap:6px;justify-content:center;margin:8px auto}
+.crs .tt{width:100%;height:100%;display:grid;place-items:center}
+.eq{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 4px;font-family:var(--display);font-size:clamp(32px,9vw,46px);font-weight:600;line-height:1.15}
+.eq .op{color:var(--grape)}
+.eq .q{border:3px dashed var(--coral);color:var(--coral);background:#FFF0EB;border-radius:14px;min-width:62px;padding:0 10px;text-align:center}
+.eq.sm{font-size:clamp(24px,6.5vw,32px)}
+.barm{max-width:430px;margin:10px auto 0;padding:0 4px}
+.barm .wl{font-family:var(--display);font-size:32px;font-weight:600;line-height:1.1;text-align:center}
+.barm .brace{height:14px;border:3px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;margin:2px 3px 4px}
+.barm .segs{display:flex;border:3px solid var(--ink);border-radius:10px;overflow:hidden;min-height:54px;background:#fff}
+.barm .seg{display:flex;align-items:stretch;min-width:30px}
+.barm .seg+.seg{border-left:4px solid var(--ink)}
+.barm .seg.a{background:#FFD9D3}.barm .seg.b{background:#D5ECFF}.barm .seg.c{background:#FFF3C9}
+.barm .seg.hasc{background:#fff}
+.barm .cell{flex:1;border-left:2px dashed rgba(35,38,79,.25)}
+.barm .cell:first-child{border-left:0}
+.barm .seg.a .cell.f{background:var(--coral)}.barm .seg.b .cell.f{background:var(--sky)}.barm .seg.c .cell.f{background:var(--sun)}
+.barm .cell.f{border-left:2px solid rgba(255,255,255,.7)}
+.barm .labs{display:flex;margin-top:4px}
+.barm .labs div{text-align:center;font-family:var(--display);font-size:30px;font-weight:600;min-width:30px}
+.qq{display:inline-block;border:3px dashed var(--coral);color:var(--coral);background:#FFF0EB;border-radius:12px;padding:0 10px;line-height:1.15}
+.cubes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cube{width:46px;height:46px;border-radius:10px;border:3px solid var(--ink);cursor:pointer;touch-action:manipulation;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.cube.a{background:var(--coral)}.cube.b{background:var(--sky)}
+.cube.used{visibility:hidden}
+.target svg.dots.big2,.opt svg.dots.big2{width:210px;height:176px}
+.tcell.x::after{opacity:.3;filter:grayscale(1)}
+.tcell.x::before{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--ink);z-index:1}
+.vases{display:grid;gap:8px;margin-top:10px}
+.vase{background:#F2FBF7;border:4px solid #C9EEDF;border-radius:30px;min-height:120px;padding:8px 4px 4px;cursor:pointer;position:relative;touch-action:manipulation;box-shadow:0 5px 0 #C9EEDF}
+.vase.ro{cursor:default;min-height:90px}
+.vase .field{gap:2px}
+.vase .it{width:34px;height:34px;padding:1px}
+.vase .vc{font-family:var(--display);font-size:26px;font-weight:600;color:var(--mintd);line-height:1}
+.vase.ok{border-color:var(--mint);background:#E6FBF3}
+.vase.no{animation:wob .35s}
+.pile{background:#F6F0FF;border:3px solid #E3D6FF;border-radius:20px;padding:6px;margin-top:8px}
+.pile .it{width:40px;height:40px;padding:1px;cursor:default}
+svg.mon{display:block}
+svg.mon.c{width:48px;height:48px}svg.mon.n{width:98px;height:52px}
+.mong{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:380px;margin:8px auto}
+.mong.mini{gap:3px;max-width:190px}
+.mong.mini svg.mon.c{width:30px;height:30px}.mong.mini svg.mon.n{width:60px;height:32px}
+.mong button{border:0;background:transparent;padding:2px;cursor:pointer;touch-action:manipulation}
+.price{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.price svg{width:62px;height:62px}
+.ptag{font-family:var(--display);font-size:32px;font-weight:600;background:#FFF3C9;border:3px solid #E0A000;border-radius:12px;padding:0 12px;line-height:1.25;white-space:nowrap}
+.opt.money{font-size:30px;min-width:150px;white-space:nowrap}
+.opt .price svg{width:56px;height:56px}.opt .price{flex-direction:column;gap:4px}.opt .ptag{font-size:24px}
+.rpt{font-family:var(--display);font-size:30px;font-weight:600;color:#A86E00}
+@media(max-width:480px){.pv .rod{width:13px;height:130px}.pv .units{grid-template-columns:repeat(2,13px)}.pv .unit{width:13px;height:13px}.it.rodb svg{width:13px;height:130px}.it.rodb{padding:5px 5px}.crs{grid-template-columns:repeat(3,74px);grid-template-rows:repeat(3,74px)}.pvt{grid-template-columns:repeat(2,100px)}.cube{width:40px;height:40px}.opt.money{font-size:26px;min-width:130px}.target svg.dots.big2,.opt svg.dots.big2{width:180px;height:151px}}
+@media(max-width:480px){:root{--it:56px}.path{gap:7px}.stone{border-radius:16px}.levels{gap:6px}.lvl{padding:8px}.lvl b{font-size:18px}.bignum{font-size:64px}.opt{min-width:84px;min-height:84px;font-size:48px}.tframe{grid-template-columns:repeat(5,50px);grid-template-rows:repeat(2,50px)}.tray .it,.basket .it{width:44px;height:44px}.slot{width:48px;height:48px}.tile{width:68px;height:68px}.cbox .alrow .it{width:40px;height:40px}.scene .kiki{width:70px;height:70px}.scene .say{font-size:18px}.opt svg.dots.tf2{width:96px;height:80px}.plate .it{width:40px;height:40px}.duo .grp .it{width:38px;height:38px}.tale .tc{font-size:44px;padding:6px 10px}.tale .tc svg{width:38px;height:38px}.trk.three{grid-template-columns:repeat(3,84px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =========================================================
+   Berhitung Ceria, tingkat Tunas (3-4 tahun), Tumbuh (4-5 tahun), dan Mekar (5-6 tahun)
+   Metode: CPA ala Singapura. Tiap sesi: Sapa (cerita Kiki),
+   Main (benda bebas), Latih 9 soal (3 benda, 3 gambar,
+   3 angka), Hore. Hitung sambil ketuk: satu ketukan untuk
+   satu benda, angkanya muncul di benda itu.
+   TANPA SUARA: pendamping membacakan perintah dan angka,
+   tangan Kiki menunjuk bila anak bingung. Pendamping
+   menandai "sudah lancar" untuk membuka pelajaran berikut.
+   Gambar benda diambil dari Matematika Ceria Singapura.
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const KIKI=`<svg class="kiki" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="22" fill="#FFC52E" stroke="#23264F" stroke-width="5"/><circle cx="43" cy="52" r="8" fill="#23264F"/><circle cx="77" cy="52" r="8" fill="#23264F"/><circle cx="46" cy="49" r="2.5" fill="#fff"/><circle cx="80" cy="49" r="2.5" fill="#fff"/><path d="M40 74q20 20 40 0" stroke="#23264F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="6" fill="#FF9EB5" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#FF9EB5" opacity=".7"/></svg>`;
+const kiki=(cls='')=>KIKI.replace('class="kiki"',`class="kiki ${cls}"`);
+const C = { merah: '#FF4D4D', biru: '#2EA8FF', hijau: '#3CC46E', kuning: '#FFC52E', oranye: '#FF9F43', ungu: '#8E5CFF', pink: '#FF7EB6', coklat: '#8B5A3C', abu: '#A9AED1' };
+const COLORWORD = { merah: 'merah', biru: 'biru', hijau: 'hijau', kuning: 'kuning', oranye: 'oranye', ungu: 'ungu', pink: 'merah muda', coklat: 'cokelat', abu: 'abu-abu' };
+
+const OBJ = {
+  apel: { w: 'apel', colors: ['merah', 'hijau', 'kuning'], draw: c => `<path d="M32 22C26 14 8 14 6 32c-2 16 10 28 20 28 4 0 6-2 6-2s2 2 6 2c10 0 22-12 20-28-2-18-20-18-26-10z" fill="${c}"/><path d="M32 22c0-7 2-11 6-14" stroke="#7A4A22" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M37 14c4-7 13-7 16-4-3 7-10 9-16 4z" fill="#3CC46E"/><ellipse cx="20" cy="36" rx="3.5" ry="6" fill="#fff" opacity=".45"/><circle cx="25" cy="38" r="2.6" fill="#23264F"/><circle cx="39" cy="38" r="2.6" fill="#23264F"/><path d="M28 44q4 4 8 0" stroke="#23264F" stroke-width="2.2" fill="none" stroke-linecap="round"/>` },
+  bintang: { w: 'bintang', colors: ['kuning', 'pink', 'biru'], draw: c => `<path d="M32 4l8.6 17.4 19.2 2.8-13.9 13.5 3.3 19.1L32 47.6 14.8 56.8l3.3-19.1L4.2 24.2l19.2-2.8z" fill="${c}" stroke="rgba(35,38,79,.35)" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="31" r="2.6" fill="#23264F"/><circle cx="38" cy="31" r="2.6" fill="#23264F"/><path d="M28 38q4 4 8 0" stroke="#23264F" stroke-width="2.2" fill="none" stroke-linecap="round"/>` },
+  bunga: { w: 'bunga', colors: ['pink', 'ungu', 'oranye'], draw: c => `<g fill="${c}" stroke="rgba(35,38,79,.25)" stroke-width="2"><circle cx="32" cy="16" r="10"/><circle cx="47" cy="27" r="10"/><circle cx="41" cy="45" r="10"/><circle cx="23" cy="45" r="10"/><circle cx="17" cy="27" r="10"/></g><circle cx="32" cy="32" r="8" fill="#FFD23F" stroke="#E8A500" stroke-width="2"/>` },
+  balon: { w: 'balon', colors: ['merah', 'biru', 'hijau', 'kuning'], draw: c => `<path d="M32 50q-7 6 1 13" stroke="#8A8FB8" stroke-width="2" fill="none"/><ellipse cx="32" cy="26" rx="16" ry="20" fill="${c}"/><path d="M29 46h6l-3 4z" fill="${c}"/><ellipse cx="24" cy="18" rx="4" ry="7" fill="#fff" opacity=".45"/>` },
+  ikan: { w: 'ikan', colors: ['oranye', 'biru', 'merah'], draw: c => `<path d="M46 32L60 18v28z" fill="${c}"/><ellipse cx="28" cy="32" rx="20" ry="13" fill="${c}"/><path d="M22 22q6 10 0 20" stroke="rgba(35,38,79,.3)" stroke-width="2.5" fill="none"/><circle cx="18" cy="28" r="3.5" fill="#23264F"/><circle cx="17" cy="27" r="1" fill="#fff"/>` },
+  bola: { w: 'bola', colors: ['biru', 'merah', 'hijau'], draw: c => `<circle cx="32" cy="32" r="22" fill="${c}" stroke="rgba(35,38,79,.3)" stroke-width="2"/><path d="M10 32h44" stroke="#fff" stroke-width="3"/><path d="M16 20q16 10 32 0" stroke="#fff" stroke-width="2.5" fill="none"/>` },
+  kue: { w: 'kue', colors: ['pink', 'kuning', 'hijau', 'coklat'], draw: c => `<path d="M16 34h32l-4 22H20z" fill="#4DA6FF"/><path d="M22 36l3 18M32 36v18M42 36l-3 18" stroke="#2D7FD6" stroke-width="2"/><path d="M12 36Q14 18 32 18Q50 18 52 36Q44 30 32 34Q20 30 12 36Z" fill="${c}"/><circle cx="32" cy="14" r="4.5" fill="#FF4D4D"/>` },
+  kancing: { w: 'kancing', colors: ['kuning', 'hijau', 'merah', 'biru'], draw: c => `<circle cx="32" cy="32" r="25" fill="${c}" stroke="rgba(35,38,79,.3)" stroke-width="2"/><circle cx="24" cy="26" r="4" fill="rgba(35,38,79,.45)"/><circle cx="40" cy="26" r="4" fill="rgba(35,38,79,.45)"/><circle cx="24" cy="39" r="4" fill="rgba(35,38,79,.45)"/><circle cx="40" cy="39" r="4" fill="rgba(35,38,79,.45)"/>` },
+  kucing: { w: 'kucing', colors: ['oranye', 'abu', 'coklat'], draw: c => `<path d="M12 30L16 10l15 11z" fill="${c}"/><path d="M52 30L48 10L33 21z" fill="${c}"/><ellipse cx="32" cy="38" rx="22" ry="18" fill="${c}"/><circle cx="24" cy="36" r="3.2" fill="#23264F"/><circle cx="40" cy="36" r="3.2" fill="#23264F"/><path d="M30 43h4l-2 2.5z" fill="#FF7EB6"/><path d="M28 47q4 3 8 0" stroke="#23264F" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M6 40h9M7 46l9-2M58 40h-9M57 46l-9-2" stroke="rgba(35,38,79,.45)" stroke-width="1.8"/>` },
+  bebek: { w: 'bebek', colors: ['kuning', 'hijau', 'biru'], draw: c => `<ellipse cx="32" cy="40" rx="24" ry="14" fill="${c}"/><circle cx="46" cy="24" r="12" fill="${c}"/><path d="M56 22l8 4-8 4z" fill="#FF9F43"/><circle cx="48" cy="21" r="2.6" fill="#23264F"/><path d="M14 38q10-12 22 0" fill="rgba(255,255,255,.35)"/>` },
+  mobil: { w: 'mobil', colors: ['merah', 'biru', 'hijau', 'kuning'], draw: c => `<rect x="8" y="26" width="48" height="20" rx="8" fill="${c}"/><path d="M20 26l5-8h14l6 8z" fill="#CFEFFF"/><circle cx="18" cy="48" r="7" fill="#23264F"/><circle cx="46" cy="48" r="7" fill="#23264F"/><circle cx="18" cy="48" r="2.5" fill="#CFD3E8"/><circle cx="46" cy="48" r="2.5" fill="#CFD3E8"/><circle cx="54" cy="34" r="2.5" fill="#FFF3B0"/>` },
+  kupu: { w: 'kupu-kupu', colors: ['ungu', 'oranye', 'biru', 'pink'], draw: c => `<ellipse cx="18" cy="24" rx="14" ry="12" fill="${c}"/><ellipse cx="46" cy="24" rx="14" ry="12" fill="${c}"/><ellipse cx="20" cy="42" rx="10" ry="8" fill="${c}"/><ellipse cx="44" cy="42" rx="10" ry="8" fill="${c}"/><rect x="30" y="16" width="4" height="34" rx="2" fill="#23264F"/><circle cx="18" cy="24" r="3.5" fill="#fff" opacity=".6"/><circle cx="46" cy="24" r="3.5" fill="#fff" opacity=".6"/><path d="M31 16q-4-8-8-8M33 16q4-8 8-8" stroke="#23264F" stroke-width="2" fill="none" stroke-linecap="round"/>` },
+  koin: { w: 'koin', colors: ['abu'], draw: c => `<circle cx="32" cy="32" r="27" fill="#DCE0E6" stroke="#7C838E" stroke-width="3"/><circle cx="32" cy="32" r="20" fill="none" stroke="#A9B0BA" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" font-weight="700" fill="#23264F">1.000</text>` }
+};
+const ob=o=>`<svg viewBox="0 0 64 64" aria-hidden="true">${OBJ[o.n].draw(C[o.c])}</svg>`;
+const rOf=n=>({n,c:pick(OBJ[n].colors)});
+const icon=n=>ob({n,c:OBJ[n].colors[0]});
+const WORD=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh'];
+const HAND='👆';
+
+/* ---------- gambar titik: dadu untuk 1-5, bingkai sepuluh untuk 6-10 ---------- */
+const DICE={1:[[50,50]],2:[[28,28],[72,72]],3:[[24,24],[50,50],[76,76]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]]};
+function frameSVG(n,color,frames=1){
+  let s=`<svg class="dots ${frames>1?'tf2':'tf'}" viewBox="0 0 210 ${frames*88}" aria-label="${n} titik">`;
+  for(let f=0;f<frames;f++){const oy=f*88;s+=`<rect x="2" y="${oy+2}" width="206" height="84" rx="10" fill="#23264F"/>`;
+   for(let k=0;k<10;k++){const x=6+(k%5)*40.4,y=oy+6+Math.floor(k/5)*40;s+=`<rect x="${x}" y="${y}" width="37" height="36" rx="6" fill="#fff"/>`;if(f*10+k<n)s+=`<circle cx="${x+18.5}" cy="${y+18}" r="12" fill="${color}"/>`}}
+  return s+'</svg>';
+}
+function dotsSVG(n,color='#FF6B5B'){
+  if(n>10)return frameSVG(n,color,2);
+  if(n<=5)return `<svg class="dots" viewBox="0 0 100 100" aria-label="${n} titik"><rect x="3" y="3" width="94" height="94" rx="18" fill="#fff" stroke="#23264F" stroke-width="4"/>${DICE[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="${color}"/>`).join('')}</svg>`;
+  let s=`<svg class="dots tf" viewBox="0 0 210 88" aria-label="${n} titik"><rect x="2" y="2" width="206" height="84" rx="10" fill="#23264F"/>`;
+  for(let k=0;k<10;k++){const x=6+(k%5)*40.4,y=6+Math.floor(k/5)*40;s+=`<rect x="${x}" y="${y}" width="37" height="36" rx="6" fill="#fff"/>`;if(k<n)s+=`<circle cx="${x+18.5}" cy="${y+18}" r="12" fill="${color}"/>`}
+  return s+'</svg>';
+}
+/* posisi acak tanpa tumpang tindih: kisi 4 x 3 dengan geseran kecil */
+function scatterPos(n,w=300,h=210,sz=56){
+  const cols=n>9?5:4,rows=Math.ceil(Math.max(n,cols*2)/cols);
+  const cw=(w-sz)/(cols-1),rh=(h-sz)/(rows-1||1);
+  const cells=shuffle([...Array(cols*rows).keys()]).slice(0,n);
+  return cells.map(c=>{const x=(c%cols)*cw+R(-6,6),y=Math.floor(c/cols)*rh+R(-6,6);return[Math.max(0,Math.min(w-sz,x)),Math.max(0,Math.min(h-sz,y))]});
+}
+function scatterHTML(items,{mini=false,btn=false}={}){
+  const w=mini?150:300,h=mini?110:210,sz=mini?34:56;
+  const pos=scatterPos(items.length,w,h,sz);
+  return `<div class="scat ${mini?'mini':''}">${items.map((o,k)=>`<${btn?'button':'span'} class="it" data-k="${k}" style="left:${pos[k][0]/w*100}%;top:${pos[k][1]}px">${ob(o)}</${btn?'button':'span'}>`).join('')}</div>`;
+}
+/* benda 11-20: baris isi sepuluh, dikelompokkan per lima */
+function tensHTML(items){return `<div class="tens">${items.map(o=>`<span class="it">${ob(o)}</span>`).join('')}</div>`}
+const itemsHTML=items=>items.length>10?tensHTML(items):scatterHTML(items);
+/* angka pengecoh dekat angka benar */
+function near(n,lo,hi,k=2){const c=shuffle([n-1,n+1,n-2,n+2,n+3,n-3].filter(x=>x>=Math.max(1,lo)&&x<=hi&&x!==n));return c.slice(0,k)}
+function distinct(lo,hi,k){const a=shuffle([...Array(hi-lo+1).keys()].map(x=>x+lo));const out=[];while(out.length<k)out.push(a[out.length%a.length]);return out}
+
+/* ================= pelajaran tingkat Tunas ================= */
+/* Setiap pelajaran: tiga tahap CPA (C benda, P gambar, A angka), 3 soal per tahap. */
+const T={
+  count:(n,o)=>({k:'count',n,o}),              // ketuk tiap benda, angka muncul
+  take:(n,o,show)=>({k:'take',n,o,show}),      // ambil sebanyak target ke keranjang (show: 'dots'|'both'|'num')
+  fill:n=>({k:'fill',n}),                      // isi bingkai sepuluh sebanyak angka
+  dots:(n,o,lo,hi)=>({k:'dots',n,o,lo,hi}),    // gambar benda -> pilih kartu titik
+  num:(n,o,lo,hi)=>({k:'num',n,o,lo,hi}),      // gambar benda -> pilih angka
+  group:(n,lo,hi)=>({k:'group',n,lo,hi}),      // angka -> pilih kelompok gambar
+  cmp:(a,b,more,mode)=>({k:'cmp',a,b,more,mode}), // mana lebih banyak/sedikit (mode: align|scatter|num)
+  pat:(seq,len,tiles,mode)=>({k:'pat',seq,len,tiles,mode}) // pola (mode: build|pick)
+};
+const OBJS=['apel','bintang','bunga','balon','ikan','bola','kue','kancing','kucing','bebek','mobil','kupu'];
+const anyObj=()=>rOf(pick(OBJS));
+function cmpPair(lo,hi){let a,b;do{a=R(lo,hi);b=R(lo,hi)}while(Math.abs(a-b)<1||a===b);return[a,b]}
+/* ubin pola */
+const SHAPES={
+  bulat:c=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="${c}" stroke="#23264F" stroke-width="3"/></svg>`,
+  kotak:c=>`<svg viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="46" rx="6" fill="${c}" stroke="#23264F" stroke-width="3"/></svg>`,
+  segitiga:c=>`<svg viewBox="0 0 64 64"><path d="M32 7L58 55H6z" fill="${c}" stroke="#23264F" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  bintang:c=>`<svg viewBox="0 0 64 64"><path d="M32 5l8 17 18 3-13 13 3 19-16-9-16 9 3-19L6 25l18-3z" fill="${c}" stroke="#23264F" stroke-width="3" stroke-linejoin="round"/></svg>`
+};
+const colorTile=c=>({html:SHAPES.bulat(C[c]),id:'c-'+c});
+const shapeTile=(s,c='oranye')=>({html:SHAPES[s](C[c]),id:'s-'+s});
+const objTile=(n,c)=>({html:ob({n,c}),id:'o-'+n+c});
+function twoColors(){const p=shuffle(['merah','biru','kuning','hijau','ungu']);return[p[0],p[1],p[2]]}
+function twoShapes(){return shuffle(['bulat','kotak','segitiga','bintang']).slice(0,3)}
+
+const LT=[
+ {key:'h3',title:'Hitung 1, 2, 3',lb:'1 2 3',obj:'apel',lo:1,hi:3,
+  story:'Kiki memetik apel di kebun. Ayo hitung apelnya satu per satu!',
+  C:()=>distinct(1,3,3).map(n=>T.count(n,rOf('apel'))),
+  P:()=>distinct(1,3,3).map(n=>T.dots(n,anyObj(),1,3)),
+  A:()=>distinct(1,3,3).map(n=>T.num(n,anyObj(),1,4)),
+  off:'Hitung 3 sendok di meja. Sentuh satu sendok tiap menyebut satu angka.'},
+ {key:'h5',title:'Hitung sampai 5',lb:'1 - 5',obj:'bebek',lo:1,hi:5,
+  story:'Bebek-bebek Kiki berenang di kolam. Ada berapa bebek, ya?',
+  C:()=>distinct(3,5,3).map(n=>T.count(n,rOf(pick(['bebek','ikan','bola'])))),
+  P:()=>distinct(2,5,3).map(n=>T.dots(n,anyObj(),1,5)),
+  A:()=>distinct(2,5,3).map(n=>T.num(n,anyObj(),1,5)),
+  off:'Naik tangga sambil menghitung satu sampai lima. Atau hitung jari tangan satu per satu.'},
+ {key:'ambil',title:'Ambil sebanyak ini',lb:'ambil',obj:'kue',lo:1,hi:5,
+  story:'Kiki mau piknik. Bantu Kiki mengisi keranjang, jangan kebanyakan!',
+  C:()=>distinct(1,5,3).map(n=>T.take(n,rOf(pick(['kue','apel','kancing'])),'dots')),
+  P:()=>distinct(1,5,3).map(n=>T.group(n,1,5)),
+  A:()=>distinct(1,5,3).map(n=>T.take(n,anyObj(),'num')),
+  off:'Minta anak mengambilkan 3 kancing, lalu 2 sendok. Hitung bersama setelah diambil.'},
+ {key:'cocok5',title:'Cocokkan jumlahnya',lb:'cocok',obj:'balon',lo:1,hi:5,
+  story:'Balon-balon Kiki terbang. Cari kartu yang jumlahnya sama!',
+  C:()=>distinct(2,5,3).map(n=>T.count(n,rOf(pick(['balon','bunga','kupu'])))),
+  P:()=>[...distinct(1,5,2).map(n=>T.dots(n,anyObj(),1,5)),T.group(R(1,5),1,5)],
+  A:()=>[...distinct(1,5,2).map(n=>T.num(n,anyObj(),1,5)),T.group(R(2,5),1,5)],
+  off:'Lempar dadu besar. Ambil benda sebanyak titik dadu.'},
+ {key:'banyak',title:'Mana lebih banyak?',lb:'banyak',obj:'ikan',lo:1,hi:5,
+  story:'Kiki dan Kucing memancing. Siapa yang dapat ikan lebih banyak?',
+  C:()=>[0,1,2].map(()=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,true,'align')}),
+  P:()=>[0,1,2].map(()=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,true,'scatter')}),
+  A:()=>[0,1,2].map(()=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,true,'num')}),
+  off:'Pasangkan satu sendok untuk satu piring. Ada piring tanpa sendok? Berarti piring lebih banyak.'},
+ {key:'sedikit',title:'Mana lebih sedikit?',lb:'sedikit',obj:'kucing',lo:1,hi:5,
+  story:'Kucing-kucing makan kue. Piring mana yang kuenya lebih sedikit?',
+  C:()=>[0,1,2].map(()=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,false,'align')}),
+  P:()=>[0,1,2].map(()=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,false,'scatter')}),
+  A:()=>[false,true,false].map(m=>{const[a,b]=cmpPair(1,5);return T.cmp(a,b,m,'num')}),
+  off:'Bagi kue: piring siapa yang isinya lebih sedikit? Pasangkan dulu satu-satu.'},
+ {key:'pola1',title:'Pola warna',lb:'pola',obj:'bunga',lo:0,hi:0,pattern:true,labels:['Susun','Pilih','Tantangan'],
+  story:'Kiki menyusun manik kalung: merah, biru, merah, biru... lalu apa?',
+  C:()=>[0,1,2].map(()=>{const c=twoColors();return T.pat(['A','B'],6,{A:colorTile(c[0]),B:colorTile(c[1]),X:colorTile(c[2])},'build')}),
+  P:()=>[0,1,2].map(()=>{const c=twoColors();return T.pat(['A','B'],5,{A:colorTile(c[0]),B:colorTile(c[1]),X:colorTile(c[2])},'pick')}),
+  A:()=>[0,1,2].map(()=>{const n=shuffle(['apel','bola','bebek','balon','kue']);return T.pat(['A','B'],5,{A:objTile(n[0],OBJ[n[0]].colors[0]),B:objTile(n[1],OBJ[n[1]].colors[0]),X:objTile(n[2],OBJ[n[2]].colors[0])},'pick')}),
+  off:'Susun sendok, garpu, sendok, garpu di meja. Tanya: sesudah ini apa?'},
+ {key:'pola2',title:'Pola bentuk',lb:'bentuk',obj:'bintang',lo:0,hi:0,pattern:true,labels:['Susun','Pilih','Tantangan'],
+  story:'Kiki membuat jalan dari kotak dan bulatan. Lanjutkan jalannya!',
+  C:()=>[0,1,2].map(()=>{const s=twoShapes();return T.pat(['A','B'],6,{A:shapeTile(s[0]),B:shapeTile(s[1]),X:shapeTile(s[2])},'build')}),
+  P:()=>[0,1,2].map(k=>{const s=twoShapes();return T.pat(k===0?['A','B']:pick([['A','A','B'],['A','B','B']]),k===0?5:6,{A:shapeTile(s[0],'biru'),B:shapeTile(s[1],'biru'),X:shapeTile(s[2],'biru')},'pick')}),
+  A:()=>[0,1,2].map(()=>{const s=twoShapes(),c=twoColors();return T.pat(pick([['A','A','B'],['A','B','B']]),pick([5,6,7]),{A:shapeTile(s[0],c[0]),B:shapeTile(s[1],c[1]),X:shapeTile(s[2],c[2])},'pick')}),
+  off:'Tepuk, tepuk, hentak... tepuk, tepuk, hentak. Ajak anak meneruskan pola gerak.'},
+ {key:'h7',title:'Hitung 6 dan 7',lb:'6 7',obj:'kancing',lo:4,hi:7,
+  story:'Kancing baju Kiki banyak sekali. Hitung bersama sampai tujuh!',
+  C:()=>[6,7,pick([6,7])].map(n=>T.count(n,rOf(pick(['kancing','bintang','bola'])))),
+  P:()=>[6,7,pick([5,6,7])].map(n=>T.dots(n,anyObj(),4,7)),
+  A:()=>shuffle([5,6,7]).map(n=>T.num(n,anyObj(),4,8)),
+  off:'Lima jari satu tangan, lalu tambah jari tangan lain: 6, 7. Tunjukkan dengan jari.'},
+ {key:'h10',title:'Hitung 8, 9, 10',lb:'8 - 10',obj:'mobil',lo:6,hi:10,
+  story:'Mobil-mobil Kiki parkir di garasi bersepuluh. Garasinya penuh tidak?',
+  C:()=>[T.fill(pick([8,9])),T.count(pick([8,9,10]),rOf(pick(['mobil','ikan','apel']))),T.fill(10)],
+  P:()=>shuffle([8,9,10]).map(n=>T.dots(n,anyObj(),6,10)),
+  A:()=>shuffle([8,9,10]).map(n=>T.num(n,anyObj(),6,10)),
+  off:'Karton telur isi 10: isi dengan tutup botol sambil menghitung. Penuh berarti sepuluh.'},
+ {key:'cocok10',title:'Cocokkan sampai 10',lb:'cocok 10',obj:'kupu',lo:1,hi:10,
+  story:'Kupu-kupu hinggap di bunga. Bantu Kiki mencocokkan jumlahnya!',
+  C:()=>[T.take(R(6,8),anyObj(),'both'),T.fill(R(5,9)),T.take(R(4,7),anyObj(),'num')],
+  P:()=>[T.dots(R(6,10),anyObj(),5,10),T.group(R(3,7),2,8),T.dots(R(3,9),anyObj(),2,10)],
+  A:()=>[T.num(R(6,10),anyObj(),5,10),T.group(R(4,8),3,9),T.num(R(2,9),anyObj(),1,10)],
+  off:'Main toko-tokoan: "Saya beli 7 kancing." Anak menghitung dan memberikannya.'},
+ {key:'ulang',title:'Petualangan besar',lb:'semua',obj:'kue',lo:1,hi:10,
+  story:'Kiki merayakan ulang tahun! Ayo kerjakan semua permainan yang sudah kamu kenal.',
+  C:()=>[T.count(R(5,9),anyObj()),T.take(R(3,6),anyObj(),'both'),(()=>{const[a,b]=cmpPair(2,7);return T.cmp(a,b,pick([true,false]),'align')})()],
+  P:()=>{const c=twoColors();return[T.dots(R(4,9),anyObj(),3,10),(()=>{const[a,b]=cmpPair(2,8);return T.cmp(a,b,pick([true,false]),'scatter')})(),T.pat(['A','B'],5,{A:colorTile(c[0]),B:colorTile(c[1]),X:colorTile(c[2])},'pick')]},
+  A:()=>[T.num(R(3,10),anyObj(),1,10),T.group(R(3,8),2,9),(()=>{const[a,b]=cmpPair(1,9);return T.cmp(a,b,true,'num')})()],
+  off:'Hitung lilin kue, piring, dan tamu. Siapa lebih banyak: piring atau tamu?'}
+];
+const ASK={count:'Ketuk satu per satu sambil menghitung',take:'Masukkan ke keranjang sebanyak ini',fill:'Isi kotak sebanyak angka ini',dots:'Kartu mana yang jumlahnya sama?',num:'Ada berapa? Pilih angkanya',group:'Mana yang jumlahnya sama dengan angka ini?',cmpT:'Mana yang lebih banyak?',cmpF:'Mana yang lebih sedikit?',build:'Lanjutkan polanya',pick:'Sesudahnya apa?'};
+const GUIDE={count:'Sebut angkanya bersama setiap anak mengetuk satu benda.',take:'Bacakan angkanya. Anak boleh mengambil kembali benda dari keranjang.',fill:'Bacakan angkanya. Ketuk kotak untuk menaruh atau mengambil bulatan.',dots:'Ajak anak menghitung bendanya dulu, lalu menghitung titik di kartu.',num:'Hitung bendanya bersama, lalu tanya: angka berapa itu?',group:'Bacakan angkanya. Anak boleh menghitung tiap kelompok.',cmpT:'Tanya: mana yang lebih banyak? Bila ragu, pasangkan satu-satu dengan jari.',cmpF:'Tanya: mana yang lebih sedikit? Bila ragu, pasangkan satu-satu dengan jari.',build:'Ucapkan polanya bersama sambil menunjuk, misalnya: merah, biru, merah, biru...',pick:'Tunjuk sambil mengucapkan polanya, lalu tanya: sesudahnya apa?'};
+
+
+/* ================= pelajaran tingkat Tumbuh (4-5 tahun) ================= */
+/* 15 soal per sesi: 5 benda, 5 gambar, 5 angka. Angka 1-20, number bond
+   sampai 10, tambah dan kurang dengan benda. Tanda + dan - belum dipakai:
+   anak memakai cerita "datang" dan "pergi" serta gambar number bond. */
+Object.assign(T,{
+  gdots:(n,lo,hi)=>({k:'gdots',n,lo,hi}),        // angka -> pilih kartu titik
+  track:(s,e)=>({k:'track',s,e}),                // lompat di jalur angka
+  seqT:(s,b)=>({k:'seqT',s,b}),                  // jalur 10 angka, satu hilang
+  seq:(a,b)=>({k:'seq',a,b}),                    // tiga angka berurutan, satu hilang
+  split:(n,o)=>({k:'split',n,o}),                // bagi benda ke dua piring
+  bondP:(n,a,miss)=>({k:'bondP',n,a,miss}),      // number bond bergambar titik
+  bondA:(n,a,miss)=>({k:'bondA',n,a,miss}),      // number bond angka (miss: l, r, w)
+  fillup:a=>({k:'fillup',a}),                    // isi bingkai sepuluh sampai penuh
+  tenP:a=>({k:'tenP',a}),                        // berapa lagi supaya sepuluh
+  addC:(a,b,o)=>({k:'addC',a,b,o}),              // ada a, datang b, pindahkan
+  addP:(a,b,o)=>({k:'addP',a,b,o}),
+  subC:(n,b,o)=>({k:'subC',n,b,o}),              // ada n, b pergi, ketuk yang pergi
+  subP:(n,b,o)=>({k:'subP',n,b,o}),
+  tale:(op,a,b,o)=>({k:'tale',op,a,b,o})         // cerita angka: a datang/pergi b
+});
+const ARRIVE={ikan:'datang',bebek:'datang',kucing:'datang',mobil:'datang',kupu:'datang',balon:'datang',apel:'ditambah',kue:'ditambah',bunga:'ditambah',bola:'ditambah',kancing:'ditambah',bintang:'ditambah'};
+const LEAVE={balon:'terbang',kupu:'terbang',ikan:'pergi',bebek:'pergi',kucing:'pergi',mobil:'pergi',apel:'dimakan',kue:'dimakan',bunga:'dipetik',bola:'diambil',kancing:'diambil',bintang:'diambil'};
+const range=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
+/* k pasangan berbeda dari generator */
+function uniq(gen,k){const out=[],seen=new Set();for(let i=0;i<80&&out.length<k;i++){const v=gen(),id=JSON.stringify(v);if(!seen.has(id)){seen.add(id);out.push(v)}}while(out.length<k)out.push(gen());return out}
+const addPair=(lo,hi)=>()=>{const s=R(lo,hi),a=R(1,s-1);return[a,s-a]};
+const subPair=(lo,hi)=>()=>{const n=R(lo,hi),b=R(1,n-1);return[n,b]};
+const bondPick=(lo,hi)=>()=>{const n=R(lo,hi),a=R(1,n-1);return[n,a,pick(['l','r'])]};
+const pickObj=list=>rOf(pick(list));
+const GOERS=['balon','kupu','ikan','bebek','kucing','mobil','apel','kue'];
+
+const LU=[
+ {key:'t_h13',title:'Sepuluh dan lagi',lb:'11 - 13',obj:'bintang',lo:10,hi:13,
+  story:'Kiki mengumpulkan bintang. Sepuluh bintang memenuhi satu kotak, lalu masih ada lagi! Ayo hitung.',
+  C:()=>[...shuffle([11,12,13]).map(n=>T.count(n,rOf('bintang'))),T.fill(R(11,13)),T.fill(R(11,13))],
+  P:()=>shuffle([11,12,13,R(11,13),R(11,13)]).map(n=>T.dots(n,anyObj(),10,14)),
+  A:()=>shuffle([10,11,12,13,R(11,13)]).map(n=>T.num(n,anyObj(),9,14)),
+  off:'Isi karton telur 10 dengan tutup botol, lalu taruh 1 sampai 3 tutup lagi di luar. Hitung: sepuluh, sebelas, dua belas.'},
+ {key:'t_h15',title:'Hitung sampai 15',lb:'14 15',obj:'kancing',lo:11,hi:15,
+  story:'Baju baru Kiki penuh kancing. Satu kotak isi sepuluh, lalu lebih lagi. Ada berapa?',
+  C:()=>shuffle([T.count(14,rOf('kancing')),T.count(15,rOf('kancing')),T.fill(12),T.fill(14),T.fill(15)]),
+  P:()=>shuffle([12,13,14,15,R(11,15)]).map(n=>T.dots(n,anyObj(),10,16)),
+  A:()=>[...shuffle([12,14,15]).map(n=>T.num(n,anyObj(),10,16)),T.gdots(R(11,15),10,16),T.gdots(R(11,15),10,16)],
+  off:'Hitung jari tangan, lalu lanjut ke jari kaki sampai 15. Setelah sepuluh, ucapkan: sebelas, dua belas, dan seterusnya.'},
+ {key:'t_h20',title:'Hitung sampai 20',lb:'16 - 20',obj:'mobil',lo:14,hi:20,
+  story:'Ada lomba mobil! Dua garasi, masing-masing isi sepuluh. Berapa mobil yang ikut?',
+  C:()=>shuffle([T.fill(16),T.fill(18),T.fill(20),T.count(R(16,18),rOf('mobil')),T.count(R(17,20),rOf('mobil'))]),
+  P:()=>shuffle([16,17,18,19,20]).map(n=>T.dots(n,anyObj(),14,20)),
+  A:()=>[...shuffle([16,18,20]).map(n=>T.num(n,anyObj(),14,20)),T.gdots(R(16,20),14,20),T.gdots(R(16,20),14,20)],
+  off:'Dua karton telur isi 10: isi penuh keduanya. Sepuluh dan sepuluh jadi dua puluh.'},
+ {key:'t_urut',title:'Urutan angka',lb:'urut',obj:'bebek',lo:1,hi:20,labels:['Lompat','Jalur','Angka'],
+  story:'Bebek kecil melompat di batu sungai. Ikuti angkanya satu per satu!',
+  C:()=>{const s=R(2,6);return[T.track(1,8),T.track(s,s+7),T.track(9,16),T.track(11,18),T.track(13,20)]},
+  P:()=>[T.seqT(1,R(1,9)),T.seqT(1,R(1,9)),T.seqT(11,R(1,9)),T.seqT(11,R(1,9)),T.seqT(11,R(1,9))],
+  A:()=>[T.seq(R(1,8),2),T.seq(R(9,18),2),T.seq(R(2,8),0),T.seq(R(10,18),1),T.seq(R(11,18),pick([0,2]))],
+  off:'Tulis angka 1 sampai 20 di kertas, tempel berurutan di lantai. Anak melompat sambil menyebut angkanya.'},
+ {key:'t_bond5',title:'Pisah jadi dua',lb:'pisah 5',obj:'kue',lo:3,hi:5,
+  story:'Kiki punya 5 kue dan dua piring. Ada banyak cara membagi kuenya. Ayo cari!',
+  C:()=>[5,4,5,4,5].map(n=>T.split(n,rOf('kue'))),
+  P:()=>uniq(bondPick(3,5),5).map(([n,a,m])=>T.bondP(n,a,m)),
+  A:()=>uniq(bondPick(3,5),5).map(([n,a,m])=>T.bondA(n,a,m)),
+  off:'Bagi 5 sendok ke dua gelas dengan cara berbeda: 4 dan 1, 3 dan 2. Sebutkan tiap cara: lima itu tiga dan dua.'},
+ {key:'t_bond7',title:'Pisah 6 dan 7',lb:'pisah 7',obj:'apel',lo:5,hi:7,
+  story:'Apel Kiki mau dibagi ke dua keranjang. Berapa di sini, berapa di sana?',
+  C:()=>[6,7,6,7,6].map(n=>T.split(n,rOf('apel'))),
+  P:()=>uniq(bondPick(5,7),5).map(([n,a,m])=>T.bondP(n,a,m)),
+  A:()=>[...uniq(bondPick(5,7),4).map(([n,a,m])=>T.bondA(n,a,m)),(()=>{const n=R(5,7),a=R(1,n-1);return T.bondA(n,a,'w')})()],
+  off:'Sembunyikan 6 kancing di dua tangan. Buka satu tangan: ada 2. Tebak berapa di tangan lain, lalu buka bersama.'},
+ {key:'t_bond10',title:'Pisah sampai 10',lb:'pisah 10',obj:'bola',lo:6,hi:10,
+  story:'Bola-bola Kiki mau dimasukkan ke dua kotak. Ada banyak cara!',
+  C:()=>[8,9,10,8,10].map(n=>T.split(n,rOf('bola'))),
+  P:()=>uniq(bondPick(6,10),5).map(([n,a,m])=>T.bondP(n,a,m)),
+  A:()=>[...uniq(bondPick(6,10),4).map(([n,a,m])=>T.bondA(n,a,m)),(()=>{const n=R(6,10),a=R(1,n-1);return T.bondA(n,a,'w')})()],
+  off:'Main kantong ajaib: masukkan 8 benda kecil ke kantong, ambil beberapa. Berapa yang masih di dalam? Hitung untuk memeriksa.'},
+ {key:'t_teman10',title:'Teman sepuluh',lb:'teman 10',obj:'kupu',lo:1,hi:10,
+  story:'Sepuluh kupu-kupu mau hinggap di kotak bunga. Sudah ada beberapa. Berapa lagi supaya penuh?',
+  C:()=>distinct(1,9,5).map(a=>T.fillup(a)),
+  P:()=>distinct(1,9,5).map(a=>T.tenP(a)),
+  A:()=>distinct(1,9,5).map(a=>T.bondA(10,a,pick(['l','r']))),
+  off:'Tunjukkan 10 jari. Tekuk beberapa jari: berapa yang tegak, berapa yang ditekuk? Selalu jadi sepuluh.'},
+ {key:'t_tambah5',title:'Tambah sampai 5',lb:'tambah',obj:'ikan',lo:2,hi:5,
+  story:'Ada ikan berenang di kolam Kiki. Lalu datang ikan lagi! Sekarang ada berapa?',
+  C:()=>uniq(addPair(2,5),5).map(([a,b])=>T.addC(a,b,rOf('ikan'))),
+  P:()=>uniq(addPair(2,5),5).map(([a,b])=>T.addP(a,b,anyObj())),
+  A:()=>[...uniq(addPair(2,5),3).map(([a,b])=>T.tale('+',a,b,anyObj())),...uniq(addPair(3,5),2).map(([a,b])=>T.bondA(a+b,a,'w'))],
+  off:'Taruh 2 kancing di piring, tambah 3 lagi. Hitung semuanya bersama mulai dari satu.'},
+ {key:'t_tambah10',title:'Tambah sampai 10',lb:'tambah 10',obj:'kue',lo:6,hi:10,
+  story:'Kiki membuat kue untuk teman-teman. Ditambah lagi, jadi berapa kuenya?',
+  C:()=>uniq(addPair(6,10),5).map(([a,b])=>T.addC(a,b,rOf('kue'))),
+  P:()=>uniq(addPair(6,10),5).map(([a,b])=>T.addP(a,b,anyObj())),
+  A:()=>[...uniq(addPair(6,10),3).map(([a,b])=>T.tale('+',a,b,anyObj())),...uniq(addPair(6,10),2).map(([a,b])=>T.bondA(a+b,a,'w'))],
+  off:'Main warung: "Saya punya 6 jeruk, Ibu beri 3 lagi." Anak menghitung semua jeruknya.'},
+ {key:'t_kurang5',title:'Kurang sampai 5',lb:'kurang',obj:'balon',lo:2,hi:5,
+  story:'Kiki memegang balon. Wus, ada yang terbang! Tinggal berapa?',
+  C:()=>uniq(subPair(2,5),5).map(([n,b])=>T.subC(n,b,rOf('balon'))),
+  P:()=>uniq(subPair(2,5),5).map(([n,b])=>T.subP(n,b,pickObj(GOERS))),
+  A:()=>[...uniq(subPair(2,5),3).map(([n,b])=>T.tale('-',n,b,pickObj(GOERS))),...uniq(bondPick(3,5),2).map(([n,a,m])=>T.bondA(n,a,m))],
+  off:'Taruh 5 biskuit, makan 2 bersama anak. Tinggal berapa? Hitung yang masih ada.'},
+ {key:'t_kurang10',title:'Kurang sampai 10',lb:'kurang 10',obj:'kupu',lo:6,hi:10,
+  story:'Kupu-kupu hinggap di taman. Beberapa terbang pergi. Tinggal berapa yang hinggap?',
+  C:()=>uniq(subPair(6,10),5).map(([n,b])=>T.subC(n,b,rOf(pick(['kupu','balon','ikan'])))),
+  P:()=>uniq(subPair(6,10),5).map(([n,b])=>T.subP(n,b,pickObj(GOERS))),
+  A:()=>[...uniq(subPair(6,10),3).map(([n,b])=>T.tale('-',n,b,pickObj(GOERS))),...uniq(bondPick(6,10),2).map(([n,a,m])=>T.bondA(n,a,m))],
+  off:'Main bowling dengan 10 botol plastik: berapa yang jatuh, berapa yang masih berdiri?'},
+ {key:'t_campur',title:'Datang atau pergi?',lb:'campur',obj:'mobil',lo:2,hi:10,
+  story:'Di parkiran Kiki ada mobil yang datang dan ada yang pergi. Lihat baik-baik!',
+  C:()=>shuffle([...uniq(addPair(3,10),2).map(([a,b])=>T.addC(a,b,rOf('mobil'))),...uniq(subPair(3,10),2).map(([n,b])=>T.subC(n,b,rOf('mobil'))),pick([0,1])?T.addC(...addPair(3,8)(),rOf('bebek')):T.subC(...subPair(3,8)(),rOf('bebek'))]),
+  P:()=>shuffle([...uniq(addPair(3,10),2).map(([a,b])=>T.addP(a,b,pickObj(GOERS))),...uniq(subPair(3,10),3).map(([n,b])=>T.subP(n,b,pickObj(GOERS)))]),
+  A:()=>shuffle([...uniq(addPair(3,10),3).map(([a,b])=>T.tale('+',a,b,pickObj(GOERS))),...uniq(subPair(3,10),2).map(([n,b])=>T.tale('-',n,b,pickObj(GOERS)))]),
+  off:'Main bus-busan dengan boneka: ada yang naik, ada yang turun. Berapa penumpangnya sekarang?'},
+ {key:'t_ulang',title:'Petualangan besar',lb:'semua',obj:'bintang',lo:1,hi:20,
+  story:'Kiki naik ke puncak bukit! Ayo mainkan semua permainan yang sudah kamu kenal.',
+  C:()=>[T.count(R(11,16),anyObj()),T.split(R(6,9),anyObj()),T.fillup(R(2,8)),T.addC(...addPair(4,9)(),pickObj(GOERS)),T.subC(...subPair(4,9)(),pickObj(GOERS))],
+  P:()=>[T.dots(R(11,20),anyObj(),10,20),T.bondP(...bondPick(5,9)()),T.tenP(R(2,8)),T.addP(...addPair(4,10)(),anyObj()),T.subP(...subPair(4,10)(),pickObj(GOERS))],
+  A:()=>[T.seq(R(2,18),pick([0,1,2])),T.bondA(...bondPick(5,10)()),T.num(R(11,20),anyObj(),10,20),T.tale('+',...addPair(4,10)(),anyObj()),T.tale('-',...subPair(4,10)(),pickObj(GOERS))],
+  off:'Buat soal dari kegiatan sehari-hari: ada berapa piring di meja? Kalau datang satu tamu lagi, perlu berapa piring?'}
+];
+Object.assign(ASK,{gdots:'Kartu mana yang sama dengan angka ini?',track:'Lompat satu-satu sambil menghitung',seqT:'Angka berapa yang hilang?',seq:'Angka berapa yang hilang?',split:'Bagi ke dua piring',bondP:'Berapa titik di lingkaran kosong?',bondA:'Angka berapa di lingkaran kosong?',bondW:'Semuanya berapa?',fillup:'Isi kotak kosong sampai penuh',tenP:'Berapa lagi supaya penuh sepuluh?',addC:'Pindahkan yang datang ke keranjang',addC2:'Sekarang ada berapa?',addP:'Sekarang ada berapa semuanya?',subC:'Ketuk yang pergi',subC2:'Tinggal berapa?',subP:'Tinggal berapa?',tale:'Jadi berapa?'});
+Object.assign(GUIDE,{gdots:'Bacakan angkanya. Hitung titik di kartu bersama: sepuluh dulu, lalu lanjut sebelas, dua belas.',track:'Sebut angkanya bersama setiap anak melompat satu batu.',seqT:'Tunjuk dan sebut angkanya satu per satu dari awal. Angka mana yang terlewat?',seq:'Baca angkanya bersama dari kiri. Tanya: angka apa yang hilang?',split:'Ajak anak membagi benda ke dua piring, lalu ucapkan, misalnya: lima itu tiga dan dua. Tiap soal memakai cara yang berbeda.',bondP:'Lingkaran atas adalah semuanya, dua lingkaran bawah adalah bagiannya. Hitung titiknya bersama.',bondA:'Lingkaran atas adalah semuanya, dua lingkaran bawah adalah bagiannya. Boleh menghitung dengan jari.',bondW:'Dua bagian di bawah digabung jadi semuanya di atas. Boleh menghitung dengan jari.',fillup:'Hitung bersama saat anak mengisi kotak kosong. Ucapkan: sekian dan sekian jadi sepuluh.',tenP:'Hitung kotak yang masih kosong bersama.',addC:'Bacakan ceritanya: ada sekian, datang sekian lagi. Anak memindahkan yang datang ke keranjang.',addC2:'Hitung semua isi keranjang bersama, mulai dari satu.',addP:'Ceritakan gambarnya: ada sekian, datang sekian. Hitung semuanya bersama.',subC:'Bacakan ceritanya: ada sekian, lalu sekian pergi. Anak mengetuk benda yang pergi.',subC2:'Hitung bersama benda yang masih ada saja, yang pucat tidak dihitung.',subP:'Benda yang pucat sudah pergi. Hitung yang masih ada saja.',tale:'Bacakan ceritanya, misalnya: ada 3, datang 2, jadi berapa? Boleh memakai jari atau benda.'});
+let LESSONS=LT;
+
+/* ================= penyimpanan dan profil ================= */
+const KEY='berhitung-ceria-tunas-v1';
+let DB=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}})()||{profiles:[],cur:null,openAll:false,introSeen:false};
+const saveDB=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const P=()=>DB.profiles.find(p=>p.id===DB.cur);
+const COLORS=['#FF6B5B','#2EA8FF','#22C99A','#8E5CFF','#FF9F1C','#FF7EB6'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function prog(key){const p=P();p.prog=p.prog||{};return p.prog[key]=p.prog[key]||{sessions:0,lancar:false,days:[],own:0,tot:0}}
+function unlockedIdx(){if(DB.openAll)return LESSONS.length-1;const p=P();let i=0;while(i<LESSONS.length-1&&p.prog&&p.prog[LESSONS[i].key]&&p.prog[LESSONS[i].key].lancar)i++;return i}
+function nextIdx(){const u=unlockedIdx();for(let i=0;i<=u;i++)if(!prog(LESSONS[i].key).lancar)return i;return u}
+/* tingkat: Tunas lalu Tumbuh. Kemajuan keduanya di p.prog yang sama (kunci Tumbuh berawalan t_) */
+const doneAll=list=>{const p=P();return list.every(x=>p.prog&&p.prog[x.key]&&p.prog[x.key].lancar)};
+const tunasDone=()=>doneAll(LT);
+const tumbuhOpen=()=>DB.openAll||DB.openTumbuh||tunasDone();
+const tumbuhDone=()=>doneAll(LU);
+const mekarOpen=()=>DB.openAll||DB.openMekar||tumbuhDone();
+/* tingkat Mekar: kunci berawalan m_, di p.prog yang sama */
+function curView(){const p=P();let v=p.view||(tumbuhDone()?'mekar':tunasDone()?'tumbuh':'tunas');if(v==='mekar'&&!mekarOpen())v='tumbuh';if(v==='tumbuh'&&!tumbuhOpen())v='tunas';return v}
+function setLessons(){const v=curView();LESSONS=v==='mekar'?LM:v==='tumbuh'?LU:LT;return v}
+
+const app=$('#app');
+function title(sub){return `<header class="hdr">${kiki()}<div><h1><span class="g">Berhitung</span> <span class="s">Ceria</span></h1><p>${sub}</p></div>`}
+function screenProfiles(){
+  const list=DB.profiles.map(p=>`<button class="p" data-id="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button>`).join('');
+  app.innerHTML=`${title('tingkat Tunas, Tumbuh, dan Mekar, 3-6 tahun')}</header>
+  <div class="card"><h2>Siapa yang belajar hari ini?</h2><div class="prof">${list||'<p class="muted">Belum ada nama. Tambahkan nama panggilan anak di bawah.</p>'}</div></div>
+  <div class="card"><h2>Tambah anak</h2><input type="text" id="nm" maxlength="16" placeholder="Nama panggilan" autocomplete="off">
+  <div class="colors" id="cols">${COLORS.map((c,i)=>`<button aria-label="warna ${i+1}" data-c="${c}" class="${i===0?'on':''}" style="background:${c}"></button>`).join('')}</div>
+  <button class="btn" id="add">Tambah</button></div>`;
+  let col=COLORS[0];
+  app.querySelectorAll('#cols button').forEach(b=>b.onclick=()=>{col=b.dataset.c;app.querySelectorAll('#cols button').forEach(x=>x.classList.toggle('on',x===b))});
+  app.querySelectorAll('.p').forEach(b=>b.onclick=()=>{DB.cur=b.dataset.id;saveDB();screenHome()});
+  $('#add').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}const id='p'+Date.now();DB.profiles.push({id,name:n,color:col,prog:{},stickers:[],stars:0});DB.cur=id;saveDB();screenHome()};
+}
+
+/* ================= panduan awal untuk pendamping ================= */
+function cpaCard(){return `<ul>
+  <li><b>Benda (konkret):</b> anak mengetuk dan memindahkan benda. Setiap benda yang diketuk melompat dan diberi angka, jadi satu ketukan untuk satu benda.</li>
+  <li><b>Gambar (piktorial):</b> anak mencocokkan gambar benda dengan kartu titik.</li>
+  <li><b>Angka (abstrak):</b> anak memilih angka yang sesuai, atau memilih gambar untuk sebuah angka.</li></ul>`}
+function screenIntro(){
+  app.innerHTML=`${title('sebelum mulai, untuk pendamping')}</header>
+  <div class="card"><h2>Cara belajar di sini</h2>
+   <p style="margin:0">Halaman ini <b>tanpa suara</b>. Anda yang membacakan perintah dan angka, dengan suara biasa. Setiap soal punya satu kalimat petunjuk berwarna kuning untuk Anda.</p>
+   <p style="margin:8px 0 0">Setiap sesi sekitar 5-8 menit: <b>Sapa</b> (cerita Kiki), <b>Main</b> (benda bebas), <b>Latih</b> 9 soal, lalu <b>Hore</b>. Soal latihan selalu berurutan dari benda, ke gambar, ke angka:</p>
+   ${cpaCard()}
+   <ul><li>Bila anak diam atau keliru, tangan Kiki ${HAND} menunjuk jawabannya. Tidak ada tanda silang.</li>
+   <li>Di akhir sesi, tandai <b style="color:var(--mintd)">Sudah lancar</b> bila anak mengerjakan sendiri dengan yakin, sebaiknya setelah beberapa hari. Pelajaran berikutnya lalu terbuka.</li></ul>
+   <p class="muted" style="margin:10px 0 0">Ulangi kegiatan yang sama dengan benda nyata di rumah: sendok, kancing, tutup botol. Tiap pelajaran punya saran kegiatan tanpa layar.</p>
+  </div>
+  <button class="btn big" id="ok" style="margin-top:18px">Mengerti, mulai</button>`;
+  $('#ok').onclick=()=>{DB.introSeen=true;saveDB();screenHome()};
+}
+
+function screenIntroTumbuh(){
+  app.innerHTML=`${title('tingkat Tumbuh, untuk pendamping')}</header>
+  <div class="card"><h2>🌿 Tingkat Tumbuh, 4-5 tahun</h2>
+   <p style="margin:0">Anak menghitung sampai 20 dengan dua bingkai sepuluh, mengurutkan angka, mengenal <b>number bond</b> (satu jumlah dibagi menjadi dua bagian), lalu menambah dan mengurangi dengan benda.</p>
+   <ul><li><b>Number bond:</b> lingkaran atas adalah semuanya, dua lingkaran bawah adalah bagiannya. Contoh: 5 itu 3 dan 2.</li>
+   <li><b>Teman sepuluh:</b> pasangan yang jumlahnya 10, seperti 7 dan 3. Ini bekal penting untuk tingkat berikutnya.</li>
+   <li><b>Tambah dan kurang:</b> belum memakai tanda + dan −. Anak memakai cerita <b>datang</b> (bertambah) dan <b>pergi</b> (berkurang). Simbol baru dikenalkan di tingkat Mekar.</li></ul>
+   <p style="margin:8px 0 0">Satu sesi sekitar 8-10 menit: Sapa, Main, lalu <b>15 soal</b> (5 benda, 5 gambar, 5 angka), lalu Hore. Tetap tanpa suara: Anda yang membacakan cerita dan angkanya.</p>
+   <p class="muted" style="margin:10px 0 0">Pelajaran Tunas dan kemajuannya tetap tersimpan. Pindah tingkat lewat tombol Tunas dan Tumbuh di beranda.</p>
+  </div>
+  <button class="btn big" id="ok" style="margin-top:18px">Mengerti, mulai</button>`;
+  $('#ok').onclick=()=>{DB.tumbuhIntroSeen=true;saveDB();screenHome()};
+}
+
+function screenIntroMekar(){
+  app.innerHTML=`${title('tingkat Mekar, untuk pendamping')}</header>
+  <div class="card"><h2>🌸 Tingkat Mekar, 5-6 tahun</h2>
+   <p style="margin:0">Anak menghitung sampai 100 dengan <b>batang sepuluh</b> dan papan seratus, mulai memakai tanda <b>+</b>, <b>−</b>, dan <b>=</b>, lalu mengenal kelompok sama besar, berbagi sama rata, dan uang.</p>
+   <ul><li><b>Batang sepuluh:</b> satu batang berisi sepuluh. Angka 34 berarti 3 batang dan 4 satuan.</li>
+   <li><b>Bar model:</b> bar panjang adalah semuanya, potongannya adalah bagian-bagian. Ini kelanjutan number bond, dan dipakai untuk soal cerita.</li>
+   <li><b>Tambah lewat sepuluh:</b> penuhi bingkai pertama dulu memakai teman sepuluh, lalu lanjutkan sisanya.</li>
+   <li><b>Kelompok dan bagi:</b> belum memakai tanda × dan ÷. Anak menghitung lompat (dua, empat, enam) dan membagi satu-satu bergantian.</li>
+   <li><b>Uang:</b> koin seribu dan uang kertas 2.000, 5.000, 10.000, dan 20.000. Gambarnya disederhanakan, jadi tunjukkan juga uang asli di rumah.</li></ul>
+   <p style="margin:8px 0 0">Satu sesi sekitar 10 menit: Sapa, Main, lalu <b>15 soal</b> (5 benda, 5 gambar, 5 angka), lalu Hore. Tetap tanpa suara: Anda yang membacakan cerita, angka, dan kalimat matematikanya.</p>
+   <p class="muted" style="margin:10px 0 0">Kemajuan Tunas dan Tumbuh tetap tersimpan. Pindah tingkat lewat tombol Tunas, Tumbuh, dan Mekar di beranda.</p>
+  </div>
+  <button class="btn big" id="ok" style="margin-top:18px">Mengerti, mulai</button>`;
+  $('#ok').onclick=()=>{DB.mekarIntroSeen=true;saveDB();screenHome()};
+}
+
+/* ================= beranda ================= */
+function screenHome(){
+  const p=P();if(!p)return screenProfiles();
+  if(!DB.introSeen)return screenIntro();
+  const view=setLessons(),tum=view==='tumbuh',mek=view==='mekar',open=tumbuhOpen(),openM=mekarOpen();
+  if(tum&&!DB.tumbuhIntroSeen)return screenIntroTumbuh();
+  if(mek&&!DB.mekarIntroSeen)return screenIntroMekar();
+  const u=unlockedIdx(),nx=nextIdx(),allDone=LESSONS.every(x=>prog(x.key).lancar);
+  const stones=LESSONS.map((x,i)=>{const done=prog(x.key).lancar,open=i<=u;
+    const cls=done?'done':!open?'lock':i===nx?'next':'open';
+    return `<button class="stone ${cls}" data-i="${i}" ${open?'':'disabled aria-disabled="true"'} aria-label="pelajaran ${i+1}, ${esc(x.title)}${done?', sudah lancar':open?'':', belum dibuka'}"><span class="num">${i+1}</span>${open?`<span class="ic">${icon(x.obj)}</span><span class="lb">${x.lb}</span>`:'🔒'}${done?'<span class="tag">⭐</span>':''}</button>`}).join('');
+  const st=p.stickers||[];
+  const hello=allDone?(mek?`Hebat, ${esc(p.name)} sudah menyelesaikan tingkat Mekar! Semua tingkat Berhitung selesai.`:tum?`Hebat, ${esc(p.name)} sudah menyelesaikan tingkat Tumbuh! Tingkat Mekar sudah terbuka.`:`Hebat, ${esc(p.name)} sudah menyelesaikan tingkat Tunas! Tingkat Tumbuh sudah terbuka.`):`Halo ${esc(p.name)}! Hari ini: ${esc(LESSONS[nx].title)}.`;
+  app.innerHTML=`${title(mek?'tingkat Mekar: sampai 100, tanda + dan −, kelompok, uang':tum?'tingkat Tumbuh: sampai 20, number bond, tambah dan kurang':'benda dulu, gambar, lalu angka')}<div class="sp"></div>
+   <button class="chip" id="who"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button></header>
+  <div class="levels"><button class="lvl ${tum||mek?'':'on'}" id="lvT"><b>🌱 Tunas</b><small>3-4 tahun · ${LT.length} pelajaran</small></button>
+   <button class="lvl ${tum?'on':''} ${open?'':'off'}" id="lvU" ${open?'':'aria-disabled="true"'}><b>🌿 Tumbuh</b><small>${open?`4-5 tahun · ${LU.length} pelajaran`:`🔒 setelah ${LT.length} pelajaran lancar`}</small></button>
+   <button class="lvl ${mek?'on':''} ${openM?'':'off'}" id="lvM" ${openM?'':'aria-disabled="true"'}><b>🌸 Mekar</b><small>${openM?`5-6 tahun · ${LM.length} pelajaran`:`🔒 setelah ${LU.length} pelajaran Tumbuh lancar`}</small></button></div>
+  <div class="coach">${kiki('sm')}<div class="bubble">${hello}</div></div>
+  <button class="btn big" id="go">▶ Mulai pelajaran ${nx+1}</button>
+  <div class="card"><h2>Jalan pelajaran</h2><div class="path">${stones}</div>
+   <p class="muted" style="margin:10px 0 0">Pelajaran berikutnya terbuka setelah pendamping menandai pelajaran ini "sudah lancar".</p></div>
+  <div class="card"><h2>Koleksi stiker ${esc(p.name)}</h2><div class="stickers">${LESSONS.map(x=>st.includes(x.key)?`<span class="stk1" title="${esc(x.title)}">${icon(x.obj)}</span>`:'<span class="empty"></span>').join('')}</div>
+   <p class="muted" style="margin:8px 0 0">⭐ ${p.stars||0} bintang dari sesi belajar</p></div>
+  <div class="actions" style="margin-top:20px"><button class="btn ghost sm" id="ortu">🔒 Untuk orang tua</button></div>`;
+  $('#go').onclick=()=>startSession(nx);
+  $('#lvT').onclick=()=>{p.view='tunas';saveDB();screenHome()};
+  $('#lvU').onclick=()=>{if(!tumbuhOpen()){const b=$('#lvU');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}p.view='tumbuh';saveDB();screenHome()};
+  $('#lvM').onclick=()=>{if(!mekarOpen()){const b=$('#lvM');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}p.view='mekar';saveDB();screenHome()};
+  $('#who').onclick=screenProfiles;
+  $('#ortu').onclick=screenGate;
+  app.querySelectorAll('.stone').forEach(b=>{if(!b.disabled)b.onclick=()=>startSession(+b.dataset.i)});
+}
+
+/* ================= sesi ================= */
+let S=null,TOKEN=0,timers=[];
+const STEPS=['Sapa','Main','Latih','Hore'];
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+function frame(stepIdx,inner){
+  clearTimers();TOKEN++;
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home" aria-label="kembali ke beranda">🏠</button>
+   <div class="steps">${STEPS.map((s,k)=>`<span class="step ${k<stepIdx?'ok':k===stepIdx?'on':''}">${k<stepIdx?'✓ ':''}${s}</span>`).join('')}</div></div>
+   <div class="stage">${inner}</div>`;
+  $('#home').onclick=()=>{clearTimers();TOKEN++;screenHome()};
+  return TOKEN;
+}
+function startSession(i){const L=LESSONS[i];S={i,own:0,tot:0,first:prog(L.key).sessions===0};stepSapa()}
+
+/* ---- 1. Sapa: cerita Kiki ---- */
+function stepSapa(){
+  const L=LESSONS[S.i];
+  const show=L.pattern?[0,1,0,1,0].map(k=>({n:L.obj,c:OBJ[L.obj].colors[k]})):Array.from({length:Math.min(L.hi,5)},()=>({n:L.obj,c:OBJ[L.obj].colors[0]}));
+  frame(0,`<p class="ask">${esc(L.title)}</p>
+   <div class="scene">${kiki()}<div class="say">${esc(L.story)}</div></div>
+   <div class="field ro">${show.map(o=>`<span class="it">${ob(o)}</span>`).join('')}</div>
+   <div class="guide" style="margin-top:12px"><b>Pendamping:</b> bacakan cerita Kiki dengan gembira, lalu tekan tombol di bawah.</div>
+   <button class="btn big pulse" id="nx">Ayo main! ▶</button>`);
+  $('#nx').onclick=stepMain;
+}
+
+/* ---- 2. Main: benda bebas ---- */
+function stepMain(){
+  const L=LESSONS[S.i];
+  if(L.mainKind==='pv'){frame(1,`<p class="ask">Main batang sepuluh dan satuan</p>
+   <div class="guide"><b>Pendamping:</b> biarkan anak menambah dan mengurangi batang dan satuan sesukanya. Baca angkanya bersama, misalnya: dua puluh tiga. Sekitar 2 menit cukup.</div>
+   ${pvPanel()}<div class="msg" id="msg"></div><div class="actions"><button class="btn" id="nx">Lanjut ke latihan ▶</button></div>`);
+   bindPV({t:0,s:0});$('#nx').onclick=stepLatih;return}
+  if(L.mainKind==='uang'){frame(1,`<p class="ask">Main warung-warungan</p>
+   <div class="guide"><b>Pendamping:</b> biarkan anak mengetuk uang sesukanya, lalu sebut jumlahnya bersama, misalnya: lima ribu, enam ribu. Ketuk uang di atas untuk mengembalikannya. Sekitar 2 menit cukup.</div>
+   ${moneyPanel([1,2,5,10])}<div class="actions"><button class="btn" id="nx">Lanjut ke latihan ▶</button></div>`);
+   bindMoney({list:[]});$('#nx').onclick=stepLatih;return}
+  const pool=L.pattern?[0,1,2,0,1,2,0,1,2,0].map(k=>({n:L.obj,c:OBJ[L.obj].colors[k%OBJ[L.obj].colors.length]})):Array.from({length:L.hi>10?20:10},()=>({n:L.obj,c:OBJ[L.obj].colors[0]}));
+  const tk=frame(1,`<p class="ask">${L.pattern?'Susun bendanya sesukamu':'Pindahkan bendanya, lalu hitung'}</p>
+   <div class="guide"><b>Pendamping:</b> ${L.pattern?'biarkan anak menyusun sendiri. Bila anak membuat pola, ucapkan polanya bersama.':'biarkan anak memindahkan benda ke tikar. Sebut angkanya bersama setiap benda masuk.'} Sekitar 2 menit cukup.</div>
+   <div class="field" id="pool"></div>
+   <div class="mat"><div class="field" id="mat"></div>${L.pattern?'':'<div class="bignum" id="mc" style="margin-top:6px">0</div><div class="word" id="mw">nol</div>'}</div>
+   <div class="actions"><button class="btn ghost sm" id="clr">↺ Kosongkan</button><button class="btn" id="nx">Lanjut ke latihan ▶</button></div>`);
+  const inMat=[];let inPool=pool.map((o,k)=>k);
+  const draw=()=>{
+    $('#pool').innerHTML=inPool.map(k=>`<button class="it" data-k="${k}" aria-label="${OBJ[pool[k].n].w}">${ob(pool[k])}</button>`).join('');
+    $('#mat').innerHTML=inMat.map((k,j)=>`<button class="it" data-k="${k}">${ob(pool[k])}${L.pattern?'':`<span class="badge">${j+1}</span>`}</button>`).join('');
+    if(!L.pattern){$('#mc').textContent=inMat.length;$('#mw').textContent=WORD[inMat.length]}
+    $('#pool').querySelectorAll('.it').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;inPool=inPool.filter(x=>x!==k);inMat.push(k);draw();const last=$('#mat').lastElementChild;last&&last.classList.add('hop')});
+    $('#mat').querySelectorAll('.it').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;inMat.splice(inMat.indexOf(k),1);inPool.push(k);inPool.sort((a,b)=>a-b);draw()});
+  };
+  draw();
+  $('#clr').onclick=()=>{inMat.length=0;inPool=pool.map((o,k)=>k);draw()};
+  $('#nx').onclick=stepLatih;
+}
+
+/* ---- 3. Latih: 3 benda, 3 gambar, 3 angka ---- */
+function stepLatih(){
+  const L=LESSONS[S.i];
+  const list=[...L.C().map(t=>({...t,st:0})),...L.P().map(t=>({...t,st:1})),...L.A().map(t=>({...t,st:2}))];
+  S.list=list;S.n=0;nextTask();
+}
+const praise=()=>pick(['Betul!','Pintar!','Hebat!','Tepat sekali!','Keren!','Hore, benar!']);
+function nextTask(){
+  if(S.n>=S.list.length)return stepHore();
+  const t=S.list[S.n];S.n++;S.help=false;S.won=false;
+  RUN[t.k](t);
+}
+function head(t,askKey){
+  const L=LESSONS[S.i],lab=L.labels||['Benda','Gambar','Angka'];
+  return `<div class="cpa">${lab.map((x,k)=>`<span class="${k===t.st?'on':''}">${x}</span>`).join('')}</div>
+   <p class="ask">${ASK[askKey]}</p>
+   <div class="guide"><b>Pendamping:</b> ${GUIDE[askKey]}</div>`;
+}
+function tally(){return `<div class="tally ${S.list.length>9?'many':''}">${S.list.map((_,k)=>`<span class="${k<S.n-1?'on':''}">⭐</span>`).join('')}</div><div class="msg" id="msg"></div>`}
+function win(delay=1500){
+  if(S.won)return;S.won=true;S.tot++;if(!S.help)S.own++;
+  const sp=app.querySelectorAll('.tally span')[S.n-1];sp&&sp.classList.add('on');
+  const m=$('#msg');if(m)m.textContent=praise()+' ⭐';
+  const tk=TOKEN;later(()=>{if(tk===TOKEN)nextTask()},delay);
+}
+function addHand(el){if(!el||el.querySelector(':scope > .hand'))return;const h=document.createElement('span');h.className='hand';h.textContent=HAND;el.appendChild(h)}
+function clearHand(){app.querySelectorAll('.hand').forEach(h=>h.remove())}
+function idleHint(fn,ms=8000,start=true){const tk=TOKEN;let t=null;const arm=()=>{if(t)clearTimeout(t);t=later(()=>{if(tk===TOKEN&&!S.won){S.help=true;fn()}},ms)};if(start)arm();return arm}
+
+/* pilihan ganda umum: opts = [{html,val,cls}], correct val */
+function choice(stageHtml,opts,correct,askKey,t,optCls=''){
+  frame(2,`${head(t,askKey)}${stageHtml}<div class="opts">${opts.map(o=>`<button class="opt ${optCls}" data-v="${o.val}">${o.html}</button>`).join('')}</div>${tally()}`);
+  const right=app.querySelector(`.opt[data-v="${correct}"]`);
+  const arm=idleHint(()=>addHand(right),9000);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(S.won)return;
+    if(b.dataset.v==String(correct)){clearHand();b.classList.add('ok');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);win()}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;addHand(right);arm()}
+  });
+}
+
+const RUN={
+ /* hitung sambil ketuk */
+ count(t){
+  const items=Array.from({length:t.n},()=>t.o);
+  frame(2,`${head(t,'count')}<div class="field row5" id="f">${items.map((o,k)=>`<button class="it" data-k="${k}" aria-label="${OBJ[o.n].w}">${ob(o)}</button>`).join('')}</div>
+   <div class="bignum" id="bn" style="min-height:76px;margin-top:8px"></div><div class="word" id="bw"></div>${tally()}`);
+  const tk=TOKEN;let c=0,demo=false;
+  const btns=[...app.querySelectorAll('#f .it')];
+  const mark=b=>{c++;b.classList.add('on','hop');const s=document.createElement('span');s.className='badge';s.textContent=c;b.appendChild(s);$('#bn').textContent=c;$('#bw').textContent=WORD[c]};
+  const withDemo=S.first&&S.n===1;
+  const arm=idleHint(()=>{const nb=btns.find(b=>!b.classList.contains('on'));addHand(nb)},7000,!withDemo);
+  btns.forEach(b=>b.onclick=()=>{
+    if(demo||S.won)return;
+    if(b.classList.contains('on')){b.classList.remove('hop');void b.offsetWidth;b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),400);return}
+    clearHand();mark(b);arm();
+    if(c===t.n){$('#bn').style.color='var(--mintd)';win(1900)}
+  });
+  /* contoh tangan Kiki pada soal pertama di sesi pertama */
+  if(withDemo){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';
+    for(const b of btns){if(tk!==TOKEN)return;addHand(b);await wait(650);if(tk!==TOKEN)return;clearHand();mark(b);await wait(350)}
+    await wait(900);if(tk!==TOKEN)return;
+    btns.forEach(b=>{b.classList.remove('on','hop');const s=b.querySelector('.badge');s&&s.remove()});c=0;$('#bn').textContent='';$('#bw').textContent='';
+    $('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* ambil sebanyak target ke keranjang */
+ take(t){
+  const total=Math.min(10,t.n+R(2,4));
+  const tgt=t.show==='num'?`<div class="bignum">${t.n}</div>`:t.show==='dots'?dotsSVG(t.n):`<div class="bignum">${t.n}</div>${dotsSVG(t.n)}`;
+  frame(2,`${head(t,'take')}<div class="target">${tgt}</div>
+   <div class="takewrap"><div class="tray"><div class="lab">ambil dari sini</div><div class="field" id="tr"></div></div>
+   <div class="basket" id="bk"><div class="lab">🧺 keranjang</div><div class="field" id="bf"></div><div class="bcount" id="bc">0</div></div></div>
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div>${tally()}`);
+  let inB=[],inT=[...Array(total).keys()];
+  const draw=()=>{
+    $('#tr').innerHTML=inT.map(k=>`<button class="it" data-k="${k}">${ob(t.o)}</button>`).join('');
+    $('#bf').innerHTML=inB.map((k,j)=>`<button class="it" data-k="${k}">${ob(t.o)}<span class="badge">${j+1}</span></button>`).join('');
+    $('#bc').textContent=inB.length;
+    $('#tr').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(S.won)return;clearHand();const k=+b.dataset.k;inT=inT.filter(x=>x!==k);inB.push(k);draw();arm()});
+    $('#bf').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(S.won)return;clearHand();const k=+b.dataset.k;inB=inB.filter(x=>x!==k);inT.push(k);inT.sort((a,b)=>a-b);draw();arm()});
+  };
+  const hint=()=>{clearHand();if(inB.length<t.n)addHand($('#tr .it'));else if(inB.length>t.n)addHand($('#bf .it:last-of-type'));else addHand($('#ok'))};
+  const arm=idleHint(hint,9000);
+  draw();
+  $('#ok').onclick=()=>{if(S.won)return;
+    if(inB.length===t.n){clearHand();$('#ok').disabled=true;$('#bk').style.borderColor='var(--mint)';win()}
+    else{const bk=$('#bk');bk.classList.remove('wob');void bk.offsetWidth;bk.classList.add('wob');S.help=true;hint();$('#msg').textContent=inB.length<t.n?'Kurang, ambil lagi':'Kebanyakan, kembalikan satu'}};
+ },
+ /* isi bingkai sepuluh */
+ fill(t){
+  frame(2,`${head(t,'fill')}<div class="target"><div><div class="bignum">${t.n}</div><div class="word">${WORD[t.n]}</div></div></div>
+   <div class="tfs" id="tf">${Array.from({length:t.n>10?2:1},(_,f)=>`<div class="tframe">${Array.from({length:10},(_,j)=>{const k=f*10+j;return `<button class="tcell" data-k="${k}" aria-label="kotak ${k+1}"></button>`}).join('')}</div>`).join('')}</div>
+   <div class="bcount" id="bc" style="margin-top:8px">0</div>
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div>${tally()}`);
+  const cells=[...app.querySelectorAll('.tcell')];
+  const cnt=()=>cells.filter(c=>c.classList.contains('on')).length;
+  const hint=()=>{clearHand();const n=cnt();if(n<t.n)addHand(cells.find(c=>!c.classList.contains('on')));else if(n>t.n)addHand([...cells].reverse().find(c=>c.classList.contains('on')));else addHand($('#ok'))};
+  const arm=idleHint(hint,9000);
+  cells.forEach(c=>c.onclick=()=>{if(S.won)return;clearHand();c.classList.toggle('on');$('#bc').textContent=cnt();arm()});
+  $('#ok').onclick=()=>{if(S.won)return;const n=cnt();
+    if(n===t.n){clearHand();$('#ok').disabled=true;win()}
+    else{const f=$('#tf');f.classList.remove('wob');void f.offsetWidth;f.classList.add('wob');S.help=true;hint();$('#msg').textContent=n<t.n?'Kurang, tambah lagi':'Kebanyakan, ambil satu'}};
+ },
+ /* gambar -> kartu titik */
+ dots(t){
+  const items=Array.from({length:t.n},()=>t.o);
+  const opts=shuffle([t.n,...near(t.n,t.lo,t.hi)]).map(v=>({val:v,html:dotsSVG(v,'#2EA8FF')}));
+  choice(itemsHTML(items),opts,t.n,'dots',t,t.hi>5?'wide':'');
+ },
+ /* gambar -> angka */
+ num(t){
+  const items=Array.from({length:t.n},()=>t.o);
+  const opts=shuffle([t.n,...near(t.n,t.lo,t.hi)]).map(v=>({val:v,html:String(v)}));
+  choice(itemsHTML(items),opts,t.n,'num',t);
+ },
+ /* angka -> kelompok gambar */
+ group(t){
+  const vals=shuffle([t.n,...near(t.n,t.lo,t.hi)]);
+  const opts=vals.map(v=>{const o=anyObj();return{val:v,html:scatterHTML(Array.from({length:v},()=>o),{mini:true})}});
+  choice(`<div class="target"><div><div class="bignum">${t.n}</div><div class="word">${WORD[t.n]}</div></div></div>`,opts,t.n,'group',t,'wide');
+ },
+ /* bandingkan */
+ cmp(t){
+  const key=t.mode==='pv'?(t.more?'cmpPT':'cmpPF'):(t.more?'cmpT':'cmpF');
+  const o1=anyObj();let o2=anyObj();while(o2.n===o1.n)o2=anyObj();
+  const right=t.more?(t.a>t.b?0:1):(t.a<t.b?0:1);
+  const box=(v,o,k)=>{
+    let inner;
+    const cols=Math.max(5,t.a,t.b);
+    if(t.mode==='align')inner=`<div class="alrow" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:cols},(_,j)=>j<v?`<span class="it">${ob(o)}</span>`:'<span></span>').join('')}</div>`;
+    else if(t.mode==='scatter')inner=scatterHTML(Array.from({length:v},()=>o),{mini:true});
+    else if(t.mode==='pv')inner=`<div class="bignum">${v}</div><div class="hd hidden">${pvHTML(v,{mini:true})}</div>`;
+    else inner=`<div class="bignum">${v}</div><div class="hd hidden">${dotsSVG(v,'#FF9F1C')}</div>`;
+    return `<button class="cbox" data-k="${k}" aria-label="pilihan ${k+1}">${inner}</button>`;
+  };
+  frame(2,`${head(t,key)}<div class="cmp ${t.mode==='align'?'':'side'}">${box(t.a,o1,0)}${box(t.b,o2,1)}</div>${tally()}`);
+  const boxes=[...app.querySelectorAll('.cbox')];
+  const help=()=>{if(t.mode==='num'||t.mode==='pv')app.querySelectorAll('.hd').forEach(h=>h.classList.remove('hidden'));addHand(boxes[right])};
+  const arm=idleHint(help,9000);
+  boxes.forEach((b,k)=>b.onclick=()=>{if(S.won)return;
+    if(k===right){clearHand();b.classList.add('ok');app.querySelectorAll('.hd').forEach(h=>h.classList.remove('hidden'));win(1800)}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;help();arm()}});
+ },
+ /* pola */
+ pat(t){
+  const seq=Array.from({length:t.len+(t.mode==='build'?2:1)},(_,k)=>t.seq[k%t.seq.length]);
+  const blanks=t.mode==='build'?2:1;
+  const shownN=seq.length-blanks;
+  const key=t.mode==='build'?'build':'pick';
+  const tiles=t.mode==='build'?shuffle(['A','B']):shuffle(['A','B','X']);
+  frame(2,`${head(t,key)}<div class="pat" id="pt">${seq.map((s,k)=>k<shownN?`<span class="slot">${t.tiles[s].html}</span>`:`<span class="slot blank" data-k="${k}">?</span>`).join('')}</div>
+   <div class="tiles">${tiles.map(s=>`<button class="tile" data-s="${s}">${t.tiles[s].html}</button>`).join('')}</div>${tally()}`);
+  let pos=shownN;
+  const tb=s=>app.querySelector(`.tile[data-s="${s}"]`);
+  const hint=()=>{clearHand();addHand(tb(seq[pos]))};
+  const arm=idleHint(hint,9000);
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(S.won||pos>=seq.length)return;
+    const s=b.dataset.s;
+    if(s===seq[pos]){clearHand();const sl=app.querySelector(`.slot[data-k="${pos}"]`);sl.className='slot fill';sl.innerHTML=t.tiles[s].html;pos++;
+      if(pos>=seq.length){b.classList.add('ok');win(1700)}else arm()}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;hint();arm()}});
+ }
+};
+
+
+/* ================= permainan tingkat Tumbuh ================= */
+function bondHTML(w,l,r,{id='',small=false,q=''}={}){
+  return `<div class="bond ${small?'sm':''}" ${id?`id="${id}"`:''}><svg class="bl" viewBox="0 0 240 170" preserveAspectRatio="none" aria-hidden="true"><path d="M120 42L56 128M120 42L184 128" stroke="#23264F" stroke-width="5" stroke-linecap="round"/></svg><div class="bc w ${q==='w'?'q':''}">${w}</div><div class="bc l ${q==='l'?'q':''}">${l}</div><div class="bc r ${q==='r'?'q':''}">${r}</div></div>`;
+}
+const demoFirst=()=>S.first&&S.n===1;
+/* tanya angka setelah aksi benda (tambah dan kurang konkret) */
+function askAfter(box,askKey,ans,lo,hi,pre=''){
+  const vals=shuffle([ans,...near(ans,lo,hi)]);
+  box.innerHTML=`${pre}<p class="ask" style="margin-top:12px">${ASK[askKey]}</p><div class="guide"><b>Pendamping:</b> ${GUIDE[askKey]}</div><div class="opts">${vals.map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`;
+  box.classList.remove('hidden');
+  const right=box.querySelector(`.opt[data-v="${ans}"]`);
+  const arm=idleHint(()=>addHand(right),9000);
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.won)return;
+    if(+b.dataset.v===ans){clearHand();b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);win(1700)}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;addHand(right);arm()}});
+}
+Object.assign(RUN,{
+ /* angka -> kartu titik */
+ gdots(t){
+  const opts=shuffle([t.n,...near(t.n,t.lo,t.hi)]).map(v=>({val:v,html:dotsSVG(v,'#2EA8FF')}));
+  choice(`<div class="target"><div><div class="bignum">${t.n}</div><div class="word">${WORD[t.n]}</div></div></div>`,opts,t.n,'gdots',t,'wide');
+ },
+ /* lompat di jalur angka */
+ track(t){
+  const nums=range(t.s,t.e);
+  frame(2,`${head(t,'track')}<div class="trk" id="tk">${nums.map((v,k)=>`<button class="tt ${k===0?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
+   <div class="bignum" id="bn" style="margin-top:10px">${t.s}</div><div class="word" id="bw">${WORD[t.s]}</div>${tally()}`);
+  const tk=TOKEN,tiles=[...app.querySelectorAll('.tt')];let pos=0,demo=false;
+  const frog=()=>{app.querySelectorAll('.frog').forEach(f=>f.remove());const f=document.createElement('span');f.className='frog';f.textContent='🐸';tiles[pos].appendChild(f)};
+  const go=k=>{pos=k;tiles[k].classList.add('on');tiles[k].classList.remove('hop');void tiles[k].offsetWidth;tiles[k].classList.add('hop');frog();$('#bn').textContent=nums[k];$('#bw').textContent=WORD[nums[k]]};
+  frog();
+  const hint=()=>{clearHand();addHand(tiles[pos+1])};
+  const arm=idleHint(hint,7000,!demoFirst());
+  tiles.forEach((b,k)=>b.onclick=()=>{if(demo||S.won)return;
+    if(k===pos+1){clearHand();go(k);if(pos===nums.length-1){$('#bn').style.color='var(--mintd)';win(1800)}else arm()}
+    else if(k>pos+1){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;hint();arm()}});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';
+    for(const k of [1,2]){if(tk!==TOKEN)return;addHand(tiles[k]);await wait(700);if(tk!==TOKEN)return;clearHand();go(k);await wait(450)}
+    await wait(700);if(tk!==TOKEN)return;
+    tiles.forEach((b,k)=>{if(k>0)b.classList.remove('on','hop')});pos=0;frog();$('#bn').textContent=t.s;$('#bw').textContent=WORD[t.s];
+    $('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* jalur 10 angka, satu hilang */
+ seqT(t){
+  const nums=range(t.s,t.s+9),ans=nums[t.b];
+  const stage=`<div class="trk">${nums.map((v,k)=>k===t.b?'<span class="tt ro blank">?</span>':`<span class="tt ro">${v}</span>`).join('')}</div>`;
+  const opts=shuffle([ans,...near(ans,Math.max(1,t.s-1),t.s+10)]).map(v=>({val:v,html:String(v)}));
+  choice(stage,opts,ans,'seqT',t);
+ },
+ /* tiga angka berurutan, satu hilang */
+ seq(t){
+  const nums=[t.a,t.a+1,t.a+2],ans=nums[t.b];
+  const stage=`<div class="trk three">${nums.map((v,k)=>k===t.b?'<span class="tt ro blank">?</span>':`<span class="tt ro">${v}</span>`).join('')}</div>`;
+  const opts=shuffle([ans,...near(ans,1,20)]).map(v=>({val:v,html:String(v)}));
+  choice(stage,opts,ans,'seq',t);
+ },
+ /* bagi benda ke dua piring, tiap soal cara baru */
+ split(t){
+  const n=t.n;S.ways=S.ways||{};const found=S.ways[n]=S.ways[n]||[];
+  frame(2,`${head(t,'split')}<div id="bdw">${bondHTML(n,0,0,{small:true})}</div>
+   <div class="plates"><div class="plate" id="pa"><div class="field" id="fa"></div></div><div class="plate" id="pb"><div class="field" id="fb"></div></div></div>
+   <div class="ways" id="wy"></div>
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div>${tally()}`);
+  const tk=TOKEN;let A=range(0,n-1),B=[],demo=false;
+  const ways=()=>{$('#wy').innerHTML=found.length?`<span class="muted">sudah ditemukan:</span> `+found.map(([a,b])=>`<span class="way">${a} dan ${b}</span>`).join(''):''};
+  const draw=()=>{
+    $('#fa').innerHTML=A.map(k=>`<button class="it" data-k="${k}" aria-label="${OBJ[t.o.n].w}">${ob(t.o)}</button>`).join('');
+    $('#fb').innerHTML=B.map(k=>`<button class="it" data-k="${k}" aria-label="${OBJ[t.o.n].w}">${ob(t.o)}</button>`).join('');
+    $('#bdw').innerHTML=bondHTML(n,A.length,B.length,{small:true});
+    $('#fa').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(demo||S.won)return;clearHand();const k=+b.dataset.k;A=A.filter(x=>x!==k);B.push(k);draw();arm()});
+    $('#fb').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(demo||S.won)return;clearHand();const k=+b.dataset.k;B=B.filter(x=>x!==k);A.push(k);A.sort((x,y)=>x-y);draw();arm()});
+  };
+  const has=(a,b)=>found.some(w=>w[0]===a&&w[1]===b);
+  const allFound=()=>found.length>=n-1;
+  const hint=()=>{clearHand();if(!B.length)addHand($('#fa .it'));else if(!A.length)addHand($('#fb .it'));else if(has(A.length,B.length)&&!allFound())addHand(A.length>1?$('#fa .it'):$('#fb .it'));else addHand($('#ok'))};
+  const arm=idleHint(hint,9000,!demoFirst());
+  draw();ways();
+  $('#ok').onclick=()=>{if(demo||S.won)return;
+    const bad=()=>{const w=$('#bdw');w.classList.remove('wob');void w.offsetWidth;w.classList.add('wob');S.help=true;hint()};
+    if(!A.length||!B.length){bad();$('#msg').textContent='Isi kedua piring dulu';return}
+    if(has(A.length,B.length)&&!allFound()){bad();$('#msg').textContent='Cara ini sudah ada. Coba cara lain!';return}
+    if(!has(A.length,B.length))found.push([A.length,B.length]);
+    clearHand();$('#ok').disabled=true;ways();$('#msg').textContent=`${n} itu ${A.length} dan ${B.length}`;win(2200)};
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';
+    await wait(500);if(tk!==TOKEN)return;
+    const b=$('#fa .it');addHand(b);await wait(800);if(tk!==TOKEN)return;clearHand();
+    const k=A[0];A=A.filter(x=>x!==k);B.push(k);draw();await wait(1300);if(tk!==TOKEN)return;
+    A=range(0,n-1);B=[];draw();$('#msg').textContent='Sekarang giliranmu! Pindahkan berapa saja.';demo=false;arm();
+  })()}
+ },
+ /* number bond bergambar titik */
+ bondP(t){
+  const b=t.n-t.a;
+  const known=dotsSVG(t.a,'#FF9F1C');
+  const stage=bondHTML(dotsSVG(t.n,'#FF6B5B'),t.miss==='l'?'?':known,t.miss==='r'?'?':known,{q:t.miss});
+  const opts=shuffle([b,...near(b,1,t.n-1)]).map(v=>({val:v,html:dotsSVG(v,'#2EA8FF')}));
+  choice(stage,opts,b,'bondP',t,t.n>5?'wide':'');
+ },
+ /* number bond angka */
+ bondA(t){
+  const b=t.n-t.a;let stage,ans,key;
+  if(t.miss==='w'){stage=bondHTML('?',t.a,b,{q:'w'});ans=t.n;key='bondW'}
+  else{stage=bondHTML(t.n,t.miss==='l'?'?':t.a,t.miss==='r'?'?':t.a,{q:t.miss});ans=b;key='bondA'}
+  const opts=shuffle([ans,...near(ans,t.miss==='w'?2:1,t.miss==='w'?20:t.n-1)]).map(v=>({val:v,html:String(v)}));
+  choice(stage,opts,ans,key,t);
+ },
+ /* isi bingkai sepuluh sampai penuh */
+ fillup(t){
+  frame(2,`${head(t,'fillup')}<div class="tfs" id="tf"><div class="tframe">${Array.from({length:10},(_,k)=>`<button class="tcell ${k<t.a?'on fix':''}" data-k="${k}" aria-label="kotak ${k+1}"></button>`).join('')}</div></div>
+   <div class="row" style="justify-content:center;gap:22px;margin-top:10px"><div><div class="bignum" style="font-size:52px">${t.a}</div><div class="word">merah</div></div><div><div class="bignum" id="bc" style="font-size:52px;color:var(--sky)">0</div><div class="word">biru</div></div></div>${tally()}`);
+  const tk=TOKEN,cells=[...app.querySelectorAll('.tcell')],free=cells.slice(t.a);let demo=false;
+  const cnt=()=>free.filter(c=>c.classList.contains('b')).length;
+  const hint=()=>{clearHand();addHand(free.find(c=>!c.classList.contains('b')))};
+  const arm=idleHint(hint,8000,!demoFirst());
+  const check=()=>{$('#bc').textContent=cnt();if(cnt()===10-t.a){clearHand();free.forEach(c=>c.disabled=true);$('#msg').textContent=`${t.a} dan ${10-t.a} jadi 10`;win(2300)}else arm()};
+  cells.slice(0,t.a).forEach(c=>c.onclick=()=>{const f=$('#tf');f.classList.remove('wob');void f.offsetWidth;f.classList.add('wob')});
+  free.forEach(c=>c.onclick=()=>{if(demo||S.won)return;clearHand();c.classList.toggle('b');check()});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';await wait(500);if(tk!==TOKEN)return;
+    addHand(free[0]);await wait(800);if(tk!==TOKEN)return;clearHand();free[0].classList.add('b');$('#bc').textContent=1;await wait(1100);if(tk!==TOKEN)return;
+    free[0].classList.remove('b');$('#bc').textContent=0;$('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* berapa lagi supaya sepuluh */
+ tenP(t){
+  const b=10-t.a;
+  const opts=shuffle([b,...near(b,1,9)]).map(v=>({val:v,html:dotsSVG(v,'#2EA8FF')}));
+  choice(`<div class="target">${frameSVG(t.a,'#FF6B5B')}</div>`,opts,b,'tenP',t,'wide');
+ },
+ /* tambah dengan benda: pindahkan yang datang */
+ addC(t){
+  const vb=ARRIVE[t.o.n]||'datang';
+  frame(2,`${head(t,'addC')}<div class="takewrap"><div class="tray"><div class="lab">${vb} <b style="font-size:22px;color:var(--ink)">${t.b}</b></div><div class="field" id="tr"></div></div>
+   <div class="basket" id="bk"><div class="lab">🧺 sudah ada <b style="font-size:22px;color:var(--ink)">${t.a}</b></div><div class="field" id="bf"></div></div></div>
+   <div id="q" class="hidden"></div>${tally()}`);
+  const tk=TOKEN;let moved=0,demo=false;
+  const draw=()=>{
+    $('#tr').innerHTML=Array.from({length:t.b-moved},(_,k)=>`<button class="it" aria-label="${OBJ[t.o.n].w}">${ob(t.o)}</button>`).join('');
+    $('#bf').innerHTML=Array.from({length:t.a+moved},(_,k)=>`<span class="it ${k>=t.a?'on':''}">${ob(t.o)}</span>`).join('');
+    $('#tr').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(demo||S.won)return;clearHand();moved++;draw();const l=$('#bf').lastElementChild;l&&l.classList.add('hop');
+      if(moved===t.b){askAfter($('#q'),t.sym?'addS2':'addC2',t.a+t.b,1,10,t.sym?eqHTML([t.a,'+',t.b,'=','?'],'','sm'):'')}else arm()});
+  };
+  const arm=idleHint(()=>{if(moved<t.b)addHand($('#tr .it'))},8000,!demoFirst());
+  draw();
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';await wait(500);if(tk!==TOKEN)return;
+    addHand($('#tr .it'));await wait(800);if(tk!==TOKEN)return;clearHand();moved=1;draw();await wait(1200);if(tk!==TOKEN)return;
+    moved=0;draw();$('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* tambah bergambar */
+ addP(t){
+  const o2={n:t.o.n,c:OBJ[t.o.n].colors[1]||OBJ[t.o.n].colors[0]};
+  const vb=ARRIVE[t.o.n]||'datang';
+  const g=(k,o)=>`<div class="grp"><div class="field">${Array.from({length:k},()=>`<span class="it">${ob(o)}</span>`).join('')}</div></div>`;
+  const stage=`<div class="duo ro">${g(t.a,t.o)}<div class="arw">${vb}<br>➜</div>${g(t.b,o2)}</div>`;
+  const ans=t.a+t.b;
+  choice(stage+(t.sym?eqHTML([t.a,'+',t.b,'=','?'],'','sm'):''),shuffle([ans,...near(ans,2,10)]).map(v=>({val:v,html:String(v)})),ans,t.sym?'addPS':'addP',t);
+ },
+ /* kurang dengan benda: ketuk yang pergi */
+ subC(t){
+  const vb=LEAVE[t.o.n]||'pergi';
+  frame(2,`${head(t,'subC')}<div class="target"><div class="verb">${vb}</div><div class="bignum">${t.b}</div>${dotsSVG(t.b,'#A9AED1')}</div>
+   <div class="field row5" id="f">${Array.from({length:t.n},(_,k)=>`<button class="it" data-k="${k}" aria-label="${OBJ[t.o.n].w}">${ob(t.o)}</button>`).join('')}</div>
+   <div id="q" class="hidden"></div>${tally()}`);
+  const tk=TOKEN,btns=[...app.querySelectorAll('#f .it')];let demo=false;
+  const gone=()=>btns.filter(b=>b.classList.contains('gone')).length;
+  const arm=idleHint(()=>{if(gone()<t.b)addHand(btns.slice().reverse().find(b=>!b.classList.contains('gone')))},8000,!demoFirst());
+  btns.forEach(b=>b.onclick=()=>{if(demo||S.won||b.disabled)return;clearHand();b.classList.toggle('gone');
+    if(gone()===t.b){btns.forEach(x=>x.disabled=true);askAfter($('#q'),t.sym?'subS2':'subC2',t.n-t.b,0,10,t.sym?eqHTML([t.n,MIN,t.b,'=','?'],'','sm'):'')}else arm()});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';await wait(500);if(tk!==TOKEN)return;
+    const b=btns[btns.length-1];addHand(b);await wait(800);if(tk!==TOKEN)return;clearHand();b.classList.add('gone');await wait(1200);if(tk!==TOKEN)return;
+    b.classList.remove('gone');$('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* kurang bergambar */
+ subP(t){
+  const vb=LEAVE[t.o.n]||'pergi';
+  const stage=`<div class="target"><div class="verb">${vb} ${t.b}</div></div><div class="field row5 ro">${Array.from({length:t.n},(_,k)=>`<span class="it ${k>=t.n-t.b?'gone':''}">${ob(t.o)}</span>`).join('')}</div>`;
+  const ans=t.n-t.b;
+  choice(stage+(t.sym?eqHTML([t.n,MIN,t.b,'=','?'],'','sm'):''),shuffle([ans,...near(ans,1,10)]).map(v=>({val:v,html:String(v)})),ans,t.sym?'subPS':'subP',t);
+ },
+ /* cerita angka: ada a, datang atau pergi b */
+ tale(t){
+  const plus=t.op==='+',vb=plus?(ARRIVE[t.o.n]||'datang'):(LEAVE[t.o.n]||'pergi');
+  const ans=plus?t.a+t.b:t.a-t.b;
+  const stage=`<div class="tale"><div class="tc">${ob(t.o)}${t.a}</div><div class="ta ${plus?'pl':'mn'}">${vb}<b>${t.b}</b>➜</div><div class="tc q">?</div></div>`;
+  choice(stage+(t.sym?eqHTML([t.a,plus?'+':MIN,t.b,'=','?'],'','sm'):''),shuffle([ans,...near(ans,plus?2:1,plus?20:10)]).map(v=>({val:v,html:String(v)})),ans,t.sym?'taleS':'tale',t);
+ }
+});
+
+
+/* ================= tingkat Mekar (5-6 tahun) ================= */
+/* 15 soal per sesi: 5 benda, 5 gambar, 5 angka. Bilangan sampai 100 dengan
+   batang sepuluh dan papan seratus, tanda + dan − mulai dipakai, bar model,
+   tambah dan kurang lewat sepuluh, kelompok sama besar, bagi sama rata,
+   dan uang sederhana (ribuan). Tetap tanpa suara. */
+const SAT=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'];
+for(let n=WORD.length;n<=100;n++){const p=Math.floor(n/10),s=n%10;WORD[n]=n===100?'seratus':(p===1?'sepuluh':SAT[p]+' puluh')+(s?' '+SAT[s]:'')}
+const MIN='−';
+const rp=v=>`${v}.000`;
+const rpH=v=>`Rp ${rp(v)}`;
+/* batang sepuluh dan satuan */
+const RODC='#FF9F1C',UNITC='#2EA8FF';
+const rodSVG=(cls='rod')=>`<svg class="${cls}" viewBox="0 0 14 140" aria-hidden="true">${Array.from({length:10},(_,k)=>`<rect x="1" y="${1+k*13.8}" width="12" height="12.6" rx="2" fill="${RODC}" stroke="#23264F" stroke-width="1.2"/>`).join('')}</svg>`;
+const unitSVG=(cls='unit')=>`<svg class="${cls}" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" fill="${UNITC}" stroke="#23264F" stroke-width="1.2"/></svg>`;
+function pvHTML(n,{mini=false}={}){const t=Math.floor(n/10),s=n%10;
+  return `<div class="pv ${mini?'mini':''}" aria-label="${t} puluhan ${s} satuan">${Array.from({length:t},()=>rodSVG()).join('')}${s?`<div class="units">${Array.from({length:s},()=>unitSVG()).join('')}</div>`:''}</div>`}
+function pvNear(n,lo=1,hi=100){const t=Math.floor(n/10),s=n%10,sw=s*10+t;
+  const c=[sw,n+10,n-10,n+1,n-1,n+2].filter((x,i,a)=>x>=lo&&x<=hi&&x!==n&&a.indexOf(x)===i);
+  const first=shuffle(c.slice(0,3)),rest=c.slice(3);return [...first,...rest].slice(0,2)}
+const tdig=(lo,hi)=>()=>{let n;do{n=R(lo,hi)}while(n%10===0);return n};
+/* kalimat matematika */
+function eqHTML(tok,fmt,cls=''){return `<div class="eq ${cls}">${tok.map(x=>x==='?'?'<span class="q">?</span>':(x==='+'||x===MIN||x==='=')?`<span class="op">${x}</span>`:`<span>${fmt==='rp'?rp(x):x}</span>`).join('')}</div>`}
+/* bar model */
+function barHTML(parts,whole,{cells=false,slots=false}={}){
+  const lab=x=>x==='?'?'<span class="qq">?</span>':x;
+  return `<div class="barm">${whole!==''?`<div class="wl">${lab(whole)}</div><div class="brace"></div>`:''}<div class="segs">${parts.map(p=>`<div class="seg ${p.cls} ${cells?'hasc':''}" style="flex:${p.v}">${cells?Array.from({length:p.v},()=>`<span class="cell ${slots?'':'f'}"></span>`).join(''):''}</div>`).join('')}</div><div class="labs">${parts.map(p=>`<div style="flex:${p.v}">${lab(p.lab)}</div>`).join('')}</div></div>`}
+/* dua bingkai sepuluh bergambar: list[k] = {c:warna, x:dicoret} atau null */
+function fr20SVG(list){
+  let s=`<svg class="dots big2" viewBox="0 0 210 176" aria-hidden="true">`;
+  for(let f=0;f<2;f++){const oy=f*88;s+=`<rect x="2" y="${oy+2}" width="206" height="84" rx="10" fill="#23264F"/>`;
+   for(let k=0;k<10;k++){const x=6+(k%5)*40.4,y=oy+6+Math.floor(k/5)*40,d=list[f*10+k];s+=`<rect x="${x}" y="${y}" width="37" height="36" rx="6" fill="#fff"/>`;
+    if(d){s+=`<circle cx="${x+18.5}" cy="${y+18}" r="13" fill="${d.x?'#C9CCE0':d.c}"/>`;if(d.x)s+=`<path d="M${x+9} ${y+9}L${x+28} ${y+27}M${x+28} ${y+9}L${x+9} ${y+27}" stroke="#23264F" stroke-width="4" stroke-linecap="round"/>`}}}
+  return s+'</svg>'}
+/* uang: nilai dalam ribuan */
+const NOTEC={2:'#C9CED6',5:'#E8B77C',10:'#C7A6F0',20:'#9FD8A8'};
+function moneySVG(v){
+  if(v===1)return `<svg class="mon c" viewBox="0 0 64 64" aria-label="koin seribu"><circle cx="32" cy="32" r="29" fill="#DCE0E6" stroke="#7C838E" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#A9B0BA" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#23264F">1.000</text></svg>`;
+  return `<svg class="mon n" viewBox="0 0 120 64" aria-label="uang ${WORD[v]} ribu"><rect x="2" y="2" width="116" height="60" rx="8" fill="${NOTEC[v]||'#E8B77C'}" stroke="#23264F" stroke-width="3"/><circle cx="26" cy="32" r="15" fill="rgba(255,255,255,.5)"/><path d="M26 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="rgba(35,38,79,.25)"/><text x="80" y="42" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="${v>=10?23:27}" font-weight="700" fill="#23264F">${rp(v)}</text></svg>`}
+const monHTML=(list,{mini=false}={})=>`<div class="mong ${mini?'mini':''}">${list.map(moneySVG).join('')}</div>`;
+const priceHTML=(o,v)=>`<div class="price">${ob(o)}<span class="ptag">${rpH(v)}</span></div>`;
+/* dari daftar pecahan: ambil sebanyak mungkin yang besar */
+function makeChange(v,den){const out=[];const d=[...den].sort((a,b)=>b-a);for(const x of d)while(v>=x){out.push(x);v-=x}return out}
+const SHOP=['apel','kue','bola','balon','mobil','bunga','ikan','bebek'];
+
+Object.assign(T,{
+  tensC:n=>({k:'tensC',n}),                       // ketuk batang sepuluh: 10, 20, 30
+  build:n=>({k:'build',n}),                       // buat angka dengan batang dan satuan
+  pvP:(n,lo=1,hi=100)=>({k:'pvP',n,lo,hi}),       // gambar batang -> angka
+  pvA:(n,lo=1,hi=100)=>({k:'pvA',n,lo,hi}),       // angka -> gambar batang
+  pvT:n=>({k:'pvT',n}),                           // tabel puluhan satuan -> angka
+  chart:(s,d,k)=>({k:'chart',s,d,j:k}),           // lompat di papan seratus
+  cross:n=>({k:'cross',n}),                       // potongan papan seratus
+  eq:(tok,ans,lo,hi,fmt,key)=>({k:'eq',tok,ans,lo,hi,fmt,key}),
+  barC:(a,b)=>({k:'barC',a,b}),                   // susun balok ke bar
+  barP:(a,b,miss)=>({k:'barP',a,b,miss}),         // bar berkotak
+  barA:(a,b,miss)=>({k:'barA',a,b,miss}),         // bar angka
+  f20add:(a,b)=>({k:'f20add',a,b}),               // dua bingkai: tambah lewat sepuluh
+  f20P:(a,b)=>({k:'f20P',a,b}),
+  f20sub:(n,b)=>({k:'f20sub',n,b}),
+  f20sP:(n,b)=>({k:'f20sP',n,b}),
+  sign:(op,a,b,o)=>({k:'sign',op,a,b,o}),         // pilih tanda + atau −
+  grpC:(g,m,o)=>({k:'grpC',g,m,o}),               // isi piring sama banyak
+  grpP:(g,m,o)=>({k:'grpP',g,m,o}),
+  shareC:(g,m,o)=>({k:'shareC',g,m,o}),           // bagi sama rata
+  shareP:(g,m,o)=>({k:'shareP',g,m,o}),
+  shareA:(g,m)=>({k:'shareA',g,m}),
+  payC:(p,d,o)=>({k:'payC',p,d,o}),               // bayar dengan uang pas
+  monP:list=>({k:'monP',list}),                   // berapa jumlah uangnya
+  monM:v=>({k:'monM',v}),                         // uang ini sama dengan berapa koin
+  cheap:(more,o1,p1,o2,p2)=>({k:'cheap',more,o1,p1,o2,p2}),
+  change:(pay,p,o)=>({k:'change',pay,p,o})        // kembalian
+});
+const eqAdd=(a,b)=>T.eq([a,'+',b,'=','?'],a+b,1,20);
+const eqSub=(n,b)=>T.eq([n,MIN,b,'=','?'],n-b,0,20);
+const eqMiss=(a,c)=>T.eq([a,'+','?','=',c],c-a,1,c,'','eqM');
+const eqRep=(g,m)=>{const tok=[];for(let i=0;i<g;i++){if(i)tok.push('+');tok.push(m)}tok.push('=','?');return T.eq(tok,g*m,1,30,'','eqR')};
+const eqMon=(a,b,op='+')=>op==='+'?T.eq([a,'+',b,'=','?'],a+b,1,20,'rp','eqRp'):T.eq([a,MIN,b,'=','?'],a-b,1,20,'rp','eqRp');
+const symAdd=(lo,hi)=>()=>{const s=R(lo,hi),a=R(1,s-1);return[a,s-a]};
+const symSub=(lo,hi)=>()=>{const n=R(lo,hi),b=R(1,n-1);return[n,b]};
+const over10=()=>{const a=R(6,9),b=R(11-a,Math.min(9,18-a));return[a,b]};
+const under20=()=>{const n=R(11,18),b=R(n-9,Math.min(9,n-1));return[n,b]};
+const grpPair=()=>{const g=R(2,4),m=R(2,g===4?3:5);return[g,m]};
+const sharePair=()=>{const g=R(2,3),m=R(2,g===3?4:5);return[g,m]};
+const monList1=()=>{const big=pick([0,0,2,5]),c=R(1,big===5?4:4);return[...(big?[big]:[]),...Array(c).fill(1)]};
+const monList2=()=>{const n=R(2,4),out=[];for(let i=0;i<n;i++)out.push(pick([10,5,5,2,2,1,1]));out.sort((a,b)=>b-a);while(out.reduce((s,v)=>s+v,0)>20)out.shift();return out};
+const cheapQ=more=>{const o=shuffle(SHOP);let p1=R(1,15),p2;do{p2=R(1,15)}while(p2===p1);return T.cheap(more,rOf(o[0]),p1,rOf(o[1]),p2)};
+const changeQ=()=>{const pay=pick([5,10,10,20]),p=R(Math.max(1,pay-9),pay-1);return T.change(pay,p,rOf(pick(SHOP)))};
+
+const LM=[
+ {key:'m_puluh',title:'Batang sepuluh',lb:'10 20 30',obj:'kancing',lo:10,hi:100,mainKind:'pv',
+  story:'Kiki merangkai manik jadi batang. Satu batang isinya sepuluh manik. Ayo hitung batangnya: sepuluh, dua puluh, tiga puluh!',
+  C:()=>[T.tensC(3),T.tensC(R(4,5)),T.tensC(R(6,7)),T.tensC(R(8,9)),T.tensC(10)],
+  P:()=>distinct(1,9,5).map(k=>T.pvP(k*10)),
+  A:()=>distinct(1,9,5).map(k=>T.pvA(k*10)),
+  off:'Ikat stik es krim atau sedotan per sepuluh dengan karet. Hitung ikatannya bersama: sepuluh, dua puluh, tiga puluh.'},
+ {key:'m_satuan',title:'Puluhan dan satuan',lb:'puluhan',obj:'bintang',lo:11,hi:100,mainKind:'pv',
+  story:'Kiki punya batang sepuluh dan beberapa manik lepas. Berapa semuanya? Hitung batangnya dulu, lalu manik lepasnya.',
+  C:()=>uniq(tdig(11,50),5).map(n=>T.build(n)),
+  P:()=>uniq(tdig(11,50),5).map(n=>T.pvP(n)),
+  A:()=>[...uniq(tdig(11,50),2).map(n=>T.pvT(n)),...uniq(tdig(11,50),2).map(n=>T.pvA(n)),(()=>{let a=tdig(11,50)(),b;do{b=tdig(11,50)()}while(b===a);return T.cmp(a,b,true,'pv')})()],
+  off:'Tulis angka 23 di kertas. Anak mengambil 2 ikat stik sepuluh dan 3 stik lepas, lalu membaca angkanya.'},
+ {key:'m_100',title:'Sampai 100',lb:'100',obj:'bebek',lo:1,hi:100,mainKind:'pv',labels:['Lompat','Gambar','Angka'],
+  story:'Ini papan seratus Kiki. Angkanya berjajar dari 1 sampai 100. Ayo melompat di papan!',
+  C:()=>{const s=R(41,52),u=R(1,9);return[T.chart(s,1,6),T.chart(10,10,9),T.chart(u,10,5),T.build(tdig(51,99)()),T.build(pick([60,70,80,90,100]))]},
+  P:()=>[...distinct(2,9,3).map(r=>T.seqT(r*10+1,R(1,8))),...uniq(tdig(51,99),2).map(n=>T.pvP(n))],
+  A:()=>{const c=()=>{let n;do{n=R(12,89)}while(n%10<2);return n};const cp=()=>{const a=tdig(30,99)(),b=pick([a+10,a-10,Math.floor(a/10)*10+R(1,9)]);return b===a||b<11||b>99?[a,a>50?a-11:a+11]:[a,b]};
+   return[T.cross(c()),T.cross(c()),...[true,false].map(m=>{const[a,b]=cp();return T.cmp(a,b,m,'pv')}),T.pvT(tdig(51,99)())]},
+  off:'Hitung lompat sepuluh-sepuluh sambil bertepuk sampai seratus. Atau cari angka di kalender dan jam dinding.'},
+ {key:'m_plus',title:'Tanda tambah',lb:'+',obj:'ikan',lo:2,hi:10,
+  story:'Kiki punya tanda baru: tanda tambah (+), artinya digabung atau datang lagi. Tanda sama dengan (=) menunjukkan hasilnya.',
+  C:()=>uniq(symAdd(3,10),5).map(([a,b])=>({...T.addC(a,b,rOf(pick(['ikan','bebek','apel']))),sym:true})),
+  P:()=>uniq(symAdd(3,10),5).map(([a,b])=>({...T.addP(a,b,anyObj()),sym:true})),
+  A:()=>uniq(symAdd(3,10),5).map(([a,b])=>eqAdd(a,b)),
+  off:'Tulis 3 + 2 = ... di kertas. Anak menaruh 3 kancing dan 2 kancing di bawah angkanya, lalu menghitung hasilnya.'},
+ {key:'m_minus',title:'Tanda kurang',lb:MIN,obj:'balon',lo:2,hi:10,
+  story:'Ini tanda kurang (−), artinya ada yang diambil atau pergi. Balon Kiki ada yang terbang. Berapa sisanya?',
+  C:()=>uniq(symSub(3,10),5).map(([n,b])=>({...T.subC(n,b,rOf(pick(['balon','kupu','kue']))),sym:true})),
+  P:()=>uniq(symSub(3,10),5).map(([n,b])=>({...T.subP(n,b,pickObj(GOERS)),sym:true})),
+  A:()=>uniq(symSub(3,10),5).map(([n,b])=>eqSub(n,b)),
+  off:'Tulis 5 − 2 = ... di kertas. Taruh 5 kancing, ambil 2, lalu hitung yang tersisa bersama.'},
+ {key:'m_bar',title:'Bar model',lb:'bar',obj:'kue',lo:2,hi:10,labels:['Balok','Gambar','Angka'],
+  story:'Kiki menyusun balok jadi satu bar panjang. Bagian merah dan bagian biru digabung jadi semuanya.',
+  C:()=>uniq(symAdd(4,10),5).map(([a,b])=>T.barC(a,b)),
+  P:()=>[...uniq(symAdd(4,10),3).map(([a,b])=>T.barP(a,b,'w')),...uniq(symAdd(4,10),2).map(([a,b])=>T.barP(a,b,'b'))],
+  A:()=>[...uniq(symAdd(5,15),2).map(([a,b])=>T.barA(a,b,'w')),...uniq(symAdd(5,12),2).map(([a,b])=>T.barA(a,b,'b')),(()=>{const[a,b]=symAdd(4,10)();return eqMiss(a,a+b)})()],
+  off:'Susun balok atau tutup botol dua warna dalam satu baris. Hitung yang merah, yang biru, lalu semuanya. Gambar barnya di kertas.'},
+ {key:'m_tambah20',title:'Tambah lewat sepuluh',lb:'+ 20',obj:'apel',lo:6,hi:20,
+  story:'Kiki punya dua bingkai sepuluh. Penuhi bingkai pertama dulu, lalu lanjut ke bingkai kedua. Jadi lebih mudah dihitung!',
+  C:()=>uniq(over10,5).map(([a,b])=>T.f20add(a,b)),
+  P:()=>uniq(over10,5).map(([a,b])=>T.f20P(a,b)),
+  A:()=>uniq(over10,5).map(([a,b])=>eqAdd(a,b)),
+  off:'Pakai dua karton telur. Isi 8 lalu tambah 5: penuhi karton pertama dulu (8 dan 2), sisanya 3 masuk karton kedua. Jadi 13.'},
+ {key:'m_kurang20',title:'Kurang dari 20',lb:MIN+' 20',obj:'kupu',lo:6,hi:20,
+  story:'Ada banyak kupu-kupu di dua kotak bunga Kiki. Beberapa terbang. Ambil dari kotak kedua dulu, lalu hitung sisanya.',
+  C:()=>uniq(under20,5).map(([n,b])=>T.f20sub(n,b)),
+  P:()=>uniq(under20,5).map(([n,b])=>T.f20sP(n,b)),
+  A:()=>uniq(under20,5).map(([n,b])=>eqSub(n,b)),
+  off:'Taruh 15 tutup botol di dua karton telur. Ambil 6. Tinggal berapa? Hitung yang masih ada bersama.'},
+ {key:'m_cerita',title:'Tambah atau kurang?',lb:'+ '+MIN,obj:'mobil',lo:2,hi:20,
+  story:'Di jalan raya Kiki ada mobil yang datang dan ada yang pergi. Dengarkan ceritanya, lalu pilih tandanya.',
+  C:()=>shuffle([...uniq(symAdd(4,10),2).map(([a,b])=>({...T.addC(a,b,rOf('mobil')),sym:true})),...uniq(symSub(4,10),2).map(([n,b])=>({...T.subC(n,b,rOf('mobil')),sym:true})),(()=>{const[a,b]=symAdd(5,10)();return T.barC(a,b)})()]),
+  P:()=>shuffle([...uniq(symAdd(4,15),3).map(([a,b])=>T.sign('+',a,b,pickObj(GOERS))),...uniq(symSub(4,15),2).map(([n,b])=>T.sign(MIN,n,b,pickObj(GOERS)))]).slice(0,5),
+  A:()=>shuffle([...uniq(symAdd(4,15),3).map(([a,b])=>({...T.tale('+',a,b,pickObj(GOERS)),sym:true})),...uniq(symSub(4,10),2).map(([n,b])=>({...T.tale('-',n,b,pickObj(GOERS)),sym:true}))]),
+  off:'Buat cerita bersama: "Di bus ada 6 orang, 2 turun." Tanya: tambah atau kurang? Lalu hitung dan tulis kalimatnya.'},
+ {key:'m_kelompok',title:'Kelompok sama besar',lb:'kelompok',obj:'bunga',lo:2,hi:20,
+  story:'Kiki menaruh bunga di beberapa piring. Setiap piring isinya sama banyak. Berapa semua bunganya?',
+  C:()=>uniq(grpPair,5).map(([g,m])=>T.grpC(g,m,rOf(pick(['bunga','kue','apel'])))),
+  P:()=>uniq(grpPair,5).map(([g,m])=>T.grpP(g,m,anyObj())),
+  A:()=>uniq(grpPair,5).map(([g,m])=>eqRep(g,m)),
+  off:'Siapkan 3 piring, taruh 2 biskuit di tiap piring. Hitung lompat bersama: dua, empat, enam.'},
+ {key:'m_bagi',title:'Bagi sama rata',lb:'bagi',obj:'kue',lo:2,hi:15,
+  story:'Kiki membagi kue untuk teman-temannya. Semua harus dapat sama banyak, supaya adil!',
+  C:()=>uniq(sharePair,5).map(([g,m])=>T.shareC(g,m,rOf(pick(['kue','apel','kancing'])))),
+  P:()=>uniq(sharePair,5).map(([g,m])=>T.shareP(g,m,anyObj())),
+  A:()=>uniq(sharePair,5).map(([g,m])=>T.shareA(g,m)),
+  off:'Bagi 12 kacang untuk 3 boneka: satu untukmu, satu untukmu, satu untukmu, sampai habis. Masing-masing dapat berapa?'},
+ {key:'m_uang1',title:'Kenal uang',lb:'uang',obj:'koin',lo:1,hi:10,mainKind:'uang',
+  story:'Kiki main warung-warungan. Ini koin seribu. Lima koin seribu sama dengan selembar uang lima ribu!',
+  C:()=>distinct(2,9,5).map(p=>T.payC(p,[1],rOf(pick(SHOP)))),
+  P:()=>uniq(monList1,5).map(l=>T.monP(l)),
+  A:()=>[...shuffle([2,5,pick([2,5])]).map(v=>T.monM(v)),eqMon(R(1,5),R(1,4)),eqMon(pick([2,5]),R(1,3))],
+  off:'Main warung di rumah dengan koin seribu. Beri harga Rp 3.000 untuk sebuah kue, lalu anak membayar dengan koin.'},
+ {key:'m_uang2',title:'Belanja di warung',lb:'belanja',obj:'kue',lo:1,hi:20,mainKind:'uang',
+  story:'Kiki belanja di warung. Bayar dengan uang yang pas, bandingkan harganya, lalu hitung kembaliannya.',
+  C:()=>distinct(3,15,5).map(p=>T.payC(p,[1,2,5,10],rOf(pick(SHOP)))),
+  P:()=>[cheapQ(false),cheapQ(true),cheapQ(pick([true,false])),...uniq(monList2,2).map(l=>T.monP(l))],
+  A:()=>[changeQ(),changeQ(),changeQ(),eqMon(pick([5,10]),R(1,4)),eqMon(10,pick([2,5]),MIN)],
+  off:'Ajak anak membayar sendiri di warung dengan uang pas, misalnya Rp 5.000 untuk dua jajan. Hitung bersama kembaliannya bila ada.'},
+ {key:'m_ulang',title:'Petualangan besar',lb:'semua',obj:'bintang',lo:1,hi:100,
+  story:'Kiki sampai di taman bunga paling atas! Ayo mainkan semua permainan yang sudah kamu kenal.',
+  C:()=>[T.build(tdig(21,89)()),(()=>{const[a,b]=over10();return T.f20add(a,b)})(),(()=>{const[g,m]=grpPair();return T.grpC(g,m,anyObj())})(),(()=>{const[g,m]=sharePair();return T.shareC(g,m,anyObj())})(),T.payC(R(4,12),[1,2,5,10],rOf(pick(SHOP)))],
+  P:()=>[T.pvP(tdig(21,99)()),(()=>{const[a,b]=symAdd(5,10)();return T.barP(a,b,pick(['w','b']))})(),(()=>{const[n,b]=under20();return T.f20sP(n,b)})(),(()=>{const[g,m]=grpPair();return T.grpP(g,m,anyObj())})(),T.monP(monList2())],
+  A:()=>{let n;do{n=R(12,89)}while(n%10<2);return[T.cross(n),(()=>{const[a,b]=over10();return eqAdd(a,b)})(),(()=>{const[x,b]=under20();return eqSub(x,b)})(),(()=>{const[g,m]=sharePair();return T.shareA(g,m)})(),changeQ()]},
+  off:'Main pasar-pasaran: hitung barang, beri harga, bayar dengan uang mainan, lalu hitung kembaliannya bersama.'}
+];
+Object.assign(ASK,{tensC:'Ketuk tiap batang sambil menghitung puluhan',build:'Buat angka ini dengan batang dan satuan',pvP:'Berapa semuanya? Pilih angkanya',pvA:'Gambar mana yang sama dengan angka ini?',pvT:'Puluhan dan satuan ini angka berapa?',cmpPT:'Angka mana yang lebih besar?',cmpPF:'Angka mana yang lebih kecil?',chart1:'Lompat satu-satu di papan seratus',chart10:'Lompat sepuluh-sepuluh di papan seratus',cross:'Angka berapa di tengah?',
+ addS2:'Berapa hasilnya?',subS2:'Berapa hasilnya?',addPS:'Berapa hasilnya?',subPS:'Berapa hasilnya?',eq:'Berapa hasilnya?',eqM:'Angka berapa yang hilang?',eqR:'Berapa hasilnya?',eqRp:'Berapa jumlah uangnya?',
+ barC:'Susun balok ke dalam bar',barC2:'Semuanya berapa?',barP:'Angka berapa di tanda tanya?',barA:'Angka berapa di tanda tanya?',
+ f20add:'Tambahkan bulatan biru sebanyak angka ini',f20add2:'Berapa hasilnya?',f20P:'Berapa hasilnya?',f20sub:'Ketuk bulatan yang diambil',f20sub2:'Tinggal berapa?',f20sP:'Berapa hasilnya?',
+ sign:'Tanda apa yang tepat?',taleS:'Berapa hasilnya?',grpC:'Isi setiap piring sama banyak',grpC2:'Berapa semuanya?',grpP:'Berapa semuanya?',shareC:'Bagi sama rata ke semua piring',shareC2:'Tiap piring dapat berapa?',shareP:'Tiap piring dapat berapa?',shareA:'Tiap bagian berapa?',
+ payC:'Bayar dengan uang yang pas',monP:'Berapa jumlah uangnya?',monM:'Koin mana yang sama dengan uang ini?',cheapT:'Mana yang lebih mahal?',cheapF:'Mana yang lebih murah?',change:'Berapa kembaliannya?'});
+Object.assign(GUIDE,{tensC:'Hitung bersama: sepuluh, dua puluh, tiga puluh. Satu batang berisi sepuluh.',build:'Bacakan angkanya. Contoh 34: tiga puluh empat, berarti 3 batang sepuluh dan 4 satuan.',pvP:'Hitung batangnya dulu: sepuluh, dua puluh. Lalu lanjut menghitung satuannya: dua puluh satu, dua puluh dua.',pvA:'Bacakan angkanya. Angka depan adalah banyak batang, angka belakang adalah banyak satuan.',pvT:'Baca bersama, misalnya: 3 puluhan dan 4 satuan, jadi tiga puluh empat.',cmpPT:'Bandingkan puluhannya dulu. Bila puluhannya sama, bandingkan satuannya.',cmpPF:'Bandingkan puluhannya dulu. Bila puluhannya sama, bandingkan satuannya.',chart1:'Sebut angkanya bersama setiap anak melompat ke kotak berikutnya.',chart10:'Turun satu baris berarti tambah sepuluh. Sebut angkanya bersama: dua puluh, tiga puluh.',cross:'Di papan seratus, kiri kurang satu, kanan tambah satu, atas kurang sepuluh, bawah tambah sepuluh.',
+ addS2:'Baca kalimatnya bersama, misalnya: tiga tambah dua sama dengan lima. Tanda + artinya digabung.',subS2:'Baca kalimatnya bersama, misalnya: lima kurang dua sama dengan tiga. Tanda − artinya diambil atau pergi.',addPS:'Tunjuk gambarnya sambil membaca kalimat tambahnya.',subPS:'Tunjuk gambarnya sambil membaca kalimat kurangnya. Yang pucat sudah pergi.',eq:'Baca kalimatnya bersama. Boleh memakai jari atau benda untuk menghitung.',eqM:'Baca: sekian tambah berapa sama dengan sekian? Boleh menghitung maju dengan jari.',eqR:'Angkanya sama semua. Hitung lompat bersama, misalnya: dua, empat, enam.',eqRp:'Baca seribu, dua ribu, dan seterusnya. Cukup hitung ribuannya.',
+ barC:'Ketuk balok satu per satu. Bagian merah dan biru digabung jadi satu bar.',barC2:'Hitung semua balok di bar, atau lanjutkan dari bagian merah.',barP:'Angka di atas adalah semuanya. Angka di bawah adalah bagian-bagiannya.',barA:'Bar tanpa kotak kecil. Bila ragu, gambar kotaknya di kertas atau pakai jari.',
+ f20add:'Isi bingkai pertama sampai penuh dulu, lalu lanjut ke bingkai kedua. Ucapkan: delapan dan dua jadi sepuluh, lalu sisanya.',f20add2:'Satu bingkai penuh berarti sepuluh. Lanjut hitung: sebelas, dua belas, tiga belas.',f20P:'Bingkai pertama penuh berarti sepuluh. Lanjut hitung di bingkai kedua.',f20sub:'Ambil dari bingkai kedua dulu. Bila habis, lanjut dari bingkai pertama.',f20sub2:'Hitung bulatan yang masih ada. Yang dicoret tidak dihitung.',f20sP:'Bulatan yang dicoret sudah diambil. Hitung yang tersisa.',
+ sign:'Bacakan ceritanya. Datang atau ditambah memakai +, pergi atau diambil memakai −.',taleS:'Bacakan ceritanya, lalu kalimat matematikanya.',grpC:'Ketuk piring untuk menaruh satu benda. Ketuk benda di piring untuk mengambilnya kembali.',grpC2:'Hitung lompat per piring, misalnya: tiga, enam, sembilan.',grpP:'Hitung per kelompok. Semua kelompok isinya sama banyak.',shareC:'Ketuk piring bergantian, satu untuk tiap piring, sampai benda habis.',shareC2:'Hitung isi satu piring saja, karena semua piring sama banyak.',shareP:'Bagikan dengan jari: satu untuk tiap piring, bergantian, sampai habis.',shareA:'Bar dibagi menjadi bagian yang sama panjang. Coba tebak: kalau tiap bagian 2, semuanya berapa?',
+ payC:'Bacakan harganya. Anak mengetuk uang untuk membayar dan bisa mengambilnya kembali.',monP:'Mulai dari uang yang paling besar, lalu tambahkan seribu-seribu.',monM:'Contoh: uang lima ribu sama dengan lima koin seribu. Hitung koinnya.',cheapT:'Bandingkan angka harganya. Angka yang lebih besar berarti lebih mahal.',cheapF:'Bandingkan angka harganya. Angka yang lebih kecil berarti lebih murah.',change:'Hitung maju dari harga sampai uang yang dibayar. Misalnya dari tujuh ribu: delapan, sembilan, sepuluh. Kembaliannya tiga ribu.'});
+
+/* tombol batang dan satuan (dipakai di Main dan soal Buat angka) */
+function pvPanel(){return `<div class="mat pvm" id="pm"><div id="pvb">${pvHTML(0)}</div><div class="pvn"><b id="pt">0</b> puluhan · <b id="ps">0</b> satuan</div><div class="bignum" id="pn" style="font-size:60px">0</div><div class="word" id="pw">nol</div></div>
+ <div class="pvc"><div class="pvcol"><div class="lab">batang sepuluh</div><button class="sup" id="rp" aria-label="tambah satu batang sepuluh">+ ${rodSVG('r')}</button><button class="sup gh" id="rm" aria-label="kurangi satu batang">${MIN} ${rodSVG('r')}</button></div>
+ <div class="pvcol"><div class="lab">satuan</div><button class="sup" id="up" aria-label="tambah satu satuan">+ ${unitSVG('u')}</button><button class="sup gh" id="um" aria-label="kurangi satu satuan">${MIN} ${unitSVG('u')}</button></div></div>`}
+function bindPV(st,onChange,isLocked=()=>false){
+  const draw=()=>{const v=st.t*10+st.s;$('#pvb').innerHTML=pvHTML(v);$('#pt').textContent=st.t;$('#ps').textContent=st.s;$('#pn').textContent=v;$('#pw').textContent=WORD[v];onChange&&onChange()};
+  const no=id=>{const b=$('#'+id);b.classList.remove('no');void b.offsetWidth;b.classList.add('no')};
+  $('#rp').onclick=()=>{if(isLocked())return;clearHand();if(st.t*10+st.s+10>100)return no('rp');st.t++;draw()};
+  $('#rm').onclick=()=>{if(isLocked())return;clearHand();if(!st.t)return no('rm');st.t--;draw()};
+  $('#up').onclick=()=>{if(isLocked())return;clearHand();if(st.t*10+st.s+1>100)return no('up');if(st.s===9){st.s=0;st.t++;const m=$('#msg');if(m)m.textContent='Sepuluh satuan ditukar jadi satu batang!'}else st.s++;draw()};
+  $('#um').onclick=()=>{if(isLocked())return;clearHand();if(!st.s)return no('um');st.s--;draw()};
+  draw();return draw;
+}
+/* Main untuk pelajaran uang */
+function moneyPanel(den){return `<div class="mat pvm"><div class="lab">uang yang dibayar</div><div class="mong" id="paid"></div><div class="rpt" id="tot">Rp 0</div></div>
+ <div class="actions">${den.map(v=>`<button class="sup" data-v="${v}" aria-label="uang ${WORD[v]} ribu">${moneySVG(v)}</button>`).join('')}</div>`}
+function bindMoney(st,onChange,isLocked=()=>false,max=15){
+  const draw=()=>{const tot=st.list.reduce((s,v)=>s+v,0);$('#paid').innerHTML=st.list.map((v,k)=>`<button data-k="${k}" aria-label="kembalikan">${moneySVG(v)}</button>`).join('');$('#tot').textContent=tot?rpH(tot):'Rp 0';
+    $('#paid').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(isLocked())return;clearHand();st.list.splice(+b.dataset.k,1);draw()});onChange&&onChange()};
+  app.querySelectorAll('.sup[data-v]').forEach(b=>b.onclick=()=>{if(isLocked())return;clearHand();if(st.list.length>=max){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}st.list.push(+b.dataset.v);st.list.sort((x,y)=>y-x);draw()});
+  draw();return draw;
+}
+/* piring untuk kelompok dan bagi */
+function vasesHTML(g){return `<div class="vases" style="grid-template-columns:repeat(${g},1fr)">${Array.from({length:g},(_,k)=>`<div class="vase" role="button" tabindex="0" data-k="${k}" aria-label="piring ${k+1}"><div class="field"></div><div class="vc">0</div></div>`).join('')}</div>`}
+
+Object.assign(RUN,{
+ /* ketuk batang sepuluh */
+ tensC(t){
+  frame(2,`${head(t,'tensC')}<div class="field" id="f">${Array.from({length:t.n},(_,k)=>`<button class="it rodb" data-k="${k}" aria-label="batang sepuluh">${rodSVG()}</button>`).join('')}</div>
+   <div class="bignum" id="bn" style="min-height:76px;margin-top:8px"></div><div class="word" id="bw"></div>${tally()}`);
+  const tk=TOKEN,btns=[...app.querySelectorAll('#f .it')];let c=0,demo=false;
+  const mark=b=>{c++;b.classList.add('on','hop');const s=document.createElement('span');s.className='badge';s.textContent=c*10;b.appendChild(s);$('#bn').textContent=c*10;$('#bw').textContent=WORD[c*10]};
+  const arm=idleHint(()=>addHand(btns.find(b=>!b.classList.contains('on'))),7000,!demoFirst());
+  btns.forEach(b=>b.onclick=()=>{if(demo||S.won)return;
+    if(b.classList.contains('on')){b.classList.remove('hop');void b.offsetWidth;b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),400);return}
+    clearHand();mark(b);if(c===t.n){$('#bn').style.color='var(--mintd)';win(1900)}else arm()});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';
+    for(const b of btns.slice(0,2)){if(tk!==TOKEN)return;addHand(b);await wait(650);if(tk!==TOKEN)return;clearHand();mark(b);await wait(400)}
+    await wait(800);if(tk!==TOKEN)return;
+    btns.forEach(b=>{b.classList.remove('on','hop');const s=b.querySelector('.badge');s&&s.remove()});c=0;$('#bn').textContent='';$('#bw').textContent='';
+    $('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* buat angka dengan batang dan satuan */
+ build(t){
+  frame(2,`${head(t,'build')}<div class="target"><div><div class="bignum">${t.n}</div><div class="word">${WORD[t.n]}</div></div></div>${pvPanel()}
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div>${tally()}`);
+  const st={t:0,s:0},tt=Math.floor(t.n/10),ss=t.n%10;
+  const hint=()=>{clearHand();addHand(st.t<tt?$('#rp'):st.t>tt?$('#rm'):st.s<ss?$('#up'):st.s>ss?$('#um'):$('#ok'))};
+  const arm=idleHint(hint,10000);
+  bindPV(st,()=>arm(),()=>S.won);
+  $('#ok').onclick=()=>{if(S.won)return;
+    if(st.t===tt&&st.s===ss){clearHand();$('#ok').disabled=true;$('#pm').style.borderColor='var(--mint)';win()}
+    else{const m=$('#pm');m.classList.remove('no');void m.offsetWidth;m.classList.add('no');S.help=true;hint();$('#msg').textContent=st.t!==tt?(st.t<tt?'Batangnya kurang':'Batangnya kebanyakan'):(st.s<ss?'Satuannya kurang':'Satuannya kebanyakan')}};
+ },
+ pvP(t){
+  choice(pvHTML(t.n),shuffle([t.n,...pvNear(t.n,t.lo,t.hi)]).map(v=>({val:v,html:String(v)})),t.n,'pvP',t);
+ },
+ pvA(t){
+  const opts=shuffle([t.n,...pvNear(t.n,t.lo,t.hi)]).map(v=>({val:v,html:pvHTML(v,{mini:true})}));
+  choice(`<div class="target"><div><div class="bignum">${t.n}</div><div class="word">${WORD[t.n]}</div></div></div>`,opts,t.n,'pvA',t,'wide');
+ },
+ pvT(t){
+  const stage=`<div class="pvt"><div><small>${rodSVG('r')} puluhan</small><b>${Math.floor(t.n/10)}</b></div><div><small>${unitSVG('u')} satuan</small><b>${t.n%10}</b></div></div>`;
+  choice(stage,shuffle([t.n,...pvNear(t.n)]).map(v=>({val:v,html:String(v)})),t.n,'pvT',t);
+ },
+ /* lompat di papan seratus */
+ chart(t){
+  const key=t.d===10?'chart10':'chart1';
+  frame(2,`${head(t,key)}<div class="hch" id="hc">${range(1,100).map(v=>`<button class="hc" data-v="${v}">${v}</button>`).join('')}</div>
+   <div class="bignum" id="bn" style="margin-top:10px;font-size:56px">${t.s}</div><div class="word" id="bw">${WORD[t.s]}</div>${tally()}`);
+  const tk=TOKEN,cells=[...app.querySelectorAll('.hc')],c=v=>cells[v-1];let cur=t.s,done=0,demo=false;
+  c(cur).classList.add('cur');
+  const go=v=>{c(cur).classList.remove('cur');c(cur).classList.add('on');cur=v;c(v).classList.add('cur');$('#bn').textContent=v;$('#bw').textContent=WORD[v]};
+  const hint=()=>{clearHand();addHand(c(cur+t.d))};
+  const arm=idleHint(hint,8000,!demoFirst());
+  cells.forEach(b=>b.onclick=()=>{if(demo||S.won)return;const v=+b.dataset.v;
+    if(v===cur+t.d){clearHand();go(v);done++;if(done===t.j){$('#bn').style.color='var(--mintd)';win(1800)}else arm()}
+    else if(v!==cur&&!b.classList.contains('on')){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.help=true;hint();arm()}});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';
+    for(let k=0;k<2;k++){if(tk!==TOKEN)return;addHand(c(cur+t.d));await wait(750);if(tk!==TOKEN)return;clearHand();go(cur+t.d);await wait(450)}
+    await wait(700);if(tk!==TOKEN)return;
+    cells.forEach(x=>x.classList.remove('on','cur'));cur=t.s;c(cur).classList.add('cur');$('#bn').textContent=t.s;$('#bw').textContent=WORD[t.s];
+    $('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ /* potongan papan seratus */
+ cross(t){
+  const n=t.n,cell=v=>`<span class="tt ro">${v}</span>`;
+  const stage=`<div class="crs"><span></span>${cell(n-10)}<span></span>${cell(n-1)}<span class="tt ro blank">?</span>${cell(n+1)}<span></span>${cell(n+10)}<span></span></div>`;
+  choice(stage,shuffle([n,...shuffle([n+10,n-10,n+2,n-2]).slice(0,2)]).map(v=>({val:v,html:String(v)})),n,'cross',t);
+ },
+ /* kalimat matematika */
+ eq(t){
+  const key=t.key||'eq',money=t.fmt==='rp';
+  const opts=shuffle([t.ans,...near(t.ans,Math.max(money?1:0,t.lo),t.hi)]).map(v=>({val:v,html:money?rpH(v):String(v)}));
+  choice(eqHTML(t.tok,t.fmt),opts,t.ans,key,t,money?'money':'');
+ },
+ /* susun balok ke bar */
+ barC(t){
+  const tot=t.a+t.b;
+  frame(2,`${head(t,'barC')}<div id="bw">${barHTML([{v:t.a,lab:t.a,cls:'a'},{v:t.b,lab:t.b,cls:'b'}],'',{cells:true,slots:true})}</div>
+   <div class="cubes" id="cb">${shuffle([...Array(t.a).fill('a'),...Array(t.b).fill('b')]).map((c,k)=>`<button class="cube ${c}" data-c="${c}" aria-label="balok ${c==='a'?'merah':'biru'}"></button>`).join('')}</div>
+   <div id="q" class="hidden"></div>${tally()}`);
+  const tk=TOKEN,cubes=[...app.querySelectorAll('.cube')];let demo=false;
+  const segCells=c=>[...app.querySelectorAll(`.seg.${c} .cell`)];
+  const place=b=>{const cl=segCells(b.dataset.c).find(x=>!x.classList.contains('f'));cl&&cl.classList.add('f');b.classList.add('used');b.disabled=true};
+  const left=()=>cubes.filter(b=>!b.classList.contains('used')).length;
+  const arm=idleHint(()=>addHand(cubes.find(b=>!b.classList.contains('used'))),8000,!demoFirst());
+  cubes.forEach(b=>b.onclick=()=>{if(demo||S.won||b.disabled)return;clearHand();place(b);
+    if(!left()){askAfter($('#q'),'barC2',tot,2,20,barHTML([{v:t.a,lab:t.a,cls:'a'},{v:t.b,lab:t.b,cls:'b'}],'?',{cells:true}));$('#bw').classList.add('hidden')}else arm()});
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';await wait(500);if(tk!==TOKEN)return;
+    const b=cubes[0];addHand(b);await wait(800);if(tk!==TOKEN)return;clearHand();place(b);await wait(1100);if(tk!==TOKEN)return;
+    b.classList.remove('used');b.disabled=false;app.querySelectorAll('.cell.f').forEach(x=>x.classList.remove('f'));$('#msg').textContent='Sekarang giliranmu!';demo=false;arm();
+  })()}
+ },
+ barP(t){
+  const w=t.miss==='w';
+  const stage=barHTML([{v:t.a,lab:t.a,cls:'a'},{v:t.b,lab:w?t.b:'?',cls:'b'}],w?'?':t.a+t.b,{cells:true});
+  const ans=w?t.a+t.b:t.b;
+  choice(stage,shuffle([ans,...near(ans,1,20)]).map(v=>({val:v,html:String(v)})),ans,'barP',t);
+ },
+ barA(t){
+  const w=t.miss==='w';
+  const stage=barHTML([{v:t.a,lab:t.a,cls:'a'},{v:t.b,lab:w?t.b:'?',cls:'b'}],w?'?':t.a+t.b);
+  const ans=w?t.a+t.b:t.b;
+  choice(stage,shuffle([ans,...near(ans,1,20)]).map(v=>({val:v,html:String(v)})),ans,'barA',t);
+ },
+ /* tambah lewat sepuluh dengan dua bingkai */
+ f20add(t){
+  frame(2,`${head(t,'f20add')}<div class="target"><div class="verb">tambah</div><div class="bignum" style="color:var(--sky)">${t.b}</div></div>
+   <div class="tfs" id="tf">${[0,1].map(f=>`<div class="tframe">${Array.from({length:10},(_,j)=>{const k=f*10+j;return `<button class="tcell ${k<t.a?'on fix':''}" data-k="${k}" aria-label="kotak ${k+1}"></button>`}).join('')}</div>`).join('')}</div>
+   <div class="row" style="justify-content:center;gap:22px;margin-top:8px"><div><div class="bignum" style="font-size:48px">${t.a}</div><div class="word">merah</div></div><div><div class="bignum" id="bc" style="font-size:48px;color:var(--sky)">0</div><div class="word">biru</div></div></div>
+   <div id="q" class="hidden"></div>${tally()}`);
+  const cells=[...app.querySelectorAll('.tcell')],free=cells.slice(t.a);
+  const cnt=()=>free.filter(c=>c.classList.contains('b')).length;
+  const hint=()=>{clearHand();addHand(cnt()<t.b?free.find(c=>!c.classList.contains('b')):free.slice().reverse().find(c=>c.classList.contains('b')))};
+  const arm=idleHint(hint,8000);
+  cells.slice(0,t.a).forEach(c=>c.onclick=()=>{const f=$('#tf');f.classList.remove('wob');void f.offsetWidth;f.classList.add('wob')});
+  free.forEach(c=>c.onclick=()=>{if(S.won||c.disabled)return;clearHand();c.classList.toggle('b');$('#bc').textContent=cnt();
+    if(cnt()===t.b){free.forEach(x=>x.disabled=true);askAfter($('#q'),'f20add2',t.a+t.b,2,20,eqHTML([t.a,'+',t.b,'=','?'],'','sm'))}
+    else{if(cnt()>t.b){S.help=true;$('#msg').textContent='Kebanyakan, ketuk lagi untuk mengambil'}arm()}});
+ },
+ f20P(t){
+  const list=Array.from({length:20},(_,k)=>k<t.a?{c:'#FF6B5B'}:k<t.a+t.b?{c:'#2EA8FF'}:null);
+  const ans=t.a+t.b;
+  choice(`<div class="target">${fr20SVG(list)}</div>${eqHTML([t.a,'+',t.b,'=','?'],'','sm')}`,shuffle([ans,...near(ans,2,20)]).map(v=>({val:v,html:String(v)})),ans,'f20P',t);
+ },
+ f20sub(t){
+  frame(2,`${head(t,'f20sub')}<div class="target"><div class="verb">ambil</div><div class="bignum">${t.b}</div></div>
+   <div class="tfs" id="tf">${[0,1].map(f=>`<div class="tframe">${Array.from({length:10},(_,j)=>{const k=f*10+j;return `<button class="tcell ${k<t.n?'on':'fix'}" data-k="${k}" aria-label="kotak ${k+1}" ${k<t.n?'':'disabled'}></button>`}).join('')}</div>`).join('')}</div>
+   <div class="bignum" id="bc" style="font-size:44px;margin-top:6px;color:var(--muted)">0</div>
+   <div id="q" class="hidden"></div>${tally()}`);
+  const on=[...app.querySelectorAll('.tcell.on')];
+  const cnt=()=>on.filter(c=>c.classList.contains('x')).length;
+  const hint=()=>{clearHand();addHand(cnt()<t.b?on.slice().reverse().find(c=>!c.classList.contains('x')):on.find(c=>c.classList.contains('x')))};
+  const arm=idleHint(hint,8000);
+  on.forEach(c=>c.onclick=()=>{if(S.won||c.disabled)return;clearHand();c.classList.toggle('x');$('#bc').textContent=cnt();
+    if(cnt()===t.b){on.forEach(x=>x.disabled=true);askAfter($('#q'),'f20sub2',t.n-t.b,1,20,eqHTML([t.n,MIN,t.b,'=','?'],'','sm'))}
+    else{if(cnt()>t.b){S.help=true;$('#msg').textContent='Kebanyakan, ketuk lagi untuk mengembalikan'}arm()}});
+ },
+ f20sP(t){
+  const list=Array.from({length:20},(_,k)=>k<t.n?{c:'#FF6B5B',x:k>=t.n-t.b}:null);
+  const ans=t.n-t.b;
+  choice(`<div class="target">${fr20SVG(list)}</div>${eqHTML([t.n,MIN,t.b,'=','?'],'','sm')}`,shuffle([ans,...near(ans,1,18)]).map(v=>({val:v,html:String(v)})),ans,'f20sP',t);
+ },
+ /* pilih tanda */
+ sign(t){
+  const plus=t.op==='+',vb=plus?(ARRIVE[t.o.n]||'datang'):(LEAVE[t.o.n]||'pergi'),res=plus?t.a+t.b:t.a-t.b;
+  const stage=`<div class="tale"><div class="tc">${ob(t.o)}${t.a}</div><div class="ta">${vb}<b>${t.b}</b>➜</div><div class="tc">${ob(t.o)}${res}</div></div>${eqHTML([t.a,'?',t.b,'=',res],'','sm')}`;
+  choice(stage,[{val:'p',html:'+'},{val:'m',html:MIN}],plus?'p':'m','sign',t);
+ },
+ /* isi piring sama banyak */
+ grpC(t){
+  const pileN=t.g*t.m+R(1,3);
+  frame(2,`${head(t,'grpC')}<div class="target"><div class="verb">${t.g} piring, isi masing-masing</div><div class="bignum">${t.m}</div>${dotsSVG(t.m)}</div>
+   <div class="pile"><div class="lab">ambil dari sini</div><div class="field" id="pl"></div></div>${vasesHTML(t.g)}
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div><div id="q" class="hidden"></div>${tally()}`);
+  const vs=[...app.querySelectorAll('.vase')],cnt=Array(t.g).fill(0);let pile=pileN,locked=false;
+  const draw=()=>{$('#pl').innerHTML=Array.from({length:pile},()=>`<span class="it">${ob(t.o)}</span>`).join('');
+    vs.forEach((v,k)=>{v.querySelector('.field').innerHTML=Array.from({length:cnt[k]},()=>`<span class="it" data-back="1">${ob(t.o)}</span>`).join('');v.querySelector('.vc').textContent=cnt[k];
+      v.querySelectorAll('[data-back]').forEach(s=>s.onclick=e=>{e.stopPropagation();if(locked||S.won)return;clearHand();cnt[k]--;pile++;draw();arm()})})};
+  const hint=()=>{clearHand();const k=cnt.findIndex(c=>c!==t.m);if(k<0)return addHand($('#ok'));addHand(cnt[k]<t.m?vs[k]:vs[k].querySelector('.it'))};
+  const arm=idleHint(hint,9000);
+  vs.forEach((v,k)=>v.onclick=()=>{if(locked||S.won)return;clearHand();if(!pile){v.classList.remove('no');void v.offsetWidth;v.classList.add('no');return}cnt[k]++;pile--;draw();arm()});
+  draw();
+  $('#ok').onclick=()=>{if(locked||S.won)return;
+    if(cnt.every(c=>c===t.m)){clearHand();locked=true;$('#ok').classList.add('hidden');vs.forEach(v=>v.classList.add('ok'));askAfter($('#q'),'grpC2',t.g*t.m,2,30,eqHTML([...Array(t.g)].flatMap((_,i)=>i?['+',t.m]:[t.m]).concat(['=','?']),'','sm'))}
+    else{vs.forEach((v,k)=>{if(cnt[k]!==t.m){v.classList.remove('no');void v.offsetWidth;v.classList.add('no')}});S.help=true;hint();$('#msg').textContent=`Setiap piring harus berisi ${t.m}`}};
+ },
+ grpP(t){
+  const g=`<div class="grp"><div class="field">${Array.from({length:t.m},()=>`<span class="it">${ob(t.o)}</span>`).join('')}</div></div>`;
+  const ans=t.g*t.m;
+  choice(`<div class="target"><div class="verb">${t.g} kelompok, isi masing-masing ${t.m}</div></div><div class="duo ro">${Array(t.g).fill(g).join('')}</div>`,shuffle([ans,...near(ans,2,30)]).map(v=>({val:v,html:String(v)})),ans,'grpP',t);
+ },
+ /* bagi sama rata */
+ shareC(t){
+  const n=t.g*t.m;
+  frame(2,`${head(t,'shareC')}<div class="target"><div class="verb">${n} dibagi ke ${t.g} piring</div></div>
+   <div class="pile"><div class="lab">bagikan semuanya</div><div class="field" id="pl"></div></div>${vasesHTML(t.g)}
+   <div id="q" class="hidden"></div>${tally()}`);
+  const tk=TOKEN,vs=[...app.querySelectorAll('.vase')],cnt=Array(t.g).fill(0);let pile=n,locked=false,demo=false;
+  const check=()=>{if(pile)return arm();
+    if(cnt.every(c=>c===t.m)){clearHand();locked=true;vs.forEach(v=>v.classList.add('ok'));askAfter($('#q'),'shareC2',t.m,1,10)}
+    else{S.help=true;$('#msg').textContent='Belum sama banyak. Ketuk benda di piring yang lebih banyak untuk mengembalikannya.';arm()}};
+  const draw=()=>{$('#pl').innerHTML=Array.from({length:pile},()=>`<span class="it">${ob(t.o)}</span>`).join('');
+    vs.forEach((v,k)=>{v.querySelector('.field').innerHTML=Array.from({length:cnt[k]},()=>`<span class="it" data-back="1">${ob(t.o)}</span>`).join('');v.querySelector('.vc').textContent=cnt[k];
+      v.querySelectorAll('[data-back]').forEach(s=>s.onclick=e=>{e.stopPropagation();if(demo||locked||S.won)return;clearHand();cnt[k]--;pile++;$('#msg').textContent='';draw();arm()})})};
+  const hint=()=>{clearHand();if(pile){const mn=Math.min(...cnt);addHand(vs[cnt.indexOf(mn)])}else{const mx=Math.max(...cnt);addHand(vs[cnt.indexOf(mx)].querySelector('.it'))}};
+  const arm=idleHint(hint,8000,!demoFirst());
+  vs.forEach((v,k)=>v.onclick=()=>{if(demo||locked||S.won)return;clearHand();if(!pile){v.classList.remove('no');void v.offsetWidth;v.classList.add('no');return}cnt[k]++;pile--;draw();check()});
+  draw();
+  if(demoFirst()){demo=true;(async()=>{
+    $('#msg').textContent='Lihat contoh Kiki dulu';await wait(500);
+    for(let k=0;k<t.g;k++){if(tk!==TOKEN)return;addHand(vs[k]);await wait(650);if(tk!==TOKEN)return;clearHand();cnt[k]++;pile--;draw();await wait(350)}
+    await wait(800);if(tk!==TOKEN)return;
+    cnt.fill(0);pile=n;draw();$('#msg').textContent='Sekarang giliranmu! Satu untuk tiap piring, bergantian.';demo=false;arm();
+  })()}
+ },
+ shareP(t){
+  const n=t.g*t.m,o=t.o;
+  const plates=`<div class="vases" style="grid-template-columns:repeat(${t.g},1fr)">${Array.from({length:t.g},()=>`<div class="vase ro"><div class="field hd hidden">${Array.from({length:t.m},()=>`<span class="it">${ob(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
+  const stage=`<div class="target"><div class="verb">${n} dibagi ke ${t.g} piring sama rata</div></div><div class="field row5 ro">${Array.from({length:n},()=>`<span class="it">${ob(o)}</span>`).join('')}</div>${plates}`;
+  choice(stage,shuffle([t.m,...near(t.m,1,10)]).map(v=>({val:v,html:String(v)})),t.m,'shareP',t);
+  const show=()=>app.querySelectorAll('.hd').forEach(h=>h.classList.remove('hidden'));
+  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',show));
+ },
+ shareA(t){
+  const n=t.g*t.m;
+  const stage=`<div class="target"><div class="verb">${n} dibagi menjadi ${t.g} bagian sama besar</div></div>${barHTML(Array.from({length:t.g},()=>({v:1,lab:'?',cls:'c'})),n)}`;
+  choice(stage,shuffle([t.m,...near(t.m,1,10)]).map(v=>({val:v,html:String(v)})),t.m,'shareA',t);
+ },
+ /* bayar dengan uang pas */
+ payC(t){
+  frame(2,`${head(t,'payC')}<div class="target">${priceHTML(t.o,t.p)}</div>${moneyPanel(t.d)}
+   <div class="actions"><button class="btn green" id="ok">✓ Sudah</button></div>${tally()}`);
+  const st={list:[]};
+  const tot=()=>st.list.reduce((s,v)=>s+v,0);
+  const hint=()=>{clearHand();const r=t.p-tot();
+    if(r>0){const v=[...t.d].sort((a,b)=>b-a).find(x=>x<=r);addHand(app.querySelector(`.sup[data-v="${v}"]`))}
+    else if(r<0)addHand($('#paid button'));else addHand($('#ok'))};
+  const arm=idleHint(hint,10000);
+  bindMoney(st,()=>arm(),()=>S.won);
+  $('#ok').onclick=()=>{if(S.won)return;const r=t.p-tot();
+    if(!r){clearHand();$('#ok').disabled=true;win()}
+    else{const m=app.querySelector('.pvm');m.classList.remove('no');void m.offsetWidth;m.classList.add('no');S.help=true;hint();$('#msg').textContent=r>0?'Uangnya kurang':'Uangnya kebanyakan'}};
+ },
+ monP(t){
+  const ans=t.list.reduce((s,v)=>s+v,0);
+  choice(monHTML(t.list),shuffle([ans,...near(ans,1,20)]).map(v=>({val:v,html:rpH(v)})),ans,'monP',t,'money');
+ },
+ monM(t){
+  const opts=shuffle([t.v,...near(t.v,1,10)]).map(v=>({val:v,html:monHTML(Array(v).fill(1),{mini:true})}));
+  choice(`<div class="target">${moneySVG(t.v)}</div>`,opts,t.v,'monM',t,'wide');
+ },
+ cheap(t){
+  const right=t.more?(t.p1>t.p2?0:1):(t.p1<t.p2?0:1);
+  choice('',[{val:0,html:priceHTML(t.o1,t.p1)},{val:1,html:priceHTML(t.o2,t.p2)}],right,t.more?'cheapT':'cheapF',t,'wide');
+ },
+ change(t){
+  const ans=t.pay-t.p;
+  const stage=`<div class="tale"><div class="tc" style="flex-direction:column;font-size:18px">bayar${moneySVG(t.pay)}</div><div class="ta">harga</div>${priceHTML(t.o,t.p)}</div>${eqHTML([t.pay,MIN,t.p,'=','?'],'rp','sm')}`;
+  choice(stage,shuffle([ans,...near(ans,1,19)]).map(v=>({val:v,html:rpH(v)})),ans,'change',t,'money');
+ }
+});
+
+/* ---- 4. Hore ---- */
+function stepHore(){
+  const i=S.i,L=LESSONS[i],p=P(),g=prog(L.key);
+  g.sessions++;if(!g.days.includes(today()))g.days.push(today());
+  g.own=S.own;g.tot=S.tot;
+  p.stars=(p.stars||0)+1;
+  p.stickers=p.stickers||[];const fresh=!p.stickers.includes(L.key);if(fresh)p.stickers.push(L.key);
+  saveDB();
+  frame(3,`<div class="done">${kiki()}<div class="stkbig">${icon(L.obj)}</div>
+   <p class="ask">Hore! ${fresh?'Kamu dapat stiker baru!':'Kamu dapat bintang!'}</p>
+   <p class="muted">${S.own} dari ${S.tot} soal dikerjakan sendiri, tanpa bantuan tangan Kiki.</p>
+   <div class="tip" style="text-align:center"><b>Untuk pendamping:</b> apakah anak mengerjakan sebagian besar soal sendiri dengan yakin? Bila ya pada beberapa hari, tandai sudah lancar.<br>Pelajaran ini sudah dilatih ${g.sessions} kali di ${g.days.length} hari.</div>
+   <div class="actions"><button class="btn green" id="lan">✓ Sudah lancar</button><button class="btn ghost" id="ul">↻ Ulang besok</button></div>
+   <p class="muted">Tanpa layar hari ini: ${esc(L.off)}</p></div>`);
+  $('#lan').onclick=()=>{g.lancar=true;if(LESSONS===LT&&tunasDone()&&p.view==='tunas')delete p.view;if(LESSONS===LU&&tumbuhDone()&&p.view==='tumbuh')delete p.view;saveDB();screenHome()};
+  $('#ul').onclick=()=>{saveDB();screenHome()};
+}
+
+/* ================= area orang tua ================= */
+function screenGate(){
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home">🏠</button></div>
+  <div class="card gate"><h2>Khusus orang tua</h2><p class="muted">Tekan dan tahan tombol ini sampai penuh.</p>
+  <button class="holdbtn" id="hold"><i id="bar"></i><span>Tahan di sini</span></button></div>`;
+  $('#home').onclick=screenHome;
+  const b=$('#hold'),bar=$('#bar');let t0=0,raf=null;
+  const run=()=>{const f=Math.min(1,(Date.now()-t0)/2000);bar.style.width=f*100+'%';if(f>=1){cancel();screenParent();return}raf=requestAnimationFrame(run)};
+  const cancel=()=>{if(raf)cancelAnimationFrame(raf);raf=null;bar.style.width='0'};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();t0=Date.now();raf=requestAnimationFrame(run)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,cancel));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function screenParent(){
+  const p=P();setLessons();
+  const table=list=>list.map((x,i)=>{const g=(p.prog||{})[x.key];
+    return`<tr><td>${i+1}</td><td>${esc(x.title)}</td><td>${g?g.sessions:0} sesi, ${g?g.days.length:0} hari</td><td>${g&&g.tot?`${g.own}/${g.tot} sendiri`:'-'}</td><td>${g&&g.lancar?'⭐ lancar':g&&g.sessions?'sedang belajar':'-'}</td></tr>`}).join('');
+  const head='<tr><th>No.</th><th>Pelajaran</th><th>Latihan</th><th>Sesi terakhir</th><th>Status</th></tr>';
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home">🏠</button><div class="steps"><span class="step on">Area orang tua</span></div></div>
+  <div class="card"><h2>Kemajuan ${esc(p.name)}: 🌱 Tunas</h2><table>${head}${table(LT)}</table>
+   <p class="muted">Tunas: satu sesi sekitar 5-8 menit, 9 soal. Tandai "sudah lancar" bila anak mengerjakan sendiri dengan yakin, sebaiknya pada hari yang berbeda.</p></div>
+  <div class="card"><h2>Kemajuan ${esc(p.name)}: 🌿 Tumbuh</h2>${tumbuhOpen()?'':`<p class="muted" style="margin:0 0 6px">🔒 Terbuka setelah ${LT.length} pelajaran Tunas lancar, atau lewat pengaturan di bawah.</p>`}<table>${head}${table(LU)}</table>
+   <p class="muted">Tumbuh: satu sesi sekitar 8-10 menit, 15 soal (5 benda, 5 gambar, 5 angka).</p></div>
+  <div class="card"><h2>Kemajuan ${esc(p.name)}: 🌸 Mekar</h2>${mekarOpen()?'':`<p class="muted" style="margin:0 0 6px">🔒 Terbuka setelah ${LU.length} pelajaran Tumbuh lancar, atau lewat pengaturan di bawah.</p>`}<table>${head}${table(LM)}</table>
+   <p class="muted">Mekar: satu sesi sekitar 10 menit, 15 soal (5 benda, 5 gambar, 5 angka).</p></div>
+  <div class="card"><h2>Cara belajar</h2>
+   <p style="margin:0 0 6px"><b>Tunas (3-4 tahun):</b> membilang 1 sampai 10, mencocokkan jumlah dengan titik dan angka, membandingkan lebih banyak dan lebih sedikit, dan melanjutkan pola warna serta bentuk.</p>
+   <p style="margin:0 0 6px"><b>Tumbuh (4-5 tahun):</b> angka 11 sampai 20 dengan dua bingkai sepuluh, urutan angka, number bond sampai 10, teman sepuluh, lalu tambah dan kurang dengan benda lewat cerita "datang" dan "pergi", tanpa tanda + dan −.</p>
+   <p style="margin:0 0 6px"><b>Mekar (5-6 tahun):</b> bilangan sampai 100 dengan batang sepuluh dan papan seratus, tanda + dan −, bar model, tambah dan kurang lewat sepuluh, kelompok sama besar, bagi sama rata, dan uang sederhana.</p>
+   <p style="margin:0 0 6px">Ketiganya memakai metode CPA ala Singapura: benda, lalu gambar, lalu angka.</p>
+   ${cpaCard()}
+   <p class="muted" style="margin:10px 0 0">Bintang dihitung dari sesi yang selesai, bukan dari kecepatan. Halaman ini tanpa suara, jadi Anda yang membacakan angka dan perintah.</p></div>
+  <div class="card"><h2>Kegiatan tanpa layar: ${LESSONS===LM?'🌸 Mekar':LESSONS===LU?'🌿 Tumbuh':'🌱 Tunas'}</h2>
+   <ul>${LESSONS.map(x=>`<li><b>${esc(x.title)}:</b> ${esc(x.off)}</li>`).join('')}</ul></div>
+  <div class="card"><h2>Pengaturan</h2>
+   <label class="sw"><input type="checkbox" id="ot" ${DB.openTumbuh?'checked':''}> Buka tingkat Tumbuh sekarang</label>
+   <label class="sw"><input type="checkbox" id="om" ${DB.openMekar?'checked':''}> Buka tingkat Mekar sekarang</label>
+   <label class="sw"><input type="checkbox" id="oa" ${DB.openAll?'checked':''}> Buka semua pelajaran (untuk mencoba)</label>
+   <div class="row"><button class="btn ghost sm" id="intro">Lihat lagi panduan awal</button><button class="btn ghost sm" id="introT">Lihat lagi panduan Tumbuh</button><button class="btn ghost sm" id="introM">Lihat lagi panduan Mekar</button><button class="btn ghost sm" id="rs">Hapus kemajuan ${esc(p.name)}</button><button class="btn ghost sm" id="del">Hapus profil ${esc(p.name)}</button></div></div>`;
+  $('#home').onclick=screenHome;
+  $('#ot').onchange=e=>{DB.openTumbuh=e.target.checked;saveDB();screenParent()};
+  $('#om').onchange=e=>{DB.openMekar=e.target.checked;saveDB();screenParent()};
+  $('#introM').onclick=()=>{DB.mekarIntroSeen=false;saveDB();screenIntroMekar()};
+  $('#oa').onchange=e=>{DB.openAll=e.target.checked;saveDB();screenParent()};
+  $('#intro').onclick=()=>{DB.introSeen=false;saveDB();screenIntro()};
+  $('#introT').onclick=()=>{DB.tumbuhIntroSeen=false;saveDB();screenIntroTumbuh()};
+  const twice=(b,fn)=>{let armed=false;b.onclick=()=>{if(armed)return fn();armed=true;b.textContent='Yakin? Tekan sekali lagi';setTimeout(()=>{armed=false},4000)}};
+  twice($('#rs'),()=>{p.prog={};p.stickers=[];p.stars=0;delete p.view;saveDB();screenParent()});
+  twice($('#del'),()=>{DB.profiles=DB.profiles.filter(x=>x!==p);DB.cur=null;saveDB();screenProfiles()});
+}
+
+/* ================= mulai ================= */
+if(P())screenHome();else screenProfiles();
+</script>
+<script src="../kembali.js"></script>
+</body>
+</html>

@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sempoa Ceria</title>
+<meta name="claude:search" content="Tab Sempoa untuk anak 4-6 tahun, tanpa suara. Tingkat Tumbuh (4-5): manik atas bernilai 5 dan manik bawah bernilai 1, angka 0 sampai 9 dengan jari yang benar, puluhan dan satuan, tambah dan kurang langsung. Tingkat Mekar (5-6): rumus teman kecil dan teman besar dengan kartu teman, sempoa bayangan yang makin samar, dan kilat angka. Contoh tangan Kiki, stiker teman manik, dan area orang tua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23264F;--muted:#6B6E94;--paper:#F7F3FF;--sky:#2EA8FF;--coral:#FF6B5B;--mint:#22C99A;--mintd:#13906A;--grape:#8E5CFF;--graped:#6A3BD9;--orange:#FF9F1C;--sun:#FFC52E;--line:#E4DDF7;--display:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--bh:40px;--bw:84px;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:700;font-size:17px;line-height:1.45;background-image:radial-gradient(circle at 6% 8%,#FFE3A3 0 80px,transparent 81px),radial-gradient(circle at 96% 14%,#E3D6FF 0 110px,transparent 111px),radial-gradient(circle at 88% 96%,#D9ECFF 0 120px,transparent 121px);background-attachment:fixed}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.btn{font-family:var(--display);font-size:20px;font-weight:600;border:0;border-radius:18px;padding:12px 22px;background:var(--grape);color:#fff;box-shadow:0 6px 0 var(--graped);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--graped)}
+.btn.green{background:var(--mint);box-shadow:0 6px 0 var(--mintd)}
+.btn.sky{background:var(--sky);box-shadow:0 6px 0 #1B7FCB}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #DCD3F2;border:3px solid var(--line)}
+.btn.sm{font-size:16px;padding:8px 14px;border-radius:14px}
+.btn.big{font-size:24px;padding:16px 28px;width:100%}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hdr{display:flex;align-items:center;gap:12px}
+.kiki{width:76px;height:76px;flex:none}
+.kiki.sm{width:54px;height:54px}
+.hdr h1{font-family:var(--display);font-size:clamp(30px,7vw,42px);margin:0;line-height:1.05}
+.hdr h1 .g{color:var(--grape)}.hdr h1 .s{color:var(--orange)}
+.hdr p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.hdr .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px;font-weight:900;cursor:pointer;font-size:15px}
+.dot{width:24px;height:24px;border-radius:50%;display:inline-block}
+.bubble{background:#fff;border:3px solid var(--grape);border-radius:22px;padding:10px 16px;font-size:18px;font-weight:800}
+.coach{display:flex;gap:10px;align-items:center;margin:12px 0}
+.coach .bubble{flex:1}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.lvl{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 var(--line)}
+.lvl b{font-family:var(--display);font-size:21px;font-weight:600;display:block;line-height:1.1}
+.lvl small{color:var(--muted);font-size:13px;display:block}
+.lvl.on{border-color:var(--grape);background:#F0E9FF;box-shadow:0 5px 0 #CDB8FF}
+.lvl.off{opacity:.55}
+.card{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-top:18px}
+.card h2{font-family:var(--display);margin:0 0 8px;font-size:24px;font-weight:600}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.muted{color:var(--muted);font-size:15px}
+.hidden{display:none!important}
+/* jalan pelajaran */
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+.stone{aspect-ratio:1;border-radius:20px;border:4px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 5px 0 var(--line);padding:2px;font-family:var(--display);font-weight:600;line-height:1.05}
+.stone .ic{font-size:clamp(20px,6vw,30px)}
+.stone .lb{font-size:clamp(11px,3vw,14px)}
+.stone .num{position:absolute;left:6px;top:2px;font-size:12px;color:var(--muted)}
+.stone.open{border-color:var(--sky);box-shadow:0 5px 0 #1B7FCB}
+.stone.next{border-color:var(--grape);box-shadow:0 5px 0 var(--graped);background:#F3EDFF;animation:bob 1.6s ease-in-out infinite}
+.stone.done{border-color:var(--mint);background:#E6FBF3;box-shadow:0 5px 0 var(--mintd)}
+.stone.lock{color:#CFC6E8;cursor:default;font-size:22px}
+.stone .tag{position:absolute;right:-6px;top:-8px;font-size:20px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stickers{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:center}
+.stickers svg{width:42px;height:42px}
+.stickers .empty{width:42px;height:42px;border-radius:12px;border:3px dashed var(--line)}
+/* sesi */
+.top{display:flex;align-items:center;gap:10px}
+.steps{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.step{font-family:var(--display);font-size:15px;padding:4px 12px;border-radius:99px;background:#fff;border:3px solid var(--line);color:var(--muted)}
+.step.on{background:var(--sun);border-color:#E0A000;color:var(--ink)}
+.step.ok{background:#D9F8EC;border-color:var(--mint);color:var(--mintd)}
+.stage{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:14px 12px 16px;margin-top:14px;text-align:center}
+.ask{font-family:var(--display);font-size:clamp(21px,5vw,26px);font-weight:600;margin:0 0 6px;line-height:1.2}
+.guide{background:#FFF6D6;border:3px solid #F2D27A;border-radius:18px;padding:10px 14px;margin:0 0 12px;font-size:15px;text-align:left}
+.guide b{color:#A86E00}
+.tip{background:#F3EEFF;border:3px solid #D9CCFF;border-radius:18px;padding:10px 14px;margin-top:14px;font-size:15px;text-align:left}
+.tip b{color:var(--grape)}
+.msg{min-height:30px;margin-top:10px;font-size:19px;font-weight:900;color:var(--mintd)}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tally{display:flex;gap:8px;justify-content:center;margin-top:10px;font-size:28px}
+.tally span{opacity:.25;transition:.3s}
+.tally span.on{opacity:1;transform:scale(1.15)}
+.target{display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;flex-wrap:wrap}
+.bignum{font-family:var(--display);font-size:72px;font-weight:600;line-height:1;color:var(--grape);min-width:60px}
+.bignum.q{color:#CFC6E8}
+.sum{font-family:var(--display);font-size:56px;font-weight:600;line-height:1}
+.sum .op{color:var(--orange);margin:0 6px}
+.sum .ans{color:var(--mintd)}
+.sum .qm{color:#CFC6E8}
+.cap{min-height:52px;font-size:17px;font-weight:800;color:var(--ink);margin:8px auto 0;max-width:460px}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px;font-size:15px}
+.legend span{background:#fff;border:3px solid var(--line);border-radius:99px;padding:2px 10px;display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+/* sempoa */
+.abwrap{display:flex;justify-content:center;margin-top:10px}
+.abacus{display:inline-flex;background:#8A5A3C;border:6px solid #6B3F25;border-radius:22px;padding:8px 6px;gap:0;position:relative;box-shadow:0 6px 0 #5A341E;touch-action:none;user-select:none;-webkit-user-select:none}
+.rod{position:relative;width:calc(var(--bw) + 14px);display:flex;flex-direction:column}
+.rod .zone{position:relative;background:#FFF8EE;overflow:visible}
+.rod:first-child .zone{border-top-left-radius:12px}
+.rod:last-child .zone{border-top-right-radius:12px}
+.rod .zone.lo{border-radius:0}
+.rod:first-child .zone.lo{border-bottom-left-radius:12px}
+.rod:last-child .zone.lo{border-bottom-right-radius:12px}
+.rod .zone.up{height:calc(var(--bh) * 2 + 6px);border-radius:0}
+.rod:first-child .zone.up{border-top-left-radius:12px}
+.rod:last-child .zone.up{border-top-right-radius:12px}
+.rod .zone.lo{height:calc(var(--bh) * 5 + 6px)}
+.rod .zone::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#B48A62;border-radius:3px}
+.beam{height:12px;background:#6B3F25;position:relative}
+.beam .ud{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFE3A3}
+.bd{position:absolute;left:50%;top:3px;width:var(--bw);height:var(--bh);margin-left:calc(var(--bw) / -2);border:0;padding:0;background:transparent;cursor:pointer;touch-action:none;transition:transform .18s ease-out}
+.bd::before{content:'';position:absolute;inset:3px 0;background:var(--c,#8E5CFF);clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);border-radius:6px}
+.bd::after{content:'';position:absolute;left:18%;right:18%;top:22%;height:18%;background:#fff;opacity:.35;border-radius:9px}
+.bd.u{--c:#FF6B5B}
+.bd.l{--c:#8E5CFF}
+.rod.tens .bd.l{--c:#2EA8FF}
+.rod.tens .bd.u{--c:#FF9F1C}
+.bd.glow{outline:3px dashed #E0A000;outline-offset:1px;border-radius:8px}
+.rodlab{font-family:var(--display);font-size:14px;color:#FFE9D2;text-align:center;margin-top:4px;line-height:1.1}
+.abacus.ro .bd{cursor:default}
+.abacus.mini{--bh:24px;--bw:50px;border-width:4px;padding:5px 4px;border-radius:16px}
+.abacus.mini .rodlab{font-size:11px}
+.fflash{position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:28px;pointer-events:none;animation:ff .8s ease-out forwards;z-index:4}
+@keyframes ff{0%{opacity:0;transform:translateY(-50%) scale(.4)}25%{opacity:1;transform:translateY(-50%) scale(1.1)}100%{opacity:0;transform:translateY(-80%) scale(1)}}
+.hand{position:absolute;right:-26px;top:50%;font-size:36px;pointer-events:none;z-index:5;animation:hb 1s ease-in-out infinite}
+.hand.th{transform:translateY(-10%)}
+.hand.ix{transform:translateY(-90%)}
+@keyframes hb{50%{margin-top:-8px}}
+.abacus.mini .hand{font-size:24px;right:-18px}
+.livev{font-family:var(--display);font-size:64px;font-weight:600;color:var(--grape);line-height:1;min-height:64px}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.opt{min-width:96px;min-height:96px;background:#FFF3C9;border:4px solid var(--sun);border-radius:22px;box-shadow:0 6px 0 #E0A000;cursor:pointer;font-family:var(--display);font-size:56px;font-weight:600;display:grid;place-items:center;padding:4px 12px;touch-action:manipulation;position:relative;line-height:1}
+.opt small{display:block;font-size:15px;font-weight:600;margin-top:4px}
+.opt.ok{background:#D9F8EC;border-color:var(--mint);box-shadow:0 6px 0 var(--mintd)}
+.opt.no{animation:wob .35s;opacity:.5}
+.opt .hand{right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}
+@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wob{animation:wob .35s}
+.done .stk svg{width:120px;height:120px;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.fingers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fingers div{background:#F7F3FF;border:3px solid var(--line);border-radius:18px;padding:8px 10px;font-size:15px}
+.fingers b{font-size:30px;display:block;line-height:1.1}
+/* orang tua */
+.gate{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.holdbtn{position:relative;overflow:hidden;width:220px;height:64px;border-radius:18px;border:3px solid var(--ink);background:#fff;font-family:var(--display);font-size:19px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sun);z-index:0}
+.holdbtn span{position:relative;z-index:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:2px solid var(--line);text-align:left;vertical-align:middle}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.sw{display:flex;gap:10px;align-items:center;cursor:pointer;margin:6px 0}
+label.sw input{width:24px;height:24px;flex:none}
+input[type=text]{font-family:var(--body);font-size:18px;font-weight:800;padding:10px 12px;border:3px solid var(--line);border-radius:14px;width:100%}
+.colors{display:flex;gap:10px;margin:8px 0}
+.colors button{width:40px;height:40px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.colors button.on{box-shadow:0 0 0 4px var(--ink)}
+.prof{display:flex;flex-direction:column;gap:10px}
+.prof button.p{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-family:var(--display);font-size:22px;cursor:pointer;text-align:left}
+@media(max-width:480px){:root{--bh:38px;--bw:76px}.path{gap:7px}.stone{border-radius:16px}.levels{gap:6px}.lvl{padding:8px}.lvl b{font-size:18px}.bignum{font-size:60px}.sum{font-size:46px}.opt{min-width:84px;min-height:84px;font-size:48px}}
+@media(max-height:800px){:root{--bh:34px;--bw:72px}.bignum{font-size:60px}.target{min-height:64px}}
+@media(max-height:680px){:root{--bh:30px;--bw:66px}.ask{font-size:20px}}
+.abwrap.duo{align-items:flex-end;gap:18px}
+.kside{display:flex;flex-direction:column;align-items:center;gap:4px}
+.kside .kiki{width:40px;height:40px}
+.kside .bignum{font-size:40px}
+button.lvl{font-family:inherit;color:inherit;cursor:pointer;width:100%;text-align:left}
+.lvl.no{animation:wob .35s}
+.abacus.samar{background:#C7A991;border-color:#B5967E;box-shadow:0 6px 0 #A6886F}
+.abacus.samar .zone{background:#FFFCF7}
+.abacus.samar .bd::before,.abacus.samar .bd::after{opacity:.35}
+.abacus.samar .zone::before{opacity:.45}
+.abacus.garis{background:transparent;border:4px dashed #B9A6E0;box-shadow:none}
+.abacus.garis .zone{background:transparent}
+.abacus.garis .zone::before{background:#E4DDF7}
+.abacus.garis .beam{background:#D9CCFF}
+.abacus.garis .beam .ud{background:#B9A6E0}
+.abacus.garis .bd::before{background:#E2D8FF}
+.abacus.garis .bd::after{opacity:0}
+.abacus.garis .rodlab{color:var(--muted)}
+.abacus.hilang{visibility:hidden}
+.fwrap{display:flex;justify-content:center;margin:4px 0 2px}
+.fcard{display:inline-flex;align-items:center;gap:8px;background:#FFF3C9;border:3px solid var(--sun);border-radius:18px;padding:4px 12px 6px;font-family:var(--display);font-weight:600;font-size:22px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.fcard .fc{background:#fff;border:3px solid var(--grape);border-radius:12px;min-width:40px;text-align:center;padding:0 8px}
+.fcard .fc.o{border-color:var(--orange)}
+.fcard .fr{color:var(--graped);margin-left:4px}
+.fcard small{font-family:var(--body);font-size:13px;font-weight:800;color:#A86E00;width:100%;text-align:center;line-height:1.2}
+.pairs{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.pc{font-family:var(--display);font-size:56px;font-weight:600;min-width:84px;min-height:84px;display:grid;place-items:center;border-radius:20px;border:4px solid var(--grape);background:#F3EDFF;color:var(--graped);line-height:1}
+.pc.b{border-color:var(--orange);background:#FFF1DE;color:#D97F00}
+.pairs .hold{font-size:40px}
+.pairs .eq{font-family:var(--display);font-size:40px;font-weight:600;color:var(--muted)}
+.pdots{display:grid;grid-template-columns:repeat(5,40px);gap:8px;justify-content:center;margin:10px auto 0}
+.pd{width:40px;height:40px;border-radius:50%;border:3px dashed #CFC6E8;display:block}
+.pd.a{background:var(--grape);border:3px solid var(--graped)}
+.pd.b{background:var(--orange);border:3px solid #D97F00}
+.chain{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:50px;margin:6px 0}
+.ch{font-family:var(--display);font-size:32px;font-weight:600;padding:2px 14px;border-radius:16px;background:#fff;border:3px solid var(--line);line-height:1.2}
+.ch.on{background:var(--sun);border-color:#E0A000;animation:pop .4s}
+.ch.ok{color:var(--mintd);border-color:var(--mint);background:#E6FBF3}
+.ch.res{background:var(--mint);color:#fff;border-color:var(--mintd)}
+.flash{min-height:160px;display:grid;place-items:center}
+.flash .kiki{width:96px;height:96px}
+.fnum{font-family:var(--display);font-size:136px;font-weight:600;line-height:1;animation:pop .25s}
+.fnum.c0{color:var(--grape)}.fnum.c1{color:var(--orange)}.fnum.c2{color:var(--sky)}
+.fnum.q{color:#CFC6E8}.fnum.ok{color:var(--mintd)}
+.speed{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.speed button.on{background:var(--grape);color:#fff;box-shadow:0 6px 0 var(--graped);border-color:var(--grape)}
+@media(max-width:480px){.fnum{font-size:108px}.pc{min-width:70px;min-height:70px;font-size:46px}.pdots{grid-template-columns:repeat(5,34px)}.pd{width:34px;height:34px}.ch{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =========================================================
+   Sempoa Ceria, tingkat Tumbuh (4-5 tahun) dan Mekar (5-6 tahun)
+   Metode: tahapan kursus sempoa (tradisi soroban). Tangan
+   dulu: manik atas = 5, manik bawah = 1. Ibu jari menaikkan
+   manik bawah; telunjuk menurunkan manik bawah dan
+   menggerakkan manik atas. Angka 6-9 dibuat dengan "jepit"
+   (kedua jari bersamaan). Lalu puluhan dan satuan, lalu
+   tambah dan kurang langsung tanpa rumus teman.
+   TANPA SUARA: perintah lewat angka, gambar manik, dan
+   contoh tangan Kiki. Pendamping memeriksa jari anak dan
+   menandai "sudah lancar" untuk membuka pelajaran berikutnya.
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+const KIKI=`<svg class="kiki" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="22" fill="#FFC52E" stroke="#23264F" stroke-width="5"/><circle cx="43" cy="52" r="8" fill="#23264F"/><circle cx="77" cy="52" r="8" fill="#23264F"/><circle cx="46" cy="49" r="2.5" fill="#fff"/><circle cx="80" cy="49" r="2.5" fill="#fff"/><path d="M40 74q20 20 40 0" stroke="#23264F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="6" fill="#FF9EB5" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#FF9EB5" opacity=".7"/></svg>`;
+const kiki=(cls='')=>KIKI.replace('class="kiki"',`class="kiki ${cls}"`);
+/* teman manik, juga dipakai sebagai stiker */
+const MANIK=(c='#8E5CFF')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="46" y="4" width="8" height="92" rx="4" fill="#B48A62"/><path d="M18 28h64l14 22-14 22H18L4 50z" fill="${c}" stroke="#23264F" stroke-width="5" stroke-linejoin="round"/><circle cx="38" cy="46" r="5" fill="#23264F"/><circle cx="62" cy="46" r="5" fill="#23264F"/><path d="M40 58q10 8 20 0" stroke="#23264F" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="56" r="4" fill="#FF9EB5" opacity=".8"/><circle cx="72" cy="56" r="4" fill="#FF9EB5" opacity=".8"/></svg>`;
+const MCOL=['#8E5CFF','#FF6B5B','#2EA8FF','#22C99A','#FF9F1C','#FF7EB6','#FFC52E'];
+const THUMB='👍',INDEX='☝️';
+
+/* ---------- angka dan manik ---------- */
+const toRods=(n,rods)=>{const a=[];for(let k=0;k<rods;k++){a.unshift(n%10);n=Math.floor(n/10)}return a.map(d=>({u:d>=5?1:0,l:d%5}))};
+const rodsVal=st=>st.reduce((v,r)=>v*10+r.u*5+r.l,0);
+const dig=d=>({u:d>=5?1:0,l:d%5});
+/* tambah/kurang langsung: tanpa rumus teman, per tiang */
+const directAdd=(a,b)=>{if(a+b>99)return false;for(let k=0;k<2;k++){const x=dig(Math.floor(a/10**k)%10),y=dig(Math.floor(b/10**k)%10);if(x.l+y.l>4||x.u+y.u>1)return false}return true};
+const directSub=(a,b)=>{if(b>a)return false;for(let k=0;k<2;k++){const x=dig(Math.floor(a/10**k)%10),y=dig(Math.floor(b/10**k)%10);if(x.l<y.l||x.u<y.u)return false}return true};
+const WORD=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'];
+
+/* langkah tangan dari keadaan a ke b pada satu tiang */
+function rodMoves(a,b,ri){const m=[];
+  if(a.u!==b.u)m.push({rod:ri,part:'u',f:'ix'});
+  if(b.l>a.l)m.push({rod:ri,part:b.l-1,f:'th'});
+  else if(b.l<a.l)m.push({rod:ri,part:b.l,f:'ix'});
+  return m}
+/* petunjuk: tiang pertama (dari kiri) yang masih berbeda */
+function hintMoves(cur,tgt){for(let i=0;i<cur.length;i++){const m=rodMoves(cur[i],tgt[i],i);if(m.length)return m}return[]}
+
+/* ---------- komponen sempoa ---------- */
+function Abacus(host,{rods=1,value=0,ro=false,mini=false,labels=true,onMove=null}={}){
+  let st=toRods(value,rods);
+  const el=document.createElement('div');
+  el.className='abacus'+(ro?' ro':'')+(mini?' mini':'');
+  el.setAttribute('role','group');el.setAttribute('aria-label','sempoa');
+  el.innerHTML=st.map((_,i)=>{const tens=rods===2&&i===0;
+    return `<div class="rod${tens?' tens':''}" data-r="${i}">
+     <div class="zone up"><button class="bd u" data-r="${i}" data-p="u" aria-label="manik atas, nilai 5"></button></div>
+     <div class="beam">${i===rods-1&&rods>1?'<span class="ud"></span>':''}</div>
+     <div class="zone lo">${[0,1,2,3].map(k=>`<button class="bd l" data-r="${i}" data-p="${k}" aria-label="manik bawah, nilai 1"></button>`).join('')}</div>
+     ${labels&&rods>1?`<div class="rodlab">${tens?'puluhan':'satuan'}</div>`:''}</div>`}).join('');
+  host.appendChild(el);
+  const bead=(r,p)=>el.querySelector(`.bd[data-r="${r}"][data-p="${p}"]`);
+  const paint=()=>{st.forEach((r,i)=>{
+    bead(i,'u').style.transform=`translateY(calc(var(--bh) * ${r.u}))`;
+    for(let k=0;k<4;k++)bead(i,k).style.transform=`translateY(calc(var(--bh) * ${k<r.l?k:k+1}))`;
+  })};
+  paint();
+  const flash=(r,p,f)=>{const b=bead(r,p);if(!b)return;const s=document.createElement('span');s.className='fflash';s.textContent=f==='th'?THUMB:INDEX;b.appendChild(s);setTimeout(()=>s.remove(),820)};
+  const apply=(r,p,dir)=>{ // dir: 1 = ke arah balok (dihitung), 0 = menjauh, null = ketuk
+    const cur=st[r],old={...cur};
+    if(p==='u'){cur.u=dir===null?1-cur.u:dir}
+    else{const k=+p;if(dir===null)cur.l=k<cur.l?k:k+1;else if(dir===1)cur.l=Math.max(cur.l,k+1);else cur.l=Math.min(cur.l,k)}
+    if(cur.u===old.u&&cur.l===old.l)return;
+    clearHands();paint();
+    rodMoves(old,cur,r).forEach(m=>flash(m.rod,m.part,m.f));
+    onMove&&onMove(rodsVal(st),st);
+  };
+  if(!ro){
+    el.querySelectorAll('.bd').forEach(b=>{
+      let y0=null,done=false;
+      b.addEventListener('pointerdown',e=>{e.preventDefault();y0=e.clientY;done=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+      b.addEventListener('pointermove',e=>{if(y0===null||done)return;const dy=e.clientY-y0;if(Math.abs(dy)<14)return;done=true;
+        const p=b.dataset.p,r=+b.dataset.r;
+        // manik atas: ke bawah = dihitung; manik bawah: ke atas = dihitung
+        apply(r,p,p==='u'?(dy>0?1:0):(dy<0?1:0))});
+      b.addEventListener('pointerup',()=>{if(y0!==null&&!done)apply(+b.dataset.r,b.dataset.p,null);y0=null});
+      b.addEventListener('pointercancel',()=>{y0=null});
+      b.addEventListener('click',e=>{if(e.detail===0)apply(+b.dataset.r,b.dataset.p,null)}); // pembaca layar
+    });
+  }
+  function clearHands(){el.querySelectorAll('.hand').forEach(h=>h.remove())}
+  function showHands(moves){clearHands();moves.forEach(m=>{const b=bead(m.rod,m.part);if(!b)return;const h=document.createElement('span');h.className='hand '+m.f;h.textContent=m.f==='th'?THUMB:INDEX;b.appendChild(h)})}
+  return{el,
+    get:()=>rodsVal(st),state:()=>st.map(r=>({...r})),
+    set(v){st=toRods(v,rods);clearHands();paint()},
+    hint(target){showHands(hintMoves(st,toRods(target,rods)))},
+    showHands,clearHands,
+    setMode(m){el.classList.remove('samar','garis','hilang');if(m&&m!=='full')el.classList.add(m)},
+    /* contoh tangan Kiki: dari keadaan sekarang ke angka v, tiang demi tiang */
+    async demoTo(v,alive){const tgt=toRods(v,rods);
+      for(let i=0;i<rods;i++){const m=rodMoves(st[i],tgt[i],i);if(!m.length)continue;
+        if(!alive())return;showHands(m);await wait(950);if(!alive())return;
+        clearHands();st[i]={...tgt[i]};paint();m.forEach(x=>flash(x.rod,x.part,x.f));await wait(450)}
+    }};
+}
+
+/* ---------- 13 pelajaran tingkat Tumbuh ----------
+   nums: angka satu tiang yang sudah bisa dibuat setelah pelajaran ini.
+   demo: [angka, keterangan] yang diperagakan tangan Kiki.
+   tries: soal Materi baru (dicoba anak 4-6 kali). */
+const T={
+  make:(n,rods,copy=false)=>({k:'make',n,rods:rods||(n>9?2:1),copy}),
+  clear:(from,rods=1)=>({k:'clear',from,n:0,rods}),
+  add:(a,b,rods)=>({k:'add',a,b,n:a+b,rods:rods||(a+b>9?2:1)}),
+  sub:(a,b,rods)=>({k:'sub',a,b,n:a-b,rods:rods||(a>9?2:1)}),
+  read:(n,rods)=>({k:'read',n,rods:rods||(n>9?2:1)}),
+  finger:mv=>({k:'finger',mv})
+};
+const LESSONS=[
+ {key:'kenal',ic:'🧮',lb:'kenalan',title:'Kenalan dengan sempoa',nums:[1,5],rods:1,
+  say:'Manik bawah nilainya 1. Manik atas nilainya 5. Manik dihitung kalau menempel ke balok tengah.',
+  demo:[[0,'Sempoa kosong. Ini nol.'],[1,'Ibu jari mendorong satu manik bawah ke balok: satu.'],[0,'Telunjuk menurunkannya lagi: nol.'],[5,'Telunjuk menurunkan manik atas ke balok: lima.'],[0,'Telunjuk menaikkannya lagi: nol.']],
+  tries:()=>[T.make(1,1,true),T.make(5),T.make(1),T.make(5)],
+  pend:'Biarkan anak mencoba menggeser manik dengan jarinya sendiri. Tunjukkan bahwa manik baru dihitung bila menempel ke balok tengah.',
+  off:'Dengan sempoa nyata atau 5 kancing: satu kancing besar bernilai 5, empat kancing kecil bernilai 1 masing-masing.'},
+ {key:'n12',ic:'1 2',lb:'ibu jari',title:'Angka 1 dan 2',nums:[1,2,5],rods:1,
+  say:'Ibu jari mendorong manik bawah ke atas. Satu manik satu, dua manik dua.',
+  demo:[[0,'Mulai dari nol.'],[1,'Ibu jari mendorong satu manik: satu.'],[2,'Ibu jari mendorong satu lagi: dua.'],[0,'Telunjuk menurunkan semuanya.'],[2,'Dua manik sekaligus dengan ibu jari: dua.']],
+  tries:()=>[T.make(2,1,true),T.make(1),T.make(2),T.make(1),T.make(2)],
+  pend:'Perhatikan jari anak: manik bawah dinaikkan dengan ibu jari, bukan telunjuk.',
+  off:'Tukar peran: Anda membuat 1 atau 2 di sempoa nyata (atau dengan kancing), anak menyebut angkanya.'},
+ {key:'n34',ic:'3 4',lb:'ibu jari',title:'Angka 3 dan 4',nums:[1,2,3,4,5],rods:1,
+  say:'Ibu jari mendorong tiga atau empat manik bawah sekaligus.',
+  demo:[[0,'Mulai dari nol.'],[3,'Ibu jari mendorong tiga manik sekaligus: tiga.'],[0,'Telunjuk menurunkan.'],[4,'Ibu jari mendorong empat manik: empat. Manik bawah sudah penuh.']],
+  tries:()=>[T.make(3,1,true),T.make(4),T.make(3),T.make(4),T.make(2),T.make(3)],
+  pend:'Satu dorongan ibu jari untuk semua manik sekaligus, tidak satu per satu.',
+  off:'Tukar peran dengan angka 1 sampai 4: Anda membuat, anak menyebut angkanya.'},
+ {key:'hapus',ic:'☝️',lb:'telunjuk',title:'Menghapus dengan telunjuk',nums:[1,2,3,4,5],rods:1,
+  say:'Telunjuk menurunkan manik bawah. Sempoa kembali nol.',
+  demo:[[3,'Ini tiga.'],[0,'Telunjuk menurunkan ketiga manik: nol.'],[4,'Ini empat.'],[0,'Telunjuk menurunkan semuanya: nol.']],
+  tries:()=>[T.clear(2),T.clear(4),T.clear(1),T.clear(3),T.clear(4)],
+  pend:'Manik bawah diturunkan dengan telunjuk. Ibu jari hanya untuk menaikkan.',
+  off:'Main "jari siapa?": Anda menyebut naik atau turun, anak mengangkat ibu jari atau telunjuk.'},
+ {key:'n5',ic:'5',lb:'manik atas',title:'Angka 5',nums:[1,2,3,4,5],rods:1,
+  say:'Manik atas digerakkan dengan telunjuk. Turun ke balok jadi lima, naik lagi jadi nol.',
+  demo:[[0,'Mulai dari nol.'],[5,'Telunjuk menurunkan manik atas: lima.'],[0,'Telunjuk menaikkan manik atas: nol.'],[5,'Lima lagi.']],
+  tries:()=>[T.make(5,1,true),T.clear(5),T.make(5),T.clear(5),T.make(4),T.make(5)],
+  pend:'Manik atas selalu dengan telunjuk, turun maupun naik.',
+  off:'Tunjukkan satu tangan: lima jari sama dengan satu manik atas.'},
+ {key:'n67',ic:'6 7',lb:'jepit',title:'Angka 6 dan 7',nums:[1,2,3,4,5,6,7],rods:1,
+  say:'Jepit! Telunjuk menurunkan manik atas, ibu jari menaikkan manik bawah, bersamaan. Lima dan satu jadi enam.',
+  demo:[[0,'Mulai dari nol.'],[6,'Jepit: manik atas turun, satu manik bawah naik. Lima dan satu: enam.'],[0,'Kembali nol.'],[7,'Jepit lagi: lima dan dua, tujuh.']],
+  tries:()=>[T.make(6,1,true),T.make(7),T.make(6),T.make(7),T.make(6)],
+  pend:'Di layar anak boleh mengetuk dua kali. Di sempoa nyata, ajak anak menjepit dengan ibu jari dan telunjuk bersamaan.',
+  off:'Tunjukkan enam dengan jari tangan: satu tangan penuh (lima) dan satu jari.'},
+ {key:'n89',ic:'8 9',lb:'jepit',title:'Angka 8 dan 9',nums:[1,2,3,4,5,6,7,8,9],rods:1,
+  say:'Jepit dengan lebih banyak manik bawah. Lima dan tiga jadi delapan, lima dan empat jadi sembilan.',
+  demo:[[0,'Mulai dari nol.'],[8,'Jepit: lima dan tiga, delapan.'],[0,'Kembali nol.'],[9,'Jepit: lima dan empat, sembilan. Satu tiang sudah penuh.']],
+  tries:()=>[T.make(8,1,true),T.make(9),T.make(8),T.make(9),T.make(7),T.make(9)],
+  pend:'Perhatikan anak menghitung manik bawah tanpa menyentuh satu per satu.',
+  off:'Tukar peran dengan angka 6 sampai 9 di sempoa nyata atau dengan jari tangan.'},
+ {key:'u09',ic:'0-9',lb:'ulangan',title:'Ulangan angka 0 sampai 9',nums:[1,2,3,4,5,6,7,8,9],rods:1,
+  say:'Lihat maniknya, lalu sebutkan angkanya. Manik atas lima, ditambah manik bawah.',
+  demo:[[3,'Berapa ini? Tiga manik bawah: tiga.'],[7,'Manik atas lima, dua manik bawah: tujuh.'],[9,'Lima dan empat: sembilan.']],
+  tries:()=>shuffle([T.read(R(1,4)),T.read(R(6,9)),T.read(5),T.make(R(6,9)),T.make(R(1,4)),T.make(R(6,9))]),
+  pend:'Anak membaca sempoa tanpa menghitung manik satu per satu. Manik atas langsung disebut lima.',
+  off:'Tukar peran: Anda membuat angka 0 sampai 9, anak membacanya secepat mungkin.'},
+ {key:'pul',ic:'10',lb:'puluhan',title:'Puluhan',nums:[1,2,3,4,5,6,7,8,9],rods:2,
+  say:'Tiang kanan untuk satuan, tiang kiri untuk puluhan. Satu manik di tiang puluhan nilainya sepuluh.',
+  demo:[[0,'Tiang kanan satuan, tiang kiri puluhan.'],[10,'Satu manik di tiang puluhan: sepuluh.'],[30,'Tiga manik di tiang puluhan: tiga puluh.'],[50,'Manik atas di tiang puluhan: lima puluh.'],[0,'Kembali nol.']],
+  tries:()=>[T.make(10,2,true),T.make(20,2),T.make(30,2),T.make(50,2),T.read(40,2),T.make(70,2)],
+  pend:'Tiang satuan ditandai titik kecil di balok. Pastikan anak memakai tiang kiri untuk puluhan.',
+  off:'Ikat 10 sedotan atau stik es krim menjadi satu ikat: satu ikat sama dengan satu manik puluhan.'},
+ {key:'ps',ic:'23',lb:'2 tiang',title:'Puluhan dan satuan',nums:[1,2,3,4,5,6,7,8,9],rods:2,two:true,
+  say:'Angka dua digit: buat puluhannya dulu di tiang kiri, lalu satuannya di tiang kanan.',
+  demo:[[0,'Mulai dari nol.'],[20,'Puluhan dulu: dua puluh.'],[23,'Lalu satuan: tiga. Jadi dua puluh tiga.'],[0,'Kembali nol.'],[57,'Lima puluh, lalu tujuh: lima puluh tujuh.']],
+  tries:()=>[T.make(12,2,true),T.make(pick([21,31,41])),T.make(pick([35,53,45])),T.make(pick([48,64,72])),T.read(pick([26,62,37]),2),T.make(pick([89,97,79]))],
+  pend:'Urutannya selalu dari kiri: puluhan dulu, baru satuan, seperti kita menulis angka.',
+  off:'Dengan ikatan sedotan dan sedotan lepas, buat angka 23: dua ikat dan tiga lepas.'},
+ {key:'tb',ic:'+',lb:'tambah',title:'Tambah langsung',nums:[1,2,3,4,5,6,7,8,9],rods:1,
+  say:'Kiki sudah membuat angka pertama. Tambahkan angka kedua dengan menaikkan atau menurunkan manik ke balok.',
+  demo:[[3,'Kiki membuat tiga.'],[4,'Tambah satu: ibu jari menaikkan satu manik. Jadi empat.'],[0,'Kembali nol.'],[2,'Kiki membuat dua.'],[7,'Tambah lima: telunjuk menurunkan manik atas. Jadi tujuh.']],
+  tries:()=>[T.add(1,2),T.add(2,2),T.add(5,1),T.add(1,5),T.add(6,2),T.add(3,5)],
+  pend:'Semua soal di sini bisa dikerjakan langsung, tanpa rumus teman. Rumus teman baru dipelajari di tingkat Mekar.',
+  off:'Tambah dengan benda nyata: 3 kancing lalu tambah 1, hitung bersama.'},
+ {key:'kr',ic:'−',lb:'kurang',title:'Kurang langsung',nums:[1,2,3,4,5,6,7,8,9],rods:1,
+  say:'Kiki sudah membuat angka pertama. Kurangi dengan menjauhkan manik dari balok.',
+  demo:[[4,'Kiki membuat empat.'],[1,'Kurang tiga: telunjuk menurunkan tiga manik. Sisa satu.'],[8,'Kiki membuat delapan.'],[3,'Kurang lima: telunjuk menaikkan manik atas. Sisa tiga.']],
+  tries:()=>[T.sub(4,3),T.sub(3,1),T.sub(7,5),T.sub(9,4),T.sub(8,6),T.sub(6,1)],
+  pend:'Mengurangi manik bawah juga dengan telunjuk. Semua soal di sini bisa dikerjakan langsung.',
+  off:'Kurang dengan benda nyata: 4 kue, dimakan 3, tinggal berapa?'},
+ {key:'tk',ic:'±',lb:'campur',title:'Tambah dan kurang campur',nums:[1,2,3,4,5,6,7,8,9],rods:2,two:true,
+  say:'Angka dua digit. Lihat tandanya: tambah atau kurang, lalu ubah tiang satuan.',
+  demo:[[12,'Kiki membuat dua belas.'],[17,'Tambah lima di tiang satuan: telunjuk menurunkan manik atas. Tujuh belas.'],[0,'Kembali nol.'],[29,'Kiki membuat dua puluh sembilan.'],[24,'Kurang lima di tiang satuan: dua puluh empat.']],
+  tries:()=>shuffle([T.add(12,5,2),T.sub(26,5,2),T.add(31,6,2),T.sub(48,5,2),T.add(2,6,1),T.sub(9,7,1)]),
+  pend:'Bila anak bingung, tutup tiang puluhan dengan jari dan kerjakan tiang satuan saja.',
+  off:'Main toko-tokoan dengan uang mainan seribuan: tambah dan kurang barang belanjaan.'}
+];
+
+/* ---------- soal latihan cepat: campuran pelajaran ini dan sebelumnya ---------- */
+function randAdd(two){for(let t=0;t<200;t++){const a=two?R(10,89):R(1,8),b=R(1,two?8:8);if(directAdd(a,b)&&a+b<=(two?99:9)&&(two||a+b<=9))return T.add(a,b,two?2:1)}return T.add(1,1,1)}
+function randSub(two){for(let t=0;t<200;t++){const a=two?R(11,99):R(2,9),b=R(1,two?9:a);if(b<a&&directSub(a,b))return T.sub(a,b,two?2:1)}return T.sub(2,1,1)}
+function drillFor(i){
+  const L=LESSONS[i],nums=L.nums,out=[];
+  const one=()=>T.make(pick(nums));
+  const gens=[];
+  if(i===0)gens.push(()=>T.make(pick([1,5])));
+  if(i>=1)gens.push(one);
+  if(i>=2)gens.push(()=>T.read(pick(nums)));
+  if(i>=3)gens.push(()=>T.clear(pick(nums.filter(n=>i>=4?n<=5:n<5))));
+  if(i>=3)gens.push(()=>T.finger(pick(i>=4?['lu','ld','ud','uu']:['lu','ld'])));
+  if(i>=8)gens.push(()=>T.make(R(1,9)*10,2));
+  if(i>=9)gens.push(()=>T.make(R(11,99),2),()=>T.read(R(11,99),2));
+  if(i>=10)gens.push(()=>randAdd(false));
+  if(i>=11)gens.push(()=>randSub(false));
+  if(i>=12)gens.push(()=>randAdd(true),()=>randSub(true));
+  // separuh soal dari materi baru hari ini
+  const fresh=L.tries();
+  for(let k=0;k<6;k++)out.push(k%2===0?(()=>{const t=pick(fresh);return t.k==='make'?{...t,copy:false}:t})():pick(gens)());
+  return out;
+}
+function warmFor(i){
+  if(i===0)return null; // main bebas
+  const prev=LESSONS[i-1],nums=prev.nums;
+  const two=i>=10;
+  return Array.from({length:5},()=>two&&Math.random()<.5?T.make(R(11,99),2):T.make(pick(nums),two?2:1));
+}
+
+/* ================= TINGKAT MEKAR (5-6 tahun) =================
+   Rumus teman kecil (pasangan jumlah 5) dan teman besar
+   (pasangan jumlah 10), lalu sempoa bayangan (penuh, samar,
+   garis, hilang) dan kilat angka satu digit.
+   Hanya rumus "murni": tidak ada soal yang butuh teman kecil
+   dan teman besar sekaligus (itu untuk tingkat sesudahnya).
+   Urutan gerakan: teman kecil tambah = +5 lalu kurangi teman;
+   teman kecil kurang = tambah teman lalu -5; teman besar
+   tambah = kurangi teman lalu +10; teman besar kurang = -10
+   lalu tambah teman. */
+const kindAdd=(a,b)=>{if(b<1||a+b>99)return null;const d=a%10,t=Math.floor(a/10);
+  if(directAdd(a,b))return 'direct';
+  if(d+b<=9)return 'small';
+  if(t<9&&directSub(d,10-b)&&directAdd(t,1))return 'big';
+  return 'mixed'};
+const kindSub=(a,b)=>{if(b<1||b>a)return null;const d=a%10,t=Math.floor(a/10);
+  if(directSub(a,b))return 'direct';
+  if(d>=b)return 'small';
+  if(t>=1&&directSub(t,1)&&directAdd(d,10-b))return 'big';
+  return 'mixed'};
+/* keadaan sempoa langkah demi langkah, dipakai untuk tangan petunjuk */
+function pathFor(a,b,op){const k=op==='+'?kindAdd(a,b):kindSub(a,b);
+  if(op==='+'){if(k==='small')return[a,a+5,a+b];if(k==='big')return[a,a-(10-b),a+b];return[a,a+b]}
+  if(k==='small')return[a,a+(5-b),a-b];if(k==='big')return[a,a-10,a-b];return[a,a-b]}
+/* kartu teman: dua kartu bergandengan dan rumusnya */
+function friendInfo(a,b,op){const k=op==='+'?kindAdd(a,b):kindSub(a,b);
+  if(k!=='small'&&k!=='big')return null;
+  const c=(k==='small'?5:10)-b;
+  const rule=op==='+'?(k==='small'?`+${b} = +5 −${c}`:`+${b} = −${c} +10`):(k==='small'?`−${b} = +${c} −5`:`−${b} = −10 +${c}`);
+  return `<div class="fcard"><small>${k==='small'?'teman kecil (jadi 5)':'teman besar (jadi 10)'}</small><span class="fc">${b}</span><span>🤝</span><span class="fc o">${c}</span><span class="fr">${rule}</span></div>`}
+T.pair=(n,tot)=>({k:'pair',n,tot});
+T.chain=(seq,mode)=>({k:'chain',seq,mode});
+T.flash=seq=>({k:'flash',seq});
+/* soal tambah/kurang acak dari jenis rumus tertentu */
+function pickAS(op,kinds,aMin,aMax,bs,rods){const c=[];
+  for(let a=aMin;a<=aMax;a++)for(const b of bs){const k=op==='+'?kindAdd(a,b):kindSub(a,b);if(k&&kinds.includes(k))c.push([a,b])}
+  if(!c.length)return T.add(1,1,1);
+  const [a,b]=pick(c);
+  return op==='+'?T.add(a,b,rods||(a+b>9||a>9?2:1)):T.sub(a,b,rods||(a>9?2:1))}
+/* deret angka satu tiang (hasil 1-9) untuk sempoa bayangan dan kilat angka */
+function genChain(len,{sub=true,needSub=false,kinds=['direct','small'],max=9}={}){
+  for(let n=0;n<500;n++){let tot=R(1,max-1);const seq=[tot];let ok=true;
+    for(let s=1;s<len;s++){const o=[];
+      for(let b=1;b<=9;b++){if(tot+b<=max&&kinds.includes(kindAdd(tot,b)))o.push(b);
+        if(sub&&tot-b>=1&&kinds.includes(kindSub(tot,b)))o.push(-b)}
+      if(!o.length){ok=false;break}const x=pick(o);seq.push(x);tot+=x}
+    if(ok&&(!needSub||seq.some(x=>x<0)))return seq}
+  return needSub?[7,-2,3]:[2,3,1]}
+const pairTries=(tot,ns)=>()=>shuffle(ns).map(n=>T.pair(n,tot));
+const LESSONS_M=[
+ {key:'m_tk5',ic:'🤝5',lb:'teman kecil',title:'Kenalan teman kecil',rods:1,chk:'pair5',
+  pairs:[[1,4],[2,3],[3,2],[4,1]],tot:5,
+  say:'Teman kecil adalah dua angka yang bergandengan jadi 5: satu dan empat, dua dan tiga.',
+  tries:()=>pairTries(5,[1,2,3,4,pick([1,2,3,4]),pick([1,2,3,4])])(),
+  gen:()=>T.pair(R(1,4),5),
+  pend:'Pakai satu tangan: buka tiga jari, dua jari yang terlipat adalah teman kecil 3. Lingkaran kosong di layar sama dengan jari yang terlipat.',
+  off:'Main tebak teman: buka beberapa jari dari satu tangan, anak menyebut berapa jari yang terlipat.'},
+ {key:'m_tkt4',ic:'+4',lb:'teman kecil',title:'Tambah 4 dengan teman kecil',rods:1,chk:'as',
+  say:'Manik bawah tidak cukup? Pakai teman kecil. Tambah 4 = turunkan manik atas (tambah 5), lalu turunkan 1 manik bawah (kurang 1).',
+  demo:[[3,'Kiki membuat tiga. Tambah empat tidak muat di manik bawah.'],[8,'Telunjuk menurunkan manik atas: tambah lima.'],[7,'Teman kecil 4 adalah 1: telunjuk menurunkan satu manik bawah. Jadi tujuh.'],[2,'Kiki membuat dua.'],[7,'Tambah empat: tambah lima dulu.'],[6,'Lalu kurangi satu. Jadi enam.']],
+  tries:()=>[T.add(3,4,1),...shuffle([T.add(1,4,1),T.add(2,4,1),T.add(4,4,1)]),T.add(pick([1,2,3,4]),4,1),T.add(pick([1,2,3,4]),4,1)],
+  gen:()=>pickAS('+',['small'],1,4,[4],1),
+  pend:'Di sempoa nyata kedua gerakan memakai telunjuk, hampir bersamaan: manik atas turun ke balok, satu manik bawah turun menjauh.',
+  off:'Buat kartu teman dari kertas: tulis 1 dan 4 di dua kartu, lalu 2 dan 3. Anak menempelkan kartu yang berteman.'},
+ {key:'m_tkt',ic:'+3 +2 +1',lb:'teman kecil',title:'Tambah 3, 2, 1 dengan teman kecil',rods:1,chk:'as',
+  say:'Rumusnya sama: tambah 5, lalu kurangi temannya. Tambah 3 = +5 −2. Tambah 2 = +5 −3. Tambah 1 = +5 −4.',
+  demo:[[2,'Kiki membuat dua.'],[7,'Tambah tiga tidak muat. Tambah lima dulu.'],[5,'Teman kecil 3 adalah 2: kurangi dua. Jadi lima.'],[4,'Kiki membuat empat.'],[9,'Tambah satu tidak muat. Tambah lima dulu.'],[5,'Teman kecil 1 adalah 4: kurangi empat. Jadi lima.']],
+  tries:()=>[T.add(2,3,1),...shuffle([T.add(3,3,1),T.add(4,2,1),T.add(4,1,1),T.add(3,2,1),T.add(4,3,1)])],
+  gen:()=>pickAS('+',['small'],1,4,[1,2,3],1),
+  pend:'Bila anak lupa temannya, tunjuk kartu teman di atas sempoa.',
+  off:'Main kartu teman: Anda menunjukkan kartu 3, anak mencari kartu temannya (2).'},
+ {key:'m_tkk4',ic:'−4',lb:'teman kecil',title:'Kurang 4 dengan teman kecil',rods:1,chk:'as',
+  say:'Manik bawah tidak cukup untuk dikurangi? Kurang 4 = naikkan 1 manik bawah (tambah 1), lalu naikkan manik atas (kurang 5).',
+  demo:[[7,'Kiki membuat tujuh. Kurang empat tidak bisa langsung.'],[8,'Teman kecil 4 adalah 1: ibu jari menaikkan satu manik bawah.'],[3,'Telunjuk menaikkan manik atas: kurang lima. Jadi tiga.'],[6,'Kiki membuat enam.'],[7,'Kurang empat: tambah satu dulu.'],[2,'Lalu kurang lima. Jadi dua.']],
+  tries:()=>[T.sub(7,4,1),...shuffle([T.sub(5,4,1),T.sub(6,4,1),T.sub(8,4,1)]),T.sub(R(5,8),4,1),T.sub(R(5,8),4,1)],
+  gen:()=>pickAS('−',['small'],5,8,[4],1),
+  pend:'Di sempoa nyata ini jepit terbalik: ibu jari menaikkan manik bawah, telunjuk menaikkan manik atas, bersamaan.',
+  off:'Dengan jari tangan: tujuh (satu tangan dan dua jari) kurang empat. Buka satu jari lagi, lalu tutup satu tangan: tinggal tiga.'},
+ {key:'m_tkk',ic:'−3 −2 −1',lb:'teman kecil',title:'Kurang 3, 2, 1 dengan teman kecil',rods:1,chk:'as',
+  say:'Tambahkan temannya, lalu kurang 5. Kurang 3 = +2 −5. Kurang 2 = +3 −5. Kurang 1 = +4 −5.',
+  demo:[[6,'Kiki membuat enam.'],[8,'Kurang tiga tidak bisa langsung. Teman kecil 3 adalah 2: tambah dua.'],[3,'Lalu kurang lima. Jadi tiga.'],[5,'Kiki membuat lima.'],[9,'Kurang satu: teman kecil 1 adalah 4, tambah empat.'],[4,'Lalu kurang lima. Jadi empat.']],
+  tries:()=>[T.sub(6,3,1),...shuffle([T.sub(5,3,1),T.sub(5,2,1),T.sub(6,2,1),T.sub(5,1,1),T.sub(7,3,1)])],
+  gen:()=>pickAS('−',['small'],5,8,[1,2,3],1),
+  pend:'Perhatikan urutannya: tambah temannya dulu dengan ibu jari, baru manik atas naik dengan telunjuk.',
+  off:'Tukar peran dengan sempoa nyata: Anda membuat 5 atau 6, anak mengurangi 1, 2, atau 3.'},
+ {key:'m_tkc',ic:'5±',lb:'campur',title:'Campur teman kecil',rods:2,chk:'as',
+  say:'Tambah dan kurang. Pikirkan dulu: bisa langsung, atau perlu teman kecil? Untuk dua digit, kerjakan di tiang satuan.',
+  demo:[[13,'Kiki membuat tiga belas.'],[18,'Tambah empat di tiang satuan: tambah lima dulu.'],[17,'Lalu kurangi satu. Jadi tujuh belas.'],[0,'Kembali nol.'],[26,'Kiki membuat dua puluh enam.'],[28,'Kurang tiga di tiang satuan: tambah dua dulu.'],[23,'Lalu kurang lima. Jadi dua puluh tiga.']],
+  tries:()=>shuffle([pickAS('+',['small'],1,4,[1,2,3,4],1),pickAS('−',['small'],5,8,[1,2,3,4],1),pickAS('+',['small'],11,44,[1,2,3,4],2),pickAS('−',['small'],15,48,[1,2,3,4],2),pickAS('+',['direct'],10,44,[1,2,3,4,5],2),pickAS('−',['direct'],5,9,[1,2,3,4,5],1)]),
+  gen:()=>{const op=pick(['+','−']),two=Math.random()<.5,kinds=Math.random()<.75?['small']:['direct'];
+    return op==='+'?pickAS('+',kinds,two?11:1,two?44:4,[1,2,3,4],two?2:1):pickAS('−',kinds,two?15:5,two?48:8,[1,2,3,4],two?2:1)},
+  pend:'Bila anak bingung, tutup tiang puluhan dengan jari dan lihat tiang satuan saja.',
+  off:'Tukar peran: Anda memberi soal tambah atau kurang, anak mengerjakannya di sempoa nyata.'},
+ {key:'m_tb10',ic:'🤝10',lb:'teman besar',title:'Kenalan teman besar',rods:1,chk:'pair10',
+  pairs:[[1,9],[3,7],[5,5],[8,2],[6,4]],tot:10,
+  say:'Teman besar adalah dua angka yang bergandengan jadi 10: satu dan sembilan, tiga dan tujuh, lima dan lima.',
+  tries:()=>pairTries(10,shuffle([1,2,3,4,5,6,7,8,9]).slice(0,6))(),
+  gen:()=>T.pair(R(1,9),10),
+  pend:'Pakai sepuluh jari: buka tujuh jari, tiga jari yang terlipat adalah teman besar 7.',
+  off:'Main sepuluh jari: Anda membuka beberapa jari, anak menyebut berapa jari yang terlipat.'},
+ {key:'m_tbt',ic:'+9…5',lb:'teman besar',title:'Tambah 9 sampai 5 dengan teman besar',rods:2,chk:'as',
+  say:'Satu tiang tidak cukup? Pakai teman besar. Kurangi temannya di tiang satuan, lalu tambah satu manik di tiang puluhan (tambah 10).',
+  demo:[[7,'Kiki membuat tujuh.'],[2,'Tambah lima tidak muat. Teman besar 5 adalah 5: kurangi lima.'],[12,'Tambah sepuluh: ibu jari menaikkan satu manik di tiang puluhan. Jadi dua belas.'],[4,'Kiki membuat empat.'],[3,'Tambah sembilan: teman besar 9 adalah 1, kurangi satu.'],[13,'Lalu tambah sepuluh. Jadi tiga belas.']],
+  tries:()=>[T.add(7,5,2),...shuffle([T.add(4,9,2),T.add(8,8,2),T.add(6,5,2),T.add(3,7,2),T.add(9,6,2)])],
+  gen:()=>pickAS('+',['big'],1,9,[5,6,7,8,9],2),
+  pend:'Urutannya: kurangi dulu di tiang satuan, baru tambah satu manik di tiang puluhan.',
+  off:'Dengan sedotan: punya 7 sedotan, tambah 5. Kumpulkan 10 lalu ikat jadi satu ikat, sisanya 2 lepas: dua belas.'},
+ {key:'m_tbt2',ic:'+4…1',lb:'teman besar',title:'Tambah 4 sampai 1 dengan teman besar',rods:2,chk:'as',
+  say:'Tambah 4 = −6 +10. Tambah 3 = −7 +10. Tambah 2 = −8 +10. Tambah 1 = −9 +10.',
+  demo:[[8,'Kiki membuat delapan.'],[2,'Tambah empat tidak muat. Teman besar 4 adalah 6: kurangi enam.'],[12,'Lalu tambah sepuluh. Jadi dua belas.'],[9,'Kiki membuat sembilan.'],[0,'Tambah satu: teman besar 1 adalah 9, kurangi sembilan.'],[10,'Lalu tambah sepuluh. Jadi sepuluh.']],
+  tries:()=>[T.add(8,4,2),...shuffle([T.add(7,3,2),T.add(9,2,2),T.add(9,1,2),T.add(6,4,2),T.add(8,2,2)])],
+  gen:()=>pickAS('+',['big'],1,9,[1,2,3,4],2),
+  pend:'Bila anak lupa temannya, tunjuk kartu teman besar di atas sempoa, atau pakai sepuluh jari.',
+  off:'Main sepuluh jari: Anda menyebut 4, anak membuka 4 jari lalu menyebut jari yang terlipat (6).'},
+ {key:'m_tbk',ic:'−9…5',lb:'teman besar',title:'Kurang 9 sampai 5 dengan teman besar',rods:2,chk:'as',
+  say:'Tiang satuan tidak cukup? Kurangi satu manik di tiang puluhan (kurang 10), lalu tambahkan temannya di tiang satuan.',
+  demo:[[12,'Kiki membuat dua belas.'],[2,'Kurang lima tidak bisa langsung. Kurangi sepuluh: telunjuk menurunkan satu manik di tiang puluhan.'],[7,'Teman besar 5 adalah 5: tambah lima. Jadi tujuh.'],[11,'Kiki membuat sebelas.'],[1,'Kurang sembilan: kurangi sepuluh dulu.'],[2,'Teman besar 9 adalah 1: tambah satu. Jadi dua.']],
+  tries:()=>[T.sub(12,5,2),...shuffle([T.sub(11,9,2),T.sub(12,8,2),T.sub(10,7,2),T.sub(15,6,2),T.sub(16,9,2)])],
+  gen:()=>pickAS('−',['big'],10,18,[5,6,7,8,9],2),
+  pend:'Urutannya: kurangi sepuluh dulu di tiang puluhan, baru tambahkan temannya di tiang satuan.',
+  off:'Dengan sedotan: satu ikat dan 2 lepas (dua belas), ambil 5. Buka ikatannya, ambil 5, hitung sisanya.'},
+ {key:'m_tbk2',ic:'−4…1',lb:'teman besar',title:'Kurang 4 sampai 1 dengan teman besar',rods:2,chk:'as',
+  say:'Kurang 4 = −10 +6. Kurang 3 = −10 +7. Kurang 2 = −10 +8. Kurang 1 = −10 +9.',
+  demo:[[11,'Kiki membuat sebelas.'],[1,'Kurang empat tidak bisa langsung. Kurangi sepuluh dulu.'],[7,'Teman besar 4 adalah 6: tambah enam. Jadi tujuh.'],[10,'Kiki membuat sepuluh.'],[0,'Kurang satu: kurangi sepuluh dulu.'],[9,'Teman besar 1 adalah 9: tambah sembilan. Jadi sembilan.']],
+  tries:()=>[T.sub(11,4,2),...shuffle([T.sub(12,3,2),T.sub(10,2,2),T.sub(10,1,2),T.sub(13,4,2),T.sub(11,2,2)])],
+  gen:()=>pickAS('−',['big'],10,13,[1,2,3,4],2),
+  pend:'Menambah teman 6 sampai 9 di tiang satuan memakai jepit: manik atas dan manik bawah bersamaan.',
+  off:'Tukar peran dengan sempoa nyata: Anda membuat 10 sampai 13, anak mengurangi 1 sampai 4.'},
+ {key:'m_tbc',ic:'10±',lb:'campur',title:'Campur teman besar',rods:2,chk:'as',
+  say:'Tambah dan kurang dua digit. Pikirkan dulu: langsung, teman kecil, atau teman besar?',
+  demo:[[23,'Kiki membuat dua puluh tiga.'],[21,'Tambah delapan: teman besar 8 adalah 2, kurangi dua.'],[31,'Lalu tambah sepuluh. Jadi tiga puluh satu.'],[0,'Kembali nol.'],[35,'Kiki membuat tiga puluh lima.'],[25,'Kurang enam: kurangi sepuluh dulu.'],[29,'Teman besar 6 adalah 4: tambah empat. Jadi dua puluh sembilan.']],
+  tries:()=>shuffle([pickAS('+',['big'],10,48,[5,6,7,8,9],2),pickAS('−',['big'],15,59,[5,6,7,8,9],2),pickAS('+',['big'],10,48,[1,2,3,4],2),pickAS('−',['big'],15,59,[1,2,3,4],2),pickAS('+',['small'],10,48,[1,2,3,4],2),pickAS('−',['direct'],15,59,[1,2,3,4,5,6],2)]),
+  gen:()=>{const op=pick(['+','−']),kinds=Math.random()<.6?['big']:pick([['small'],['direct']]);
+    return op==='+'?pickAS('+',kinds,10,48,[1,2,3,4,5,6,7,8,9],2):pickAS('−',kinds,15,59,[1,2,3,4,5,6,7,8,9],2)},
+  pend:'Kartu teman muncul setelah anak menekan Contoh atau diam agak lama. Biarkan anak berpikir dulu.',
+  off:'Main toko-tokoan dengan uang mainan: harga dan kembalian sampai 50.'},
+ {key:'m_bay',ic:'💭',lb:'bayangan',title:'Sempoa bayangan',rods:1,chk:'mental',
+  say:'Hitung beberapa angka berurutan. Sempoanya makin samar, lalu hilang. Bayangkan sempoanya, jarimu tetap bergerak.',
+  demo:[[0,'Mulai dari nol.','full'],[2,'Dua.','full'],[5,'Tambah tiga: lima.','samar'],[6,'Tambah satu: enam.','garis'],[6,'Sempoa hilang, tetapi jarimu tetap bergerak di udara. Jawabannya enam.','hilang']],
+  tries:()=>['full','samar','garis','garis','hilang','hilang'].map(m=>T.chain(genChain(3),m)),
+  gen:()=>T.chain(genChain(3),pick(['samar','garis','hilang'])),
+  pend:'Saat sempoa hilang, ajak anak tetap menggerakkan ibu jari dan telunjuk di udara, seperti memegang sempoa.',
+  off:'Sempoa di udara: Anda menyebut dua, tambah tiga, tambah satu. Anak menggerakkan jari di udara lalu menyebut jawabannya.'},
+ {key:'m_kil1',ic:'⚡',lb:'kilat',title:'Kilat angka',rods:1,chk:'mental',
+  say:'Angka muncul satu per satu dengan cepat. Jumlahkan di kepala, lalu pilih jawabannya.',
+  demo:[[0,'Angka muncul satu per satu.','garis'],[3,'Tiga.','garis'],[4,'Satu: empat.','garis'],[8,'Empat: delapan. Jawabannya 8.','garis']],
+  tries:()=>[T.flash(genChain(2,{sub:false})),T.flash(genChain(2,{sub:false})),T.flash(genChain(2,{sub:false})),T.flash(genChain(3,{sub:false})),T.flash(genChain(3,{sub:false})),T.flash(genChain(3,{sub:false}))],
+  gen:()=>T.flash(genChain(pick([2,3]),{sub:false})),
+  pend:'Mulai dengan kecepatan pelan. Kecepatan bisa diubah di area orang tua bila anak sudah lancar.',
+  off:'Kilat jari: Anda menunjukkan jari tangan cepat-cepat (3, lalu 1, lalu 4), anak menjumlahkannya.'},
+ {key:'m_kil2',ic:'⚡±',lb:'kilat ±',title:'Kilat angka tambah dan kurang',rods:1,chk:'mental',
+  say:'Sekarang ada tanda kurang. Angka bertanda − berarti dikurangi, angka bertanda + berarti ditambah.',
+  demo:[[0,'Angka muncul satu per satu.','garis'],[7,'Tujuh.','garis'],[5,'Kurang dua: lima.','garis'],[8,'Tambah tiga: delapan. Jawabannya 8.','garis']],
+  tries:()=>[T.flash(genChain(3,{needSub:true})),T.flash(genChain(3,{needSub:true})),T.flash(genChain(3,{needSub:true})),T.flash(genChain(4,{needSub:true})),T.flash(genChain(4,{needSub:true})),T.flash(genChain(4,{needSub:true}))],
+  gen:()=>T.flash(genChain(pick([3,4]),{needSub:true})),
+  pend:'Bila terlalu cepat, pilih kecepatan pelan di area orang tua. Ketepatan lebih penting daripada kecepatan.',
+  off:'Kilat jari tambah dan kurang: tunjukkan 7 jari, lalu tekuk 2, lalu buka 3. Anak menyebut jumlahnya.'}
+];
+function warmForM(i){
+  if(i===0)return [T.make(R(1,9)),T.make(R(11,99),2),randAdd(false),T.make(R(1,9)),randSub(false)];
+  const prev=LESSONS_M[i-1];
+  return [T.make(R(11,99),2),prev.gen(),T.make(R(1,9)),prev.gen(),T.make(R(11,99),2)];
+}
+function drillForM(i){
+  const L=LESSONS_M[i],out=[];
+  const mental=L.chk==='mental';
+  for(let k=0;k<6;k++){
+    if(k%2===0||mental||i===0&&k%3!==1){out.push(L.gen());continue}
+    const j=R(Math.max(0,i-4),i-1);
+    out.push(i===0?randAdd(false):LESSONS_M[j].gen());
+  }
+  return out;
+}
+
+/* ---------- penyimpanan ---------- */
+const KEY='sempoa-ceria-tumbuh-v1';
+let DB=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}})()||{profiles:[],cur:null,openAll:false,introSeen:false};
+const saveDB=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const P=()=>DB.profiles.find(p=>p.id===DB.cur);
+const COLORS=['#FF6B5B','#2EA8FF','#22C99A','#8E5CFF','#FF9F1C','#FF7EB6'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function prog(key){const p=P();p.prog=p.prog||{};return p.prog[key]=p.prog[key]||{sessions:0,lancar:false,days:[],own:0,tot:0}}
+function unlockedIdx(set=LESSONS){if(DB.openAll)return set.length-1;const p=P();let i=0;while(i<set.length-1&&p.prog&&p.prog[set[i].key]&&p.prog[set[i].key].lancar)i++;return i}
+function nextIdx(set=LESSONS){const u=unlockedIdx(set);for(let i=0;i<=u;i++)if(!prog(set[i].key).lancar)return i;return u}
+
+/* ================= layar: profil ================= */
+const app=$('#app');
+function title(sub){return `<header class="hdr">${kiki()}<div><h1><span class="g">Sempoa</span> <span class="s">Ceria</span></h1><p>${sub}</p></div>`}
+function screenProfiles(){
+  const list=DB.profiles.map(p=>`<button class="p" data-id="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button>`).join('');
+  app.innerHTML=`${title('tingkat Tumbuh dan Mekar, 4-6 tahun')}</header>
+  <div class="card"><h2>Siapa yang belajar hari ini?</h2><div class="prof">${list||'<p class="muted">Belum ada nama. Tambahkan nama panggilan anak di bawah.</p>'}</div></div>
+  <div class="card"><h2>Tambah anak</h2><input type="text" id="nm" maxlength="16" placeholder="Nama panggilan" autocomplete="off">
+  <div class="colors" id="cols">${COLORS.map((c,i)=>`<button aria-label="warna ${i+1}" data-c="${c}" class="${i===0?'on':''}" style="background:${c}"></button>`).join('')}</div>
+  <button class="btn" id="add">Tambah</button></div>`;
+  let col=COLORS[0];
+  app.querySelectorAll('#cols button').forEach(b=>b.onclick=()=>{col=b.dataset.c;app.querySelectorAll('#cols button').forEach(x=>x.classList.toggle('on',x===b))});
+  app.querySelectorAll('.p').forEach(b=>b.onclick=()=>{DB.cur=b.dataset.id;saveDB();screenHome()});
+  $('#add').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}const id='p'+Date.now();DB.profiles.push({id,name:n,color:col,prog:{},stickers:[],stars:0});DB.cur=id;saveDB();screenHome()};
+}
+
+/* ================= layar: panduan awal untuk pendamping ================= */
+function fingerCard(){return `<div class="fingers"><div><b>${THUMB}</b><b style="font-size:17px">Ibu jari</b>menaikkan manik bawah ke balok</div><div><b>${INDEX}</b><b style="font-size:17px">Telunjuk</b>menurunkan manik bawah, dan menggerakkan manik atas</div></div>`}
+function screenIntro(){
+  app.innerHTML=`${title('sebelum mulai, untuk pendamping')}</header>
+  <div class="card"><h2>Cara kerja sempoa</h2>
+   <p style="margin:0">Halaman ini <b>tanpa suara</b>. Semua soal berupa angka dan gambar manik, dan tangan Kiki memberi contoh. Pendamping tidak perlu bisa sempoa.</p>
+   <ul>
+    <li>Manik bawah bernilai <b>1</b>, manik atas bernilai <b>5</b>. Manik baru dihitung bila menempel ke balok tengah.</li>
+    <li>Anak menggeser manik dengan mengetuk atau mengusap ke atas dan ke bawah.</li>
+    <li>Angka 6 sampai 9 dibuat dengan <b>jepit</b>: manik atas dan manik bawah digerakkan bersamaan.</li>
+    <li>Setiap manik bergerak, muncul gambar jari yang seharusnya dipakai. Tugas Anda melihat apakah anak memakai jari itu.</li>
+    <li>Di akhir sesi, tandai <b style="color:var(--mintd)">Sudah lancar</b> bila anak mengerjakan sendiri dengan jari yang benar. Pelajaran berikutnya lalu terbuka.</li>
+   </ul>
+   ${fingerCard()}
+   <p class="muted" style="margin:10px 0 0">Bila punya sempoa nyata (1 manik atas, 4 manik bawah per tiang), pakai juga di samping layar. Jari lebih terlatih di sempoa nyata.</p>
+  </div>
+  <button class="btn big" id="ok" style="margin-top:18px">Mengerti, mulai</button>`;
+  $('#ok').onclick=()=>{DB.introSeen=true;saveDB();screenHome()};
+}
+
+/* ================= layar: panduan tingkat Mekar ================= */
+function screenIntroM(){
+  app.innerHTML=`${title('tingkat Mekar, untuk pendamping')}</header>
+  <div class="card"><h2>Tingkat Mekar: rumus teman</h2>
+   <p style="margin:0">Di tingkat ini anak belajar rumus yang dipakai di kursus sempoa. Anda tidak perlu menghafalnya: kartu teman muncul di layar saat dibutuhkan. Tetap <b>tanpa suara</b>.</p>
+   <ul>
+    <li><b>Teman kecil</b> adalah pasangan yang jumlahnya 5: 1 dan 4, 2 dan 3. Dipakai bila manik bawah tidak cukup. Contoh: <b>+4 = +5 −1</b> dan <b>−4 = +1 −5</b>.</li>
+    <li><b>Teman besar</b> adalah pasangan yang jumlahnya 10: 1 dan 9, 2 dan 8, 3 dan 7, 4 dan 6, 5 dan 5. Dipakai bila satu tiang tidak cukup. Contoh: <b>+7 = −3 +10</b> dan <b>−7 = −10 +3</b>.</li>
+    <li><b>Sempoa bayangan:</b> sempoa di layar makin samar sampai hilang. Anak membayangkannya sambil tetap menggerakkan jari di udara.</li>
+    <li><b>Kilat angka:</b> angka muncul satu per satu dengan cepat, anak menjumlahkan di kepala. Kecepatannya bisa diatur di area orang tua.</li>
+   </ul>
+   <div class="fwrap" style="margin-top:10px">${friendInfo(3,4,'+')}</div>
+   <p class="muted" style="margin:10px 0 0">Satu sesi Mekar sekitar 8-10 menit. Tandai <b style="color:var(--mintd)">Sudah lancar</b> bila anak mengerjakan sendiri dengan jari yang benar, sebaiknya pada hari yang berbeda.</p>
+  </div>
+  <button class="btn big" id="ok" style="margin-top:18px">Mengerti, mulai</button>`;
+  $('#ok').onclick=()=>{DB.introMSeen=true;saveDB();screenHome()};
+}
+
+/* ================= layar: beranda ================= */
+const SETV=v=>v==='mekar'?LESSONS_M:LESSONS;
+const tumbuhDone=()=>LESSONS.every(x=>prog(x.key).lancar);
+const mekarOpen=()=>DB.openAll||DB.openMekar||tumbuhDone();
+function curView(){const p=P();let v=p.view||(tumbuhDone()?'mekar':'tumbuh');if(v==='mekar'&&!mekarOpen())v='tumbuh';return v}
+const MOFF=13; // warna stiker Mekar melanjutkan warna Tumbuh
+function screenHome(){
+  const p=P();if(!p)return screenProfiles();
+  if(!DB.introSeen)return screenIntro();
+  const view=curView(),mek=view==='mekar',set=SETV(view),open=mekarOpen();
+  if(mek&&!DB.introMSeen)return screenIntroM();
+  const u=unlockedIdx(set),nx=nextIdx(set),allDone=set.every(x=>prog(x.key).lancar),off=mek?MOFF:0;
+  const stones=set.map((x,i)=>{const done=prog(x.key).lancar,op=i<=u;
+    const cls=done?'done':!op?'lock':i===nx?'next':'open';
+    return `<button class="stone ${cls}" data-i="${i}" ${op?'':'disabled aria-disabled="true"'} aria-label="pelajaran ${i+1}, ${esc(x.title)}${done?', sudah lancar':op?'':', belum dibuka'}"><span class="num">${i+1}</span>${op?`<span class="ic">${x.ic}</span><span class="lb">${x.lb}</span>`:'🔒'}${done?'<span class="tag">⭐</span>':''}</button>`}).join('');
+  const st=p.stickers||[];
+  const hello=allDone?(mek?`Hebat, ${esc(p.name)} sudah menyelesaikan tingkat Mekar!`:`Hebat, ${esc(p.name)} sudah menyelesaikan tingkat Tumbuh! Tingkat Mekar sudah terbuka.`):`Halo ${esc(p.name)}! Hari ini: ${esc(set[nx].title)}.`;
+  app.innerHTML=`${title(mek?'teman kecil, teman besar, lalu di kepala':'tangan dulu, angka kemudian')}<div class="sp"></div>
+   <button class="chip" id="who"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button></header>
+  <div class="levels"><div class="lvl off"><b>🌱 Tunas</b><small>mulai usia 4</small></div>
+   <button class="lvl ${mek?'':'on'}" id="lvU"><b>🌿 Tumbuh</b><small>4-5 tahun · 13 pelajaran</small></button>
+   <button class="lvl ${mek?'on':''} ${open?'':'off'}" id="lvM" ${open?'':'aria-disabled="true"'}><b>🌸 Mekar</b><small>${open?'5-6 tahun · 15 pelajaran':'🔒 setelah 13 pelajaran lancar'}</small></button></div>
+  <div class="coach">${kiki('sm')}<div class="bubble">${hello}</div></div>
+  <button class="btn big" id="go">▶ Mulai pelajaran ${nx+1}</button>
+  <div class="card"><h2>Jalan pelajaran ${mek?'Mekar':'Tumbuh'}</h2><div class="path">${stones}</div>
+   <p class="muted" style="margin:10px 0 0">Pelajaran berikutnya terbuka setelah pendamping menandai pelajaran ini "sudah lancar".</p></div>
+  <div class="card"><h2>Teman manik ${esc(p.name)}</h2><div class="stickers">${set.map((x,i)=>st.includes(x.key)?`<span title="${esc(x.title)}">${MANIK(MCOL[(i+off)%MCOL.length])}</span>`:'<span class="empty"></span>').join('')}</div>
+   <p class="muted" style="margin:8px 0 0">⭐ ${p.stars||0} bintang dari sesi belajar</p></div>
+  <div class="actions" style="margin-top:20px"><button class="btn ghost sm" id="ortu">🔒 Untuk orang tua</button></div>`;
+  $('#go').onclick=()=>startSession(nx,view);
+  $('#who').onclick=screenProfiles;
+  $('#ortu').onclick=screenGate;
+  $('#lvU').onclick=()=>{p.view='tumbuh';saveDB();screenHome()};
+  $('#lvM').onclick=()=>{if(!mekarOpen()){const b=$('#lvM');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}p.view='mekar';saveDB();screenHome()};
+  app.querySelectorAll('.stone').forEach(b=>{if(!b.disabled)b.onclick=()=>startSession(+b.dataset.i,view)});
+}
+
+/* ================= sesi ================= */
+let S=null,TOKEN=0;
+const STEPS=['Pemanasan','Materi baru','Latihan','Hore'];
+let timers=[];
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+function frame(stepIdx,inner){
+  clearTimers();TOKEN++;
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home" aria-label="kembali ke beranda">🏠</button>
+   <div class="steps">${STEPS.map((s,k)=>`<span class="step ${k<stepIdx?'ok':k===stepIdx?'on':''}">${k<stepIdx?'✓ ':''}${s}</span>`).join('')}</div></div>
+   <div class="stage">${inner}</div>`;
+  $('#home').onclick=()=>{clearTimers();TOKEN++;screenHome()};
+  return TOKEN;
+}
+function startSession(i,view='tumbuh'){const mek=view==='mekar';S={i,mek,L:SETV(view)[i],own:0,tot:0};S.L.key==='kenal'?stepMainBebas():runTasks(0,mek?warmForM(i):warmFor(i),'Pemanasan jari: buat angkanya!',stepMateri)}
+
+/* ---- 1a. Main bebas (pelajaran pertama) ---- */
+function stepMainBebas(){
+  frame(0,`<p class="ask">Main bebas! Geser maniknya</p>
+   <div class="legend"><span><i style="background:#FF6B5B"></i>manik atas = 5</span><span><i style="background:#8E5CFF"></i>manik bawah = 1</span></div>
+   <div class="livev" id="lv">0</div>
+   <div class="abwrap" id="ab"></div>
+   <div class="tip"><b>Pendamping:</b> biarkan anak mengetuk dan mengusap manik. Angka di atas sempoa menunjukkan nilainya. Manik dihitung bila menempel ke balok tengah.</div>
+   <div class="actions"><button class="btn" id="next">Lanjut ▶</button></div>`);
+  let moves=0;
+  Abacus($('#ab'),{rods:1,onMove:v=>{$('#lv').textContent=v;moves++;if(moves===8)$('#next').classList.add('pulse')}});
+  $('#next').onclick=stepMateri;
+}
+
+/* ---- 2. Materi baru: contoh tangan Kiki, lalu anak mencoba ---- */
+function pairHtml(n,tot,showB){return `<div class="pairs"><span class="pc a">${n}</span><span class="hold">🤝</span><span class="pc b" id="pb">${showB?tot-n:'?'}</span><span class="eq">= ${tot}</span></div>
+   <div class="pdots" id="pd">${Array.from({length:tot},(_,k)=>`<i class="pd ${k<n?'a':showB?'b':''}"></i>`).join('')}</div>`}
+function stepMateri(){
+  const L=S.L;
+  const alive0=()=>tk===TOKEN;
+  if(L.pairs){
+    var tk=frame(1,`<p class="ask">${esc(L.title)}</p>
+     <div class="coach" style="margin:6px 0">${kiki('sm')}<div class="bubble" style="text-align:left;font-size:16px">${esc(L.say)}</div></div>
+     <div id="pw">${pairHtml(L.pairs[0][0],L.tot,true)}</div>
+     <div class="cap" id="cap"></div>
+     <div class="guide" style="margin-top:12px"><b>Pendamping:</b> ${esc(L.pend)}</div>
+     <div class="actions"><button class="btn ghost" id="again" disabled>▶ Lihat lagi</button><button class="btn green" id="try" disabled>Aku coba! ▶</button></div>`);
+    const word=n=>n===10?'sepuluh':WORD[n];
+    const playP=async()=>{$('#again').disabled=true;
+      for(const [a,b] of L.pairs){if(!alive0())return;
+        $('#pw').innerHTML=pairHtml(a,L.tot,false);$('#cap').textContent=`${word(a)[0].toUpperCase()+word(a).slice(1)} ...`;
+        await wait(1300);if(!alive0())return;
+        $('#pw').innerHTML=pairHtml(a,L.tot,true);$('#cap').textContent=`${word(a)[0].toUpperCase()+word(a).slice(1)} dan ${word(b)} bergandengan jadi ${word(L.tot)}.`;
+        await wait(2200)}
+      if(!alive0())return;$('#again').disabled=false;$('#try').disabled=false;$('#try').classList.add('pulse')};
+    $('#again').onclick=playP;
+    $('#try').onclick=()=>runTasks(1,L.tries(),null,stepLatihan,true);
+    later(()=>{if(alive0())$('#try').disabled=false},4000);
+    playP();return;
+  }
+  var tk=frame(1,`<p class="ask">${esc(L.title)}</p>
+   <div class="coach" style="margin:6px 0">${kiki('sm')}<div class="bubble" style="text-align:left;font-size:16px">${esc(L.say)}</div></div>
+   ${L.key==='kenal'?'<div class="legend"><span><i style="background:#FF6B5B"></i>manik atas = 5</span><span><i style="background:#8E5CFF"></i>manik bawah = 1</span></div>':''}
+   <div class="livev" id="lv"></div>
+   <div class="abwrap" id="ab"></div>
+   <div class="cap" id="cap"></div>
+   <div class="guide" style="margin-top:12px"><b>Pendamping:</b> ${esc(L.pend)}</div>
+   <div class="actions"><button class="btn ghost" id="again" disabled>▶ Lihat lagi</button><button class="btn green" id="try" disabled>Aku coba! ▶</button></div>`);
+  const ab=Abacus($('#ab'),{rods:L.rods,value:L.demo[0][0],ro:true});
+  const alive=()=>tk===TOKEN;
+  const play=async()=>{
+    $('#again').disabled=true;
+    ab.set(L.demo[0][0]);ab.setMode(L.demo[0][2]);$('#lv').textContent=L.demo[0][0];$('#cap').textContent=L.demo[0][1];
+    await wait(1400);
+    for(let k=1;k<L.demo.length;k++){if(!alive())return;
+      if(L.demo[k][2])ab.setMode(L.demo[k][2]);
+      await ab.demoTo(L.demo[k][0],alive);if(!alive())return;
+      $('#lv').textContent=L.demo[k][0];$('#cap').textContent=L.demo[k][1];
+      await wait(1700)}
+    if(!alive())return;
+    $('#again').disabled=false;$('#try').disabled=false;$('#try').classList.add('pulse');
+  };
+  $('#again').onclick=play;
+  $('#try').onclick=()=>runTasks(1,L.tries(),null,stepLatihan,true);
+  later(()=>{if(alive())$('#try').disabled=false},4000);
+  play();
+}
+
+/* ---- 3. Latihan cepat ---- */
+function stepLatihan(){runTasks(2,S.mek?drillForM(S.i):drillFor(S.i),'Latihan cepat!',stepHore,true,true)}
+
+/* ---- mesin soal ----
+   count: soal dihitung untuk laporan "dikerjakan sendiri".
+   fast: jeda pendek antarsoal. */
+function runTasks(stepIdx,list,heading,onDone,count=false,fast=false){
+  let n=0;
+  const next=()=>{if(n>=list.length)return onDone();const t=list[n];n++;ask(t)};
+  const tally=()=>`<div class="tally">${list.map((_,k)=>`<span class="${k<n-1?'on':''}">⭐</span>`).join('')}</div>`;
+  const praise=()=>pick(['Betul!','Pintar!','Hebat!','Tepat sekali!','Keren!']);
+  const finish=(help)=>{if(count){S.tot++;if(!help)S.own++}
+    const sp=app.querySelectorAll('.tally span')[n-1];sp&&sp.classList.add('on');
+    later(next,fast?900:1300)};
+  function ask(t){
+    if(t.k==='read')return askRead(t);
+    if(t.k==='finger')return askFinger(t);
+    if(t.k==='pair')return askPair(t);
+    if(t.k==='chain')return askChain(t);
+    if(t.k==='flash')return mentalSeq(t.seq,{title:'Kilat angka!',keep:false,ms:DB.kilatMs||2000,signed:t.seq.some(x=>x<0)});
+    const start=t.k==='clear'?t.from:(t.k==='add'||t.k==='sub')?t.a:0;
+    let q,sub='';
+    if(t.k==='make'&&t.copy){q='Tiru sempoa Kiki!';}
+    else if(t.k==='make'){q=heading||'Buat angka ini di sempoa';}
+    else if(t.k==='clear'){q='Hapus sampai nol!';}
+    else{q=t.k==='add'?'Tambahkan!':'Kurangi!';sub=`<p class="muted" style="margin:0">Kiki sudah membuat ${t.a} di sempoamu.</p>`}
+    const copy=t.k==='make'&&t.copy;
+    const isAS=t.k==='add'||t.k==='sub';
+    const path=isAS?pathFor(t.a,t.b,t.k==='add'?'+':'−'):[start,t.n];
+    const fi=isAS?friendInfo(t.a,t.b,t.k==='add'?'+':'−'):null;
+    const tgtHtml=copy?''
+      :t.k==='make'||t.k==='clear'?`<span class="bignum" id="tn">${t.n}</span>`
+      :`<span class="sum">${t.a}<span class="op">${t.k==='add'?'+':'−'}</span>${t.b}<span class="op">=</span><span class="qm" id="tn">?</span></span>`;
+    const tk=frame(stepIdx,`<p class="ask">${q}</p>${sub}
+     ${copy?'':`<div class="target">${tgtHtml}</div>`}
+     ${fi?`<div class="fwrap ${stepIdx===1?'':'hidden'}" id="fw">${fi}</div>`:''}
+     ${copy?`<div class="abwrap duo"><div class="kside">${kiki()}<div id="kab"></div><span class="bignum q" id="tn">?</span></div><div id="ab"></div></div>`:'<div class="abwrap" id="ab"></div>'}
+     ${tally()}<div class="msg" id="msg"></div>
+     <div class="actions"><button class="btn ghost sm" id="hint">👀 Contoh</button></div>`);
+    if(copy)Abacus($('#kab'),{rods:t.rods,value:t.n,ro:true,mini:true,labels:false});
+    let help=false,won=false,moves=0,idle=null;
+    const alive=()=>tk===TOKEN;
+    const ab=Abacus($('#ab'),{rods:t.rods,value:start,onMove:v=>{
+      if(won)return;moves++;if(idle)clearTimeout(idle);
+      if(v===t.n){later(()=>{if(alive()&&!won&&ab.get()===t.n)win()},450);return}
+      if(moves>=6+t.rods*2&&!help)doHint();else if(help&&S.mek)doHint();
+      arm(4500)}});
+    function doHint(){help=true;const cur=ab.get(),j=path.lastIndexOf(cur),tg=j>=0&&j<path.length-1?path[j+1]:t.n;ab.showHands(hintMoves(ab.state(),toRods(tg,t.rods)));const fw=$('#fw');fw&&fw.classList.remove('hidden')}
+    const showHint=doHint;
+    const arm=ms=>{if(idle)clearTimeout(idle);idle=later(()=>{if(alive()&&!won)showHint()},ms)};
+    function win(){won=true;if(idle)clearTimeout(idle);ab.clearHands();ab.el.classList.add('ro');ab.el.style.pointerEvents='none';
+      const tn=$('#tn');tn.textContent=t.n;tn.className=t.k==='add'||t.k==='sub'?'ans':'bignum';
+      $('#msg').textContent=praise();$('#hint').disabled=true;finish(help)}
+    $('#hint').onclick=()=>{if(!won)showHint()};
+    arm(n===1&&stepIdx===1?5000:7000);
+  }
+  function askRead(t){
+    const opts=new Set([t.n]);
+    const near=t.n>9?[t.n+10,t.n-10,t.n+1,t.n-1,t.n+5,t.n-5,(t.n%10)*10+Math.floor(t.n/10)]:[t.n+1,t.n-1,t.n+5,t.n-5,t.n+2];
+    shuffle(near.filter(x=>x>=0&&x<=99&&x!==t.n)).forEach(x=>{if(opts.size<3)opts.add(x)});
+    const os=shuffle([...opts]);
+    const tk=frame(stepIdx,`<p class="ask">Angka berapa ini?</p>
+     <div class="abwrap" id="ab"></div>
+     <div class="opts">${os.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>
+     ${tally()}<div class="msg" id="msg"></div>`);
+    Abacus($('#ab'),{rods:t.rods,value:t.n,ro:true});
+    let miss=0,help=false,done=false;
+    const right=[...app.querySelectorAll('.opt')].find(b=>+b.dataset.o===t.n);
+    const hand=()=>{help=true;if(!right.querySelector('.hand')){const h=document.createElement('span');h.className='hand';h.textContent='👆';right.appendChild(h)}};
+    const idle=later(()=>{if(tk===TOKEN&&!done)hand()},9000);
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;
+      if(+b.dataset.o===t.n){done=true;clearTimeout(idle);b.classList.add('ok');right.querySelectorAll('.hand').forEach(h=>h.remove());$('#msg').textContent=praise();finish(help);return}
+      b.classList.remove('no');void b.offsetWidth;b.classList.add('no');miss++;
+      $('#msg').textContent=t.n>9?'Lihat tiang kiri dulu, lalu tiang kanan.':'Manik atas lima, lalu hitung manik bawah.';if(miss>=2)hand()});
+  }
+  function askFinger(t){
+    // mv: lu = manik bawah naik, ld = manik bawah turun, ud = manik atas turun, uu = manik atas naik
+    const ans=t.mv==='lu'?'th':'ix';
+    const before={lu:1,ld:3,ud:2,uu:7}[t.mv],after={lu:3,ld:1,ud:7,uu:2}[t.mv];
+    const arrow={lu:'⬆️',ld:'⬇️',ud:'⬇️',uu:'⬆️'}[t.mv];
+    const tk=frame(stepIdx,`<p class="ask">Jari siapa yang menggerakkan?</p>
+     <div class="target"><div id="a1"></div><span style="font-size:40px">${arrow}</span><div id="a2"></div></div>
+     <p class="muted" style="margin:4px 0 0">${t.mv[0]==='l'?'manik bawah':'manik atas'} ${arrow==='⬆️'?'naik':'turun'}</p>
+     <div class="opts"><button class="opt" data-o="th">${THUMB}<small>ibu jari</small></button><button class="opt" data-o="ix">${INDEX}<small>telunjuk</small></button></div>
+     ${tally()}<div class="msg" id="msg"></div>`);
+    Abacus($('#a1'),{rods:1,value:before,ro:true,mini:true});
+    const a2=Abacus($('#a2'),{rods:1,value:after,ro:true,mini:true});
+    // sorot manik yang bergerak
+    (t.mv[0]==='u'?[a2.el.querySelector('.bd.u')]:[...a2.el.querySelectorAll('.bd.l')].slice(1,3)).forEach(b=>b.classList.add('glow'));
+    let miss=0,help=false,done=false;
+    const right=app.querySelector(`.opt[data-o="${ans}"]`);
+    const hand=()=>{help=true;if(!right.querySelector('.hand')){const h=document.createElement('span');h.className='hand';h.textContent='👆';right.appendChild(h)}};
+    const idle=later(()=>{if(tk===TOKEN&&!done)hand()},9000);
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;
+      if(b.dataset.o===ans){done=true;clearTimeout(idle);b.classList.add('ok');right.querySelectorAll('.hand').forEach(h=>h.remove());$('#msg').textContent=praise();finish(help);return}
+      b.classList.remove('no');void b.offsetWidth;b.classList.add('no');miss++;
+      $('#msg').textContent='Ibu jari hanya untuk menaikkan manik bawah.';if(miss>=2)hand()});
+  }
+  /* kartu teman: siapa teman kecil (jadi 5) atau teman besar (jadi 10) */
+  function askPair(t){
+    const ans=t.tot-t.n,opts=new Set([ans]);
+    shuffle([ans+1,ans-1,ans+2,ans-2,t.n]).filter(x=>x>=1&&x<t.tot&&x!==ans).forEach(x=>{if(opts.size<3)opts.add(x)});
+    const os=shuffle([...opts]);
+    const tk=frame(stepIdx,`<p class="ask">Siapa teman ${t.tot===5?'kecil':'besar'} ${t.n}?</p>
+     ${pairHtml(t.n,t.tot,false)}
+     <div class="opts">${os.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>
+     ${tally()}<div class="msg" id="msg"></div>`);
+    let miss=0,help=false,done=false;
+    const right=[...app.querySelectorAll('.opt')].find(b=>+b.dataset.o===ans);
+    const hand=()=>{help=true;if(!right.querySelector('.hand')){const h=document.createElement('span');h.className='hand';h.textContent='👆';right.appendChild(h)}};
+    const idle=later(()=>{if(tk===TOKEN&&!done)hand()},10000);
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;
+      if(+b.dataset.o===ans){done=true;clearTimeout(idle);b.classList.add('ok');right.querySelectorAll('.hand').forEach(h=>h.remove());
+        $('#pb').textContent=ans;app.querySelectorAll('.pd:not(.a)').forEach(d=>d.classList.add('b'));
+        $('#msg').textContent=praise();finish(help);return}
+      b.classList.remove('no');void b.offsetWidth;b.classList.add('no');miss++;
+      $('#msg').textContent='Hitung lingkaran yang masih kosong.';if(miss>=2)hand()});
+  }
+  /* sempoa bayangan: angka datang satu per satu, sempoa makin samar */
+  const ML={full:'🧮 sempoa penuh',samar:'🌫️ sempoa samar',garis:'✏️ sempoa garis',hilang:'💭 sempoa di kepala'};
+  const slab=(x,k,signed=true)=>k===0?String(x):x>0?(signed?'+ '+x:String(x)):'− '+(-x);
+  function askChain(t){
+    if(t.mode==='hilang')return mentalSeq(t.seq,{title:'Hitung di kepala!',label:ML.hilang,keep:true,ms:Math.max(DB.kilatMs||2000,2000)+600,signed:true});
+    const seq=t.seq,tots=[];let s0=0;seq.forEach(x=>{s0+=x;tots.push(s0)});
+    const chips=up=>seq.map((x,k)=>k>up?'':`<span class="ch ${k===up?'on':'ok'}">${slab(x,k)}</span>`).join('');
+    const tk=frame(stepIdx,`<p class="ask">Hitung di sempoa!</p><div class="legend"><span>${ML[t.mode]}</span></div>
+     <div class="chain" id="chn">${chips(0)}</div>
+     <div class="abwrap" id="ab"></div>${tally()}<div class="msg" id="msg"></div>
+     <div class="actions"><button class="btn ghost sm" id="hint">👀 Contoh</button></div>`);
+    let s=0,help=false,won=false,idle=null,moves=0;const alive=()=>tk===TOKEN;
+    const ab=Abacus($('#ab'),{rods:1,value:0,onMove:v=>{if(won)return;moves++;if(idle)clearTimeout(idle);
+      if(v===tots[s]){const ss=s;later(()=>{if(alive()&&!won&&s===ss&&ab.get()===tots[ss])advance()},450);return}
+      if(help||moves>=8)doHint();arm(5000)}});
+    ab.setMode(t.mode);
+    const curPath=()=>s===0?[0,tots[0]]:pathFor(tots[s-1],Math.abs(seq[s]),seq[s]>0?'+':'−');
+    function doHint(){help=true;const p=curPath(),cur=ab.get(),j=p.lastIndexOf(cur),tg=j>=0&&j<p.length-1?p[j+1]:tots[s];ab.showHands(hintMoves(ab.state(),toRods(tg,1)))}
+    function arm(ms){if(idle)clearTimeout(idle);idle=later(()=>{if(alive()&&!won)doHint()},ms)}
+    function advance(){s++;moves=0;ab.clearHands();
+      if(s<seq.length){$('#chn').innerHTML=chips(s);arm(6000);return}
+      won=true;if(idle)clearTimeout(idle);ab.el.classList.add('ro');ab.el.style.pointerEvents='none';
+      $('#chn').innerHTML=chips(seq.length-1).replace(' on',' ok')+`<span class="ch res">= ${tots[tots.length-1]}</span>`;
+      $('#msg').textContent=praise();$('#hint').disabled=true;finish(help)}
+    $('#hint').onclick=()=>{if(!won)doHint()};
+    arm(7000);
+  }
+  /* kilat angka dan sempoa di kepala: angka tampil satu per satu, lalu pilih jawaban */
+  function mentalSeq(seq,{title,label,keep,ms,signed}){
+    const sum=seq.reduce((a,b)=>a+b,0),opts=new Set([sum]);
+    shuffle([sum+1,sum-1,sum+2,sum-2,sum+3,sum-3]).filter(x=>x>=0&&x<=18&&x!==sum).forEach(x=>{if(opts.size<3)opts.add(x)});
+    const os=shuffle([...opts]);
+    const tk=frame(stepIdx,`<p class="ask">${title}</p>${label?`<div class="legend"><span>${label}</span></div>`:''}
+     <div class="flash" id="fl">${kiki()}</div>
+     <div class="chain" id="chn"></div>
+     <div class="opts hidden" id="op">${os.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>
+     ${tally()}<div class="msg" id="msg"></div>
+     <div class="actions"><button class="btn green pulse" id="go">▶ Mulai</button><button class="btn ghost sm hidden" id="re">↻ Lihat lagi</button></div>`);
+    const alive=()=>tk===TOKEN;let help=false,done=false,miss=0,idle=null,running=false;
+    const fl=$('#fl'),chn=$('#chn'),right=[...app.querySelectorAll('.opt')].find(b=>+b.dataset.o===sum);
+    const written=()=>seq.map((x,k)=>`<span class="ch ok">${slab(x,k)}</span>`).join('');
+    const hand=()=>{help=true;if(!right.querySelector('.hand')){const h=document.createElement('span');h.className='hand';h.textContent='👆';right.appendChild(h)}};
+    async function show(){if(running)return;running=true;
+      $('#go').classList.add('hidden');$('#re').classList.add('hidden');$('#op').classList.add('hidden');chn.innerHTML='';fl.innerHTML='';
+      if(idle)clearTimeout(idle);
+      await wait(500);
+      for(let k=0;k<seq.length;k++){if(!alive())return;
+        fl.innerHTML=`<span class="fnum c${k%3}">${slab(seq[k],k,signed).replace(' ','')}</span>`;
+        if(keep)chn.insertAdjacentHTML('beforeend',`<span class="ch ok">${slab(seq[k],k)}</span>`);
+        await wait(ms);if(!alive())return;fl.innerHTML='';await wait(300)}
+      if(!alive())return;running=false;
+      fl.innerHTML='<span class="fnum q">?</span>';
+      $('#op').classList.remove('hidden');$('#re').classList.remove('hidden');
+      idle=later(()=>{if(alive()&&!done)hand()},12000)}
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done||running)return;
+      if(+b.dataset.o===sum){done=true;if(idle)clearTimeout(idle);b.classList.add('ok');right.querySelectorAll('.hand').forEach(h=>h.remove());
+        fl.innerHTML=`<span class="fnum ok">${sum}</span>`;chn.innerHTML=written()+`<span class="ch res">= ${sum}</span>`;
+        $('#re').classList.add('hidden');$('#msg').textContent=praise();finish(help);return}
+      b.classList.remove('no');void b.offsetWidth;b.classList.add('no');miss++;
+      $('#msg').textContent=miss>=2?'Ini angka-angkanya. Hitung pelan-pelan.':'Coba lagi, atau lihat lagi angkanya.';
+      if(miss>=2){help=true;chn.innerHTML=written();hand()}});
+    $('#go').onclick=show;
+    $('#re').onclick=()=>{help=true;show()};
+  }
+  next();
+}
+
+/* ---- 4. Hore: bintang, teman manik, tanda dari pendamping ---- */
+function horeCheck(L){
+  const big=s=>`<span style="font-family:var(--display);font-size:26px;color:var(--grape)">${s}</span>`;
+  if(!S.mek){
+    const show=L.key==='pul'?pick([20,30,60,80]):L.two?pick([23,35,41,52,67,78]):L.key==='kenal'?5:pick(L.nums.slice(-2));
+    return `minta anak membuat angka ${big(show)} di sempoa (layar atau sempoa nyata) sambil Anda melihat jarinya.<br>Apakah anak membuatnya sendiri dengan jari yang benar?`}
+  if(L.chk==='pair5'||L.chk==='pair10'){const tot=L.chk==='pair5'?5:10,n=R(1,tot-1);
+    return `tanyakan: siapa teman ${tot===5?'kecil':'besar'} ${big(n)}? Anak boleh memakai jari tangan.<br>Apakah anak menjawab ${tot-n} sendiri?`}
+  if(L.chk==='mental'){const seq=genChain(3,{sub:L.key!=='m_kil1'});
+    return `sebutkan pelan satu per satu: ${big(seq.map((x,k)=>k===0?x:x>0?'tambah '+x:'kurang '+(-x)).join(', '))}. Anak menghitung di kepala sambil jarinya bergerak di udara.<br>Apakah anak menjawab ${seq.reduce((a,b)=>a+b,0)} sendiri?`}
+  const t=L.gen();
+  return `minta anak menghitung ${big(`${t.a} ${t.k==='add'?'+':'−'} ${t.b}`)} di sempoa (layar atau sempoa nyata) sambil Anda melihat jarinya.<br>Apakah anak mengerjakannya sendiri dengan rumus yang benar? Jawabannya ${t.n}.`}
+function stepHore(){
+  const i=S.i,L=S.L,p=P(),g=prog(L.key);
+  g.sessions++;if(!g.days.includes(today()))g.days.push(today());
+  g.own=S.own;g.tot=S.tot;
+  p.stars=(p.stars||0)+1;
+  p.stickers=p.stickers||[];const fresh=!p.stickers.includes(L.key);if(fresh)p.stickers.push(L.key);
+  saveDB();
+  frame(3,`<div class="done">${kiki()}<div class="stk">${MANIK(MCOL[(i+(S.mek?MOFF:0))%MCOL.length])}</div>
+   <p class="ask">Hore! ${fresh?'Kamu dapat teman manik baru!':'Kamu dapat bintang!'}</p>
+   <p class="muted">${S.own} dari ${S.tot} soal dikerjakan sendiri, tanpa contoh.</p>
+   <div class="tip" style="text-align:center"><b>Untuk pendamping:</b> ${horeCheck(L)}</div>
+   <div class="actions"><button class="btn green" id="lan">✓ Sudah lancar</button><button class="btn ghost" id="ul">↻ Ulang besok</button></div>
+   <p class="muted">Tanpa layar hari ini: ${esc(L.off)}</p></div>`);
+  $('#lan').onclick=()=>{g.lancar=true;saveDB();screenHome()};
+  $('#ul').onclick=()=>{saveDB();screenHome()};
+}
+
+/* ================= area orang tua ================= */
+function screenGate(){
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home">🏠</button></div>
+  <div class="card gate"><h2>Khusus orang tua</h2><p class="muted">Tekan dan tahan tombol ini sampai penuh.</p>
+  <button class="holdbtn" id="hold"><i id="bar"></i><span>Tahan di sini</span></button></div>`;
+  $('#home').onclick=screenHome;
+  const b=$('#hold'),bar=$('#bar');let t0=0,raf=null;
+  const run=()=>{const f=Math.min(1,(Date.now()-t0)/2000);bar.style.width=f*100+'%';if(f>=1){cancel();screenParent();return}raf=requestAnimationFrame(run)};
+  const cancel=()=>{if(raf)cancelAnimationFrame(raf);raf=null;bar.style.width='0'};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();t0=Date.now();raf=requestAnimationFrame(run)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,cancel));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function screenParent(){
+  const p=P();
+  const rows=set=>set.map((x,i)=>{const g=(p.prog||{})[x.key];
+    return`<tr><td>${i+1}</td><td>${esc(x.title)}</td><td>${g?g.sessions:0} sesi, ${g?g.days.length:0} hari</td><td>${g&&g.tot?`${g.own}/${g.tot} sendiri`:'-'}</td><td>${g&&g.lancar?'⭐ lancar':g&&g.sessions?'sedang belajar':'-'}</td></tr>`}).join('');
+  const head='<tr><th>No.</th><th>Pelajaran</th><th>Latihan</th><th>Sesi terakhir</th><th>Status</th></tr>';
+  const ms=DB.kilatMs||2000;
+  app.innerHTML=`<div class="top"><button class="btn ghost sm" id="home">🏠</button><div class="steps"><span class="step on">Area orang tua</span></div></div>
+  <div class="card"><h2>Kemajuan ${esc(p.name)}: Tumbuh</h2><table>${head}${rows(LESSONS)}</table>
+   <p class="muted">Satu sesi sekitar 6-8 menit, satu pelajaran per sesi. Tandai "sudah lancar" bila anak mengerjakan sendiri dengan jari yang benar, sebaiknya pada hari yang berbeda.</p></div>
+  <div class="card"><h2>Kemajuan ${esc(p.name)}: Mekar</h2>${mekarOpen()?'':'<p class="muted" style="margin:0 0 6px">🔒 Terbuka setelah 13 pelajaran Tumbuh lancar, atau lewat pengaturan di bawah.</p>'}<table>${head}${rows(LESSONS_M)}</table>
+   <p class="muted">Satu sesi Mekar sekitar 8-10 menit.</p></div>
+  <div class="card"><h2>Cara belajar</h2>
+   <p style="margin:0 0 6px"><b>Tumbuh (4-5 tahun):</b> anak mengenal manik atas (5) dan manik bawah (1), membuat angka 0 sampai 9 dengan jari yang benar, lalu puluhan dan satuan, lalu tambah dan kurang langsung.</p>
+   <p style="margin:0 0 6px"><b>Mekar (5-6 tahun):</b> rumus teman kecil (pasangan jumlah 5), rumus teman besar (pasangan jumlah 10), sempoa bayangan yang makin samar, lalu kilat angka. Kartu teman di layar menunjukkan rumusnya.</p>
+   <div class="fwrap">${friendInfo(3,4,'+')}</div>
+   <p class="muted" style="margin:6px 0 0">Tiap sesi: Pemanasan jari (5 soal), Materi baru (contoh tangan Kiki, lalu dicoba anak), Latihan cepat (6 soal), lalu Hore. Bintang dihitung dari sesi yang selesai, bukan dari kecepatan.</p>
+   ${fingerCard()}
+   <p class="muted" style="margin:10px 0 0">Latihan sempoa melatih hitung cepat. Manfaatnya untuk kemampuan lain belum terbukti jelas, jadi anggaplah ini latihan berhitung yang menyenangkan.</p></div>
+  <div class="card"><h2>Kegiatan tanpa layar</h2><p style="margin:0 0 6px"><b>Tukar peran:</b> Anda membuat angka di sempoa nyata, anak membacanya. Lalu bergantian. Anda tidak perlu bisa sempoa: cukup ingat manik atas lima, manik bawah satu.</p>
+   <p style="margin:8px 0 0"><b>Tumbuh</b></p><ul>${LESSONS.map(x=>`<li><b>${esc(x.title)}:</b> ${esc(x.off)}</li>`).join('')}</ul>
+   <p style="margin:8px 0 0"><b>Mekar</b></p><ul>${LESSONS_M.map(x=>`<li><b>${esc(x.title)}:</b> ${esc(x.off)}</li>`).join('')}</ul></div>
+  <div class="card"><h2>Pengaturan</h2>
+   <label class="sw"><input type="checkbox" id="om" ${DB.openMekar?'checked':''}> Buka tingkat Mekar sekarang</label>
+   <label class="sw"><input type="checkbox" id="oa" ${DB.openAll?'checked':''}> Buka semua pelajaran (untuk mencoba)</label>
+   <p style="margin:10px 0 0"><b>Kecepatan kilat angka</b> (tiap angka tampil):</p>
+   <div class="speed">${[[2000,'Pelan, 2 detik'],[1500,'Sedang, 1,5 detik'],[1000,'Cepat, 1 detik']].map(([v,l])=>`<button class="btn ghost sm ${ms===v?'on':''}" data-ms="${v}">${l}</button>`).join('')}</div>
+   <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="intro">Lihat lagi panduan awal</button><button class="btn ghost sm" id="introm">Lihat lagi panduan Mekar</button><button class="btn ghost sm" id="rs">Hapus kemajuan ${esc(p.name)}</button><button class="btn ghost sm" id="del">Hapus profil ${esc(p.name)}</button></div></div>`;
+  $('#home').onclick=screenHome;
+  $('#om').onchange=e=>{DB.openMekar=e.target.checked;saveDB();screenParent()};
+  $('#oa').onchange=e=>{DB.openAll=e.target.checked;saveDB()};
+  app.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{DB.kilatMs=+b.dataset.ms;saveDB();screenParent()});
+  $('#intro').onclick=()=>{DB.introSeen=false;saveDB();screenIntro()};
+  $('#introm').onclick=()=>{DB.introMSeen=false;saveDB();screenIntroM()};
+  const twice=(b,fn)=>{let armed=false;b.onclick=()=>{if(armed)return fn();armed=true;b.textContent='Yakin? Tekan sekali lagi';setTimeout(()=>{armed=false},4000)}};
+  twice($('#rs'),()=>{p.prog={};p.stickers=[];p.stars=0;delete p.view;saveDB();screenParent()});
+  twice($('#del'),()=>{DB.profiles=DB.profiles.filter(x=>x!==p);DB.cur=null;saveDB();screenProfiles()});
+}
+
+/* ================= mulai ================= */
+if(P())screenHome();else screenProfiles();
+</script>
+<script src="../kembali.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerdas Ceria</title>
+<meta name="theme-color" content="#FFB547">
+<link rel="icon" type="image/png" href="../ikon/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#FFF8EE;color:#2B2B3A;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(160deg,#FFC93C 0%,#FF8A5B 100%);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 22px 58px;border-radius:0 0 30px 30px;text-align:center}
+  h1{margin:0;font-family:'Fredoka',system-ui,sans-serif;font-size:36px;font-weight:700;letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+  header p{margin:6px 0 0;font-size:16px;font-weight:700;opacity:.95}
+  main{max-width:640px;margin:-36px auto 0;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+  .kisi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;
+    border-radius:26px;padding:20px 10px 18px;min-height:150px;font-family:'Fredoka',system-ui,sans-serif;font-size:22px;font-weight:600;
+    box-shadow:0 7px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  .tab:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .tab:focus-visible{outline:4px solid #2B2B3A;outline-offset:3px}
+  .tab .ik{font-size:52px;line-height:1}
+  .tab small{font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;opacity:.92}
+  .membaca{background:#2EA8FF}.mengaji{background:#22C99A}.sempoa{background:#8E5CFF}.berhitung{background:#FF6B5B}
+  .catatan{margin-top:22px;background:#fff;border:2px solid #F1E4CF;border-radius:20px;padding:14px 16px;font-size:14px;line-height:1.5;color:#5E6B73}
+  .catatan b{color:#2B2B3A}
+  @media (max-width:340px){.kisi{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cerdas Ceria</h1>
+  <p>Mau belajar apa hari ini?</p>
+</header>
+<main>
+  <nav class="kisi" aria-label="Pilih tab belajar">
+    <a class="tab membaca" href="membaca/"><span class="ik" aria-hidden="true">📖</span>Membaca<small>bersuara</small></a>
+    <a class="tab mengaji" href="mengaji/"><span class="ik" aria-hidden="true">🌙</span>Mengaji<small>bersama pendamping</small></a>
+    <a class="tab sempoa" href="sempoa/"><span class="ik" aria-hidden="true">🧮</span>Sempoa<small>usia 4 sampai 6</small></a>
+    <a class="tab berhitung" href="berhitung/"><span class="ik" aria-hidden="true">🔢</span>Berhitung<small>usia 3 sampai 6</small></a>
+  </nav>
+  <div class="catatan">
+    <b>Untuk orang tua:</b> kemajuan anak tersimpan di browser HP ini. Buka setiap tab sekali saat ada internet supaya bisa dipakai tanpa internet. Tombol kecil di tepi kiri layar membawa kembali ke halaman ini.
+  </div>
+</main>
+<script src="../bersama/sambung.js"></script>
+</body>
+</html>
