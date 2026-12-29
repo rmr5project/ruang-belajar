@@ -1,0 +1,25 @@
+{
+  "name": "Ruang Belajar",
+  "short_name": "Ruang Belajar",
+  "description": "Kumpulan platform belajar dan catatan harian: peta dunia, peta Indonesia, laboratorium matematika, belajar bahasa, tes bakat skolastik, Khutwah, dan Saku Teduh.",
+  "lang": "id",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EE",
+  "theme_color": "#2F7A72",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Peta Indonesia Interaktif", "short_name": "Peta Indonesia", "url": "peta-indonesia/", "icons": [{ "src": "ikon/pintas-peta-indonesia.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Peta Dunia Interaktif", "short_name": "Peta Dunia", "url": "peta-dunia/", "icons": [{ "src": "ikon/pintas-peta-dunia.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Laboratorium Matematika 3D", "short_name": "Lab Matematika", "url": "lab-matematika/", "icons": [{ "src": "ikon/pintas-lab-matematika.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Belajar Bahasa", "short_name": "Belajar Bahasa", "url": "belajar-bahasa/", "icons": [{ "src": "ikon/pintas-belajar-bahasa.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}

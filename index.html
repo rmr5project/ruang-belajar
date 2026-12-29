@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Belajar</title>
+<meta name="description" content="Kumpulan platform belajar dan catatan harian dalam satu aplikasi.">
+<meta name="theme-color" content="#2F7A72">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="stylesheet" href="bersama/huruf/bahasa.css">
+<style>
+  :root{
+    --krem:#FFF8EE; --kertas:#FFFFFF; --tinta:#23313A; --pudar:#5E6B73; --garis:#EADFCF;
+    --utama:#2F7A72; --utama-tua:#245F59; --kuning:#FFC93C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--krem);color:var(--tinta);
+    font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .atas{background:linear-gradient(160deg,#3FA58A 0%,#2A5F7A 100%);color:#fff;
+    padding:calc(28px + env(safe-area-inset-top)) 22px 64px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+  .atas::after{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:180px;border-radius:50%;
+    background:rgba(255,255,255,.08)}
+  .atas::before{content:"";position:absolute;right:60px;bottom:-60px;width:140px;height:140px;border-radius:50%;
+    background:rgba(255,201,60,.18)}
+  .salam{margin:0;font-size:15px;font-weight:700;opacity:.9}
+  h1{margin:4px 0 6px;font-family:'Lora',Georgia,serif;font-size:30px;line-height:1.15;font-weight:700}
+  .sub{margin:0;font-size:15px;opacity:.92;max-width:34ch}
+  main{max-width:980px;margin:-40px auto 0;padding:0 16px calc(28px + env(safe-area-inset-bottom));position:relative;z-index:1}
+  .kotak-info{background:var(--kertas);border:1px solid var(--garis);border-radius:18px;padding:12px 14px;
+    display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(35,49,58,.07);margin-bottom:22px}
+  .titik{width:10px;height:10px;border-radius:50%;background:#C9C2B6;flex:none}
+  .titik.siap{background:#3FA58A}
+  .titik.sibuk{background:var(--kuning);animation:kedip 1.2s infinite}
+  @keyframes kedip{50%{opacity:.35}}
+  .kotak-info p{margin:0;font-size:14px;color:var(--pudar);flex:1}
+  .tombol{appearance:none;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;
+    background:var(--utama);color:#fff;cursor:pointer;white-space:nowrap}
+  .tombol:hover{background:var(--utama-tua)}
+  .tombol:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+  h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pudar);margin:24px 4px 10px;font-weight:800}
+  .kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .kartu{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--kertas);
+    border:1px solid var(--garis);border-radius:20px;padding:14px;min-height:88px;
+    box-shadow:0 3px 10px rgba(35,49,58,.05);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+  .kartu:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(35,49,58,.10)}
+  .kartu:active{transform:scale(.98)}
+  .kartu:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+  .lencana{width:56px;height:56px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff}
+  .lencana svg{width:30px;height:30px}
+  .teks{min-width:0;flex:1}
+  .judul{font-weight:800;font-size:17px;line-height:1.25;margin:0 0 3px}
+  .ket{font-size:13.5px;color:var(--pudar);margin:0;line-height:1.35}
+  .panah{color:#B9AE9E;flex:none}
+  .offline-cek{display:inline-block;margin-left:6px;width:8px;height:8px;border-radius:50%;background:#3FA58A;vertical-align:middle;opacity:0;transition:opacity .3s}
+  .offline-cek.ada{opacity:1}
+  footer{text-align:center;color:var(--pudar);font-size:12.5px;margin-top:28px;line-height:1.6}
+  .pemberitahuan{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);
+    background:var(--tinta);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;
+    width:min(92vw,440px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s;z-index:5}
+  .pemberitahuan.tampil{transform:translateX(-50%) translateY(0)}
+  .pemberitahuan p{margin:0;font-size:14px;flex:1}
+  .pemberitahuan .tombol{background:var(--kuning);color:var(--tinta)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="atas">
+  <p class="salam" id="salam">Assalamu'alaikum</p>
+  <h1>Ruang Belajar</h1>
+  <p class="sub">Pilih platform yang ingin dibuka hari ini.</p>
+</header>
+
+<main>
+  <div class="kotak-info" role="status" aria-live="polite">
+    <span class="titik" id="titik"></span>
+    <p id="info">Menyiapkan mode tanpa internet…</p>
+    <button class="tombol" id="pasang" hidden>Pasang aplikasi</button>
+  </div>
+  <div id="daftar"></div>
+  <footer>
+    <span id="versi"></span><br>
+    Foto tempat di Peta Dunia dan pengenal suara di Saku Teduh tetap perlu internet.
+  </footer>
+</main>
+
+<div class="pemberitahuan" id="baru" role="status" aria-live="polite">
+  <p>Versi baru sudah siap.</p>
+  <button class="tombol" id="muat">Muat ulang</button>
+</div>
+
+<script src="daftar-platform.js"></script>
+<script>
+(function(){
+  var IKON = {
+    'bola-dunia':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+    'pulau':'<path d="M3 17c3-1 5-1 9 0s6 1 9 0"/><path d="M5 13l2.5-3 2 2 3-5 3.5 6"/><circle cx="17.5" cy="6.5" r="1.8"/>',
+    'kubus':'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    'buku':'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',
+    'lampu':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    'jejak':'<ellipse cx="8" cy="8" rx="2.6" ry="3.6"/><ellipse cx="16" cy="13" rx="2.6" ry="3.6"/><path d="M6.8 14.2h2.4M14.8 19.2h2.4"/>',
+    'dompet':'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/><path d="M7 6l7-3 2 3"/>',
+    'umum':'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/>'
+  };
+  function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IKON[k]||IKON.umum)+'</svg>';}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  var jam = new Date().getHours();
+  document.getElementById('salam').textContent =
+    jam < 11 ? "Selamat pagi" : jam < 15 ? "Selamat siang" : jam < 18 ? "Selamat sore" : "Selamat malam";
+
+  var P = self.PLATFORM || [], grup = [];
+  P.forEach(function(p){ if (grup.indexOf(p.grup) < 0) grup.push(p.grup); });
+  document.getElementById('daftar').innerHTML = grup.map(function(g){
+    return '<h2>'+esc(g)+'</h2><div class="kisi">'+P.filter(function(p){return p.grup===g;}).map(function(p){
+      return '<a class="kartu" href="'+encodeURI(p.folder)+'/">'+
+        '<span class="lencana" style="background:'+esc(p.warna||'#2F7A72')+'">'+svg(p.ikon)+'</span>'+
+        '<span class="teks"><p class="judul">'+esc(p.judul)+'<span class="offline-cek" data-f="'+esc(p.folder)+'" title="Tersimpan di HP"></span></p>'+
+        '<p class="ket">'+esc(p.ket||'')+'</p></span>'+
+        '<svg class="panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>';
+    }).join('')+'</div>';
+  }).join('');
+  document.getElementById('versi').textContent = 'Versi ' + (self.VERSI || '-');
+
+  var titik = document.getElementById('titik'), info = document.getElementById('info');
+  function setInfo(t, k){ info.textContent = t; titik.className = 'titik' + (k ? ' ' + k : ''); }
+
+  // Tombol pasang (Chrome Android menawarkannya sendiri juga lewat menu ⋮).
+  var tawaran = null, pasang = document.getElementById('pasang');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); tawaran = e; pasang.hidden = false; });
+  pasang.addEventListener('click', function(){ if (!tawaran) return; tawaran.prompt(); tawaran.userChoice.finally(function(){ tawaran = null; pasang.hidden = true; }); });
+  window.addEventListener('appinstalled', function(){ pasang.hidden = true; });
+
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') {
+    setInfo(location.protocol === 'file:'
+      ? 'Mode tanpa internet aktif setelah aplikasi diunggah ke GitHub Pages.'
+      : 'Browser ini belum mendukung mode tanpa internet.');
+    return;
+  }
+
+  var adaPengendali = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function(){
+    setInfo('Mode tanpa internet belum bisa disiapkan. Coba buka ulang.');
+  });
+
+  navigator.serviceWorker.addEventListener('message', function(e){
+    var d = e.data || {};
+    if (d.jenis !== 'status-offline') return;
+    var semua = true;
+    Object.keys(d.hasil).forEach(function(f){
+      var el = document.querySelector('.offline-cek[data-f="'+f+'"]');
+      if (el) el.classList.toggle('ada', d.hasil[f]);
+      if (!d.hasil[f]) semua = false;
+    });
+    setInfo(semua ? 'Semua platform sudah tersimpan di HP dan bisa dibuka tanpa internet.'
+                  : 'Sebagian platform belum tersimpan. Buka sekali saat ada internet.', semua ? 'siap' : '');
+  });
+
+  function cek(){ navigator.serviceWorker.ready.then(function(r){ (navigator.serviceWorker.controller || r.active).postMessage('cek-offline'); }); }
+  setInfo('Menyiapkan mode tanpa internet…', 'sibuk');
+  navigator.serviceWorker.ready.then(function(){ setTimeout(cek, 300); });
+
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if (adaPengendali) document.getElementById('baru').classList.add('tampil');
+    adaPengendali = true;
+    cek();
+  });
+  document.getElementById('muat').addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+</body>
+</html>
