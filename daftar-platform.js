@@ -8,7 +8,7 @@
   2. Untuk menambah platform: buat folder baru berisi index.html, lalu
      tambahkan satu baris baru di daftar PLATFORM (salin baris yang mirip).
 */
-self.VERSI = '2026-12-29.1';
+self.VERSI = '2026-12-29.2';
 
 self.PLATFORM = [
   { folder: 'peta-dunia',     judul: 'Peta Dunia Interaktif',      ket: '195 negara, bendera, ibu kota, dan kuis per benua.',            grup: 'Belajar',        warna: '#2D7FF9', ikon: 'bola-dunia' },
@@ -34,5 +34,6 @@ self.PLATFORM = [
       'suku-nyu suku-pa suku-pi suku-po suku-pu suku-ra suku-ri suku-ro suku-ru suku-sa suku-se suku-si '+
       'suku-so suku-su suku-ta suku-ti suku-to suku-tu suku-va suku-vi suku-vo suku-vu suku-wa suku-wi '+
       'suku-wo suku-wu suku-ya suku-yi suku-yo suku-yu suku-za suku-zi suku-zo suku-zu '
-    ).trim().split(' ').map(function (n) { return 'membaca/audio/' + n + '.mp3'; })) }
+    ).trim().split(' ').map(function (n) { return 'membaca/audio/' + n + '.mp3'; })) },
+  { folder: 'latihan-tka-sd', judul: 'Latihan TKA SD',             ket: 'Tes pemetaan, program 30 hari, Persiapan TKA, dan Try Out Matematika dan Bahasa Indonesia.', grup: 'Belajar', warna: '#0E8A7E', ikon: 'buku' }
 ];
